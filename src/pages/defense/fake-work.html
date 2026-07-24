@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -7,8 +7,8 @@
   <title>仿真高强度工- 差不多得</title>
   
   <!-- 样式文件 -->
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
@@ -35,7 +35,7 @@
       display: block;
     }
     
-    /* 代码编译控制?*/
+    /* 代码编译控制*/
     .code-console {
       padding: 20px;
       height: 100vh;
@@ -236,16 +236,16 @@
     <div class="start-page" id="startPage">
       <h2>💻 仿真高强度工作模/h2>
       <p class="text-secondary" style="margin-bottom: 40px;">
-        选择你的伪装模式，防止锁防起?
+        选择你的伪装模式，防止锁防起
       </p>
       
       <div class="mode-select">
         <div class="mode-card" onclick="selectMode('code')" id="modeCode">
           <div style="font-size: 48px; margin-bottom: 15px;">💻</div>
-          <h3>代码编译控制?/h3>
+          <h3>代码编译控制/h3>
           <p class="text-secondary" style="font-size: 14px; margin-top: 10px;">
             模拟正在编译代码的终端界?br>
-            自动滚动、自动报错、自动刷?
+            自动滚动、自动报错、自动刷
           </p>
         </div>
         
@@ -264,7 +264,7 @@
           开始伪装工
         </button>
         <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 15px;">
-          提示：进入后会全屏显示，?ESC 键退?
+          提示：进入后会全屏显示，?ESC 键退
         </p>
       </div>
     </div>
@@ -285,11 +285,11 @@
     <div class="dashboard-header">📊 实时数据监控大盘</div>
     <div class="dashboard-charts">
       <div class="chart-container">
-        <div class="chart-title">访问量趋?/div>
+        <div class="chart-title">访问量趋/div>
         <div class="bar-chart" id="barChart"></div>
       </div>
       <div class="chart-container">
-        <div class="chart-title">转化?/div>
+        <div class="chart-title">转化/div>
         <div class="line-chart" id="lineChart"></div>
       </div>
       <div class="chart-container">
@@ -348,7 +348,7 @@
       });
       document.getElementById('mode' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('selected');
       
-      // 启用开始按?
+      // 启用开始按
       document.getElementById('startBtn').disabled = false;
     }
     
@@ -385,7 +385,7 @@
       preventSleep();
     }
     
-    // 启动代码控制?
+    // 启动代码控制
     function startCodeConsole() {
       const container = document.getElementById('codeConsole');
       const output = document.getElementById('consoleOutput');
@@ -397,7 +397,7 @@
         { text: '> npm run build', type: 'info' },
         { text: '?正在编译项目...', type: 'info' },
         { text: '', type: 'normal' },
-        { text: '?依赖检查完?, type: 'success' },
+        { text: '?依赖检查完, type: 'success' },
         { text: '?ESLint 检查通过', type: 'success' },
         { text: '?TypeScript 类型检查通过', type: 'success' },
         { text: '', type: 'normal' },
@@ -412,7 +412,7 @@
         { text: '?Error: 内存不足，尝试增?Node.js 内存限制', type: 'error' },
         { text: '   > 设置 NODE_OPTIONS=--max-old-space-size=4096', type: 'error' },
         { text: '', type: 'normal' },
-        { text: '🔄 重新编译?..', type: 'info' },
+        { text: '🔄 重新编译..', type: 'info' },
         { text: '?编译成功, type: 'success' },
         { text: '?输出目录dist', type: 'success' },
         { text: '?总耗时3.4?, type: 'success' },
@@ -446,7 +446,7 @@
         
         currentLineIndex++;
         
-        // 滚动到底?
+        // 滚动到底
         output.scrollTop = output.scrollHeight;
         
         // 随机延迟

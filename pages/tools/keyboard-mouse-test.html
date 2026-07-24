@@ -180,7 +180,7 @@
       color: white;
     }
     
-    /* 按钮?*/
+    /* 按钮*/
     .btn-group {
       display: flex;
       gap: 15px;
@@ -217,7 +217,7 @@
       color: #7A736A;
     }
     
-    /* 响应?*/
+    /* 响应*/
     @media (max-width: 768px) {
       .key {
         padding: 8px 10px;
@@ -255,7 +255,7 @@
     <div class="test-container">
       <h2 style="text-align: center; margin-bottom: 20px;">🖱?鼠标键盘功能测试</h2>
       <p class="text-secondary" style="text-align: center; margin-bottom: 40px;">
-        测试键盘按键和鼠标功能是否正常，支持按键记录、鼠标轨迹追?
+        测试键盘按键和鼠标功能是否正常，支持按键记录、鼠标轨迹追
       </p>
       
       <!-- 键盘测试 -->
@@ -263,7 +263,7 @@
         <h3 style="margin-bottom: 20px;">⌨️ 键盘测试</h3>
         
         <div class="key-display" id="keyDisplay">
-          <div class="prompt">👉 请在下方虚拟键盘点击，或直接按实体键盘按?..</div>
+          <div class="prompt">👉 请在下方虚拟键盘点击，或直接按实体键盘按..</div>
           <div id="currentKey">等待按键输入...</div>
           <div class="key-log" id="keyLog"></div>
         </div>
@@ -354,11 +354,11 @@
         <!-- 键盘统计 -->
         <div class="stats-grid" id="keyboardStats">
           <div class="stat-card">
-            <div class="stat-label">总按键次?/div>
+            <div class="stat-label">总按键次/div>
             <div class="stat-value" id="totalKeyPresses">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">最后按?/div>
+            <div class="stat-label">最后按/div>
             <div class="stat-value" id="lastKey" style="font-size: 18px;">--</div>
           </div>
           <div class="stat-card">
@@ -407,7 +407,7 @@
         <!-- 鼠标统计 -->
         <div class="stats-grid" id="mouseStats">
           <div class="stat-card">
-            <div class="stat-label">总点击次?/div>
+            <div class="stat-label">总点击次/div>
             <div class="stat-value" id="totalClicks">0</div>
           </div>
           <div class="stat-card">
@@ -523,7 +523,7 @@
       const now = Date.now();
       keyTimestamps.push(now);
       
-      // 只保留最?100 条记?
+      // 只保留最?100 条记
       if (keyTimestamps.length > 100) {
         keyTimestamps.shift();
       }
@@ -534,7 +534,7 @@
         time: new Date().toLocaleTimeString('zh-CN')
       };
       
-      keyLog.unshift(logItem); // 最新记录在?
+      keyLog.unshift(logItem); // 最新记录在
       
       // 只保留最?20 ?
       if (keyLog.length > 20) {
@@ -564,15 +564,15 @@
     
     // 更新键盘统计
     function updateKeyboardStats() {
-      // 总按键次?
+      // 总按键次
       document.getElementById('totalKeyPresses').textContent = keyPressCount;
       
-      // 最后按?
+      // 最后按
       if (keyLog.length > 0) {
         document.getElementById('lastKey').textContent = keyLog[0].key;
       }
       
-      // 按键频率（最?1 分钟?
+      // 按键频率（最?1 分钟
       const oneMinuteAgo = Date.now() - 60000;
       const recentKeys = keyTimestamps.filter(t => t > oneMinuteAgo);
       document.getElementById('keyFrequency').textContent = recentKeys.length;
@@ -670,7 +670,7 @@
       totalClicks++;
       clickTimestamps.push(Date.now());
       
-      // 只保留最?100 条记?
+      // 只保留最?100 条记
       if (clickTimestamps.length > 100) {
         clickTimestamps.shift();
       }
@@ -693,13 +693,13 @@
     
     // 更新鼠标统计
     function updateMouseStats() {
-      // 总点击次?
+      // 总点击次
       document.getElementById('totalClicks').textContent = totalClicks;
       
       // 移动距离
       document.getElementById('moveDistance').textContent = Math.round(moveDistance);
       
-      // 点击频率（最?1 分钟?
+      // 点击频率（最?1 分钟
       const oneMinuteAgo = Date.now() - 60000;
       const recentClicks = clickTimestamps.filter(t => t > oneMinuteAgo);
       document.getElementById('clickFrequency').textContent = recentClicks.length;
@@ -728,7 +728,7 @@
     setInterval(() => {
       updateKeyboardStats();
       updateMouseStats();
-    }, 5000); // ?5 秒更新一?
+    }, 5000); // ?5 秒更新一
     
   </script>
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -8,15 +8,15 @@
   <title>差不多得了 - 职场中庸效率工具平台</title>
   
   <!-- 样式文件 -->
-  <link rel="stylesheet" href="src/css/tokens.css">
-  <link rel="stylesheet" href="src/css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   
   <!-- Favicon - 伪装成文档图标 -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
   
-  <!-- 暗号解锁检?-->
+  <!-- 暗号解锁检查-->
   <script>
-    // 检查是否已经解?
+    // 检查是否已经解
     (function() {
       const urlParams = new URLSearchParams(window.location.search);
       const isUnlocked = urlParams.get('unlocked') === 'true' || sessionStorage.getItem('cbddl_unlocked') === 'true';
@@ -37,8 +37,8 @@
        ============================ -->
   <div id="complianceIndicator" class="compliance-indicator">
     <span id="indicatorLight" class="compliance-light"></span>
-    <span id="indicatorText">?已通过本地合规检?| 您可以尝试拔掉网线，本站所有功能依然能100%完美运行</span>
-    <button id="closeIndicator" class="compliance-close-btn">知道?/button>
+    <span id="indicatorText">?已通过本地合规检查| 您可以尝试拔掉网线，本站所有功能依然能100%完美运行</span>
+    <button id="closeIndicator" class="compliance-close-btn">知道/button>
   </div>
 
   <!-- ============================
@@ -106,28 +106,28 @@
       <h1 class="hero-title">
         职场中庸之道<br>
         <span style="font-size: var(--font-size-2xl); color: var(--color-text-secondary);">
-          低内?· 高质?· 可持?
+          低内?· 高质?· 可持
         </span>
       </h1>
       <p class="hero-subtitle">
-        一套帮你达?既不锋芒毕露，也不无能蠢?黄金平衡状态的效率工具集合
-        内置像素级情景化摸鱼防御系统，让你安全、隐蔽地调整节奏?
+        一套帮你达到既不锋芒毕露，也不无能蠢货黄金平衡状态的效率工具集合
+        内置像素级情景化摸鱼防御系统，让你安全、隐蔽地调整节奏
       </p>
       <div class="flex justify-center gap-lg">
-        <a href="#tools" class="btn btn-primary btn-lg">开始使?/a>
+        <a href="#tools" class="btn btn-primary btn-lg">开始使/a>
         <a href="#defense" class="btn btn-secondary btn-lg">防御工事</a>
       </div>
     </section>
 
     <!-- ============================
-         核心效能生产?
+         核心效能生产
          ============================ -->
     <section class="section" id="tools">
       <div class="section-header">
         <div>
           <h2 class="section-title">
             <span>🥊</span>
-            <span>核心效能生产?/span>
+            <span>核心效能生产/span>
           </h2>
           <p class="section-desc">真·效率工具箱 - 帮你低内耗、高质量地交付工/p>
         </div>
@@ -141,7 +141,7 @@
           <h3 class="card-title">文本"去锋润色/h3>
           <p class="card-desc">
             将主观、激进或过于敷衍的职场文本，转换为客观、中立、不邀功、不背锅的规范公文
-            支持周报总结与Code Review意见温和化?
+            支持周报总结与Code Review意见温和化
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             免费使用
@@ -151,10 +151,10 @@
         <!-- 工具2: 反向排期 -->
         <div class="card" onclick="location.href='pages/tools/task-breakdown.html'">
           <span class="card-icon">📅</span>
-          <h3 class="card-title">"反向排期"任务拆解?/h3>
+          <h3 class="card-title">"反向排期"任务拆解/h3>
           <p class="card-desc">
-            根据Deadline自动拆解任务，科学植?5%缓冲时间，生成既专业无懈可击?
-            又给你留有余地的"防催排期??
+            根据Deadline自动拆解任务，科学植入5%缓冲时间，生成既专业无懈可击
+            又给你留有余地的"防催排期间?
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             自动生成
@@ -167,7 +167,7 @@
           <h3 class="card-title">会议纪要"废话过滤"工具</h3>
           <p class="card-desc">
             将冗长的语音转文字内容信息瘦身，精准提炼出：?Owner)、什么时Timeline)?
-            交付什?Deliverable)的黄金三要素?
+            交付什么Deliverable)的黄金三要素
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             规则引擎
@@ -180,10 +180,10 @@
           <h3 class="card-title">鼠标键盘功能测试</h3>
           <p class="card-desc">
             测试键盘按键和鼠标功能是否正常。支持虚拟键盘点击、实体键盘检测
-            鼠标轨迹追踪、点击统计，纯前端实现?
+            鼠标轨迹追踪、点击统计，纯前端实现
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
-            硬件检?
+            硬件检
           </div>
         </div>
 
@@ -192,11 +192,11 @@
           <span class="card-icon">💸</span>
           <h3 class="card-title">薪资倒计/h3>
           <p class="card-desc">
-            "一秒都不想多待"下班离心力仪表盘D粒子显示倒计时和已白嫖金额?
-            下班瞬间屏幕沙化崩塌，视觉释放感让人爽到头皮发麻?
+            "一秒都不想多待"下班离心力仪表盘D粒子显示倒计时和已白嫖金额
+            下班瞬间屏幕沙化崩塌，视觉释放感让人爽到头皮发麻
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
-            情绪大暴?
+            情绪大暴
           </div>
         </div>
 
@@ -206,7 +206,7 @@
           <h3 class="card-title">职场妖魔鬼怪对线沙/h3>
           <p class="card-desc">
             单机模拟对线卡报销的财务、打鸡血的销售、甩锅的奇葩同事
-            选择中庸反击卡，本地心理复盘，下次对线绝对不怂?
+            选择中庸反击卡，本地心理复盘，下次对线绝对不怂
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             心理复盘
@@ -236,8 +236,8 @@
           <span class="card-icon">🛡?/span>
           <h3 class="card-title">防御工事中心</h3>
           <p class="card-desc">
-            职场中庸之道的核心竞争力。包含硬核伪装、心理疗愈、高级伪装、职场自保四大类?
-            既不被卷死，也不被开除?
+            职场中庸之道的核心竞争力。包含硬核伪装、心理疗愈、高级伪装、职场自保四大类
+            既不被卷死，也不被开除
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             核心功能
@@ -249,8 +249,8 @@
           <span class="card-icon">💻</span>
           <h3 class="card-title">程序员场景壳</h3>
           <p class="card-desc">
-            VS Code/WebStorm高保真皮肤。小说混入代码注释，视频嵌入终端区域?
-            深色模式+文件代码高亮，完美伪装?
+            VS Code/WebStorm高保真皮肤。小说混入代码注释，视频嵌入终端区域
+            深色模式+文件代码高亮，完美伪装
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             伪装模式
@@ -260,7 +260,7 @@
         <!-- 防御2: 钉钉场景?-->
         <div class="card" onclick="location.href='skins/dingtalk.html'">
           <span class="card-icon">📱</span>
-          <h3 class="card-title">钉钉场景?/h3>
+          <h3 class="card-title">钉钉场景/h3>
           <p class="card-desc">
             高仿钉钉聊天界面。N 键切换小说模式（覆盖消息区），V 键切换看剧模式（右下角悬浮）?
             支持加载本地小说文件，极度隐蔽
@@ -273,10 +273,10 @@
         <!-- 防御3: 有道场景?-->
         <div class="card" onclick="location.href='skins/youdao.html'">
           <span class="card-icon">📝</span>
-          <h3 class="card-title">有道场景?/h3>
+          <h3 class="card-title">有道场景/h3>
           <p class="card-desc">
             高仿有道词典查词界面。N 键看小说（覆盖查词区），V 键看剧（右下角悬浮）?
-            例句、同义词一应俱全，完美伪装学习?
+            例句、同义词一应俱全，完美伪装学习
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             学习伪装
@@ -286,10 +286,10 @@
         <!-- 防御4: 数英场景?-->
         <div class="card" onclick="location.href='skins/shuying.html'">
           <span class="card-icon">📖</span>
-          <h3 class="card-title">数英场景?/h3>
+          <h3 class="card-title">数英场景/h3>
           <p class="card-desc">
             高仿数英文章阅读界面。N 键看小说（覆盖文章区），V 键看剧（右下角悬浮）?
-            精选文+ 音频播放器，伪装沉浸式学习?
+            精选文+ 音频播放器，伪装沉浸式学习
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             阅读伪装
@@ -299,7 +299,7 @@
         <!-- 防御5: 深度摸鱼（原Excel?-->
         <div class="card" onclick="location.href='skins/excel.html'">
           <span class="card-icon">📊</span>
-          <h3 class="card-title">Excel/飞书场景?/h3>
+          <h3 class="card-title">Excel/飞书场景/h3>
           <p class="card-desc">
             Excel/飞书多维表格高仿界面。N 键看小说（公式框），V 键看剧（数据大盘弹窗）?
             支持键盘翻页、加载本地文件，极度隐蔽
@@ -314,8 +314,8 @@
           <span class="card-icon">💻</span>
           <h3 class="card-title">仿真高强度工/h3>
           <p class="card-desc">
-            防锁防起疑神器。代码编译控制台自动滚动、数据大盘自动刷新?
-            老板路过以为你在拼命干活，实际在带薪如厕?
+            防锁防起疑神器。代码编译控制台自动滚动、数据大盘自动刷新
+            老板路过以为你在拼命干活，实际在带薪如厕
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             硬核伪装
@@ -327,7 +327,7 @@
           <span class="card-icon">🚽</span>
           <h3 class="card-title">带薪如厕结算/h3>
           <p class="card-desc">
-            输入月薪，自动计算带薪如厕收益。低调模式显示，Esc键隐藏?
+            输入月薪，自动计算带薪如厕收益。低调模式显示，Esc键隐藏
             今日功德自动记录，摸鱼也要心中有数
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
@@ -340,8 +340,8 @@
           <span class="card-icon">💥</span>
           <h3 class="card-title">系统危机假死伪装</h3>
           <p class="card-desc">
-            完全逼真的全屏系统维护画面。Windows蓝屏、系统更新?02错误页?
-            给打工人一个离开工位接咖啡的完美借口?
+            完全逼真的全屏系统维护画面。Windows蓝屏、系统更新?02错误页
+            给打工人一个离开工位接咖啡的完美借口
           </p>
           <div class="badge badge-error" style="margin-top: var(--space-md); display: inline-flex;">
             终极武器
@@ -353,8 +353,8 @@
           <span class="card-icon">🪙</span>
           <h3 class="card-title">职场功德盲盒</h3>
           <p class="card-desc">
-            敲木鱼攒功德，段位越高界面越佛系。记录受难日记，周五碎纸机超度?
-            本地加密存储，绝不上传，佛祖保佑?
+            敲木鱼攒功德，段位越高界面越佛系。记录受难日记，周五碎纸机超度
+            本地加密存储，绝不上传，佛祖保佑
           </p>
           <div class="badge badge-primary" style="margin-top: var(--space-md); display: inline-flex;">
             心理补偿
@@ -367,7 +367,7 @@
           <h3 class="card-title">标签页拟态间谍战</h3>
           <p class="card-desc">
             动态Title切换、Favicon伪装、注入正能量历史记录
-            老板借电脑时对你肃然起敬，以为你天天加班?
+            老板借电脑时对你肃然起敬，以为你天天加班
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             高级伪装
@@ -380,20 +380,20 @@
           <h3 class="card-title">防背锅证据链</h3>
           <p class="card-desc">
             已读不回终极时间管理。中庸性价比算法计算最佳回复时间
-            自动生成3种拖延回复模板，合理合法不背锅?
+            自动生成3种拖延回复模板，合理合法不背锅
           </p>
           <div class="badge badge-error" style="margin-top: var(--space-md); display: inline-flex;">
             职场自保
           </div>
         </div>
 
-        <!-- 防御12: 快捷键设?-->
+        <!-- 防御12: 快捷键设置-->
         <div class="card" onclick="location.href='pages/defense/shortcuts-config.html'">
           <span class="card-icon">⌨️</span>
-          <h3 class="card-title">终极自救快捷?/h3>
+          <h3 class="card-title">终极自救快捷/h3>
           <p class="card-desc">
-            M键静音、ESC暂停、Ctrl+B雾化。一键闭嘴、视线切换自锁、安全静态化?
-            0毫秒响应，防翻车全局安全机制?
+            M键静音、ESC暂停、Ctrl+B雾化。一键闭嘴、视线切换自锁、安全静态化
+            0毫秒响应，防翻车全局安全机制
           </p>
           <div class="badge badge-warning" style="margin-top: var(--space-md); display: inline-flex;">
             安全机制
@@ -430,7 +430,7 @@
           <span class="card-icon" style="font-size: 64px;">⚔️</span>
           <h3 class="card-title">职场妖魔鬼怪对线沙/h3>
           <p class="card-desc">
-            独立版小游戏大职场角色，10张中庸反击卡，成就系统，经验等级?
+            独立版小游戏大职场角色，10张中庸反击卡，成就系统，经验等级
             单机模拟对线，心理复盘，下次对线绝对不怂！
           </p>
           <div style="display: flex; gap: 8px; margin-top: var(--space-md); flex-wrap: wrap;">
@@ -460,7 +460,7 @@
           <h3 class="card-title" style="opacity: 0.5;">更多游戏开发中...</h3>
           <p class="card-desc" style="opacity: 0.3; text-align: center;">
             职场大富翁、办公室逃脱、PPT大战...
-            <br>敬请期待?
+            <br>敬请期待
           </p>
         </div>
       </div>
@@ -484,7 +484,7 @@
           <div style="font-size: 48px; margin-bottom: var(--space-md);">🎯</div>
           <h4 style="margin-bottom: var(--space-sm);">真实工具优先</h4>
           <p class="text-secondary" style="font-size: var(--font-size-sm);">
-            所有效率工具均为真实可用，助你提升职场产出性价?
+            所有效率工具均为真实可用，助你提升职场产出性价
           </p>
         </div>
         <div class="text-center">
@@ -498,7 +498,7 @@
           <div style="font-size: 48px; margin-bottom: var(--space-md);">⚖️</div>
           <h4 style="margin-bottom: var(--space-sm);">中庸之道</h4>
           <p class="text-secondary" style="font-size: var(--font-size-sm);">
-            既不锋芒毕露，也不无能蠢货，找到职场黄金平衡?
+            既不锋芒毕露，也不无能蠢货，找到职场黄金平衡
           </p>
         </div>
       </div>
@@ -522,12 +522,12 @@
 
         <!-- 铡刀动画容器 -->
         <div id="incineratorMachine" class="incinerator-machine">
-          <!-- 碎纸机入?-->
+          <!-- 碎纸机入口-->
           <div id="shredderSlot" class="incinerator-slot">
             将拖入此处或点击清理
           </div>
 
-          <!-- 铡刀刀?-->
+          <!-- 铡刀刀片-->
           <div id="shredderBlade" class="incinerator-blade"></div>
 
           <!-- 碎纸动画区域 -->
@@ -543,7 +543,7 @@
 
         <!-- 清理完成提示 -->
         <div id="cleanupComplete" class="incinerator-complete">
-          ?本地缓存已全部清理完毕，您可以安心下班了?
+          ?本地缓存已全部清理完毕，您可以安心下班了
         </div>
       </div>
     </div>
@@ -556,7 +556,7 @@
           <span>差不多得了/span>
         </a>
         <p class="footer-desc">
-          职场中庸效率工具平台，帮你在职场中达?既不锋芒毕露，也不无能蠢?的黄金平衡状态?
+          职场中庸效率工具平台，帮你在职场中达到既不锋芒毕露，也不无能蠢货的黄金平衡状态
         </p>
         <div class="footer-social">
           <a href="javascript:void(0)" title="GitHub">💻</a>
@@ -570,7 +570,7 @@
         <h4 class="footer-title">核心工具</h4>
         <ul class="footer-links">
           <li><a href="pages/tools/text-polish.html"><span class="link-icon">?/span>文本润色/a></li>
-          <li><a href="pages/tools/task-breakdown.html"><span class="link-icon">?/span>任务拆解?/a></li>
+          <li><a href="pages/tools/task-breakdown.html"><span class="link-icon">?/span>任务拆解/a></li>
           <li><a href="pages/tools/meeting-filter.html"><span class="link-icon">?/span>会议纪要过滤</a></li>
           <li><a href="pages/templates/index.html"><span class="link-icon">?/span>标准模板</a></li>
           <li><a href="pages/golden-balance/index.html"><span class="link-icon">?/span>黄金中庸/a></li>
@@ -585,7 +585,7 @@
           <li><a href="skins/dingtalk.html"><span class="link-icon">?/span>钉钉伪装</a></li>
           <li><a href="skins/excel.html"><span class="link-icon">?/span>Excel 伪装</a></li>
           <li><a href="pages/defense/system-crash.html"><span class="link-icon">?/span>系统崩溃伪装</a></li>
-          <li><a href="pages/defense/shortcuts-config.html"><span class="link-icon">?/span>快捷键设?/a></li>
+          <li><a href="pages/defense/shortcuts-config.html"><span class="link-icon">?/span>快捷键设/a></li>
         </ul>
       </div>
 
@@ -610,15 +610,15 @@
         本地运行 · 数据安全 · 无服务器上传
       </p>
       <div class="footer-badges">
-        <span class="footer-badge">🛡?纯前端运?/span>
-        <span class="footer-badge">🔒 无数据上?/span>
+        <span class="footer-badge">🛡?纯前端运/span>
+        <span class="footer-badge">🔒 无数据上/span>
         <span class="footer-badge">?即开即用</span>
       </div>
     </div>
   </footer>
 
   <!-- ============================
-       全局快捷键提示（隐藏?
+       全局快捷键提示（隐藏
        ============================ -->
   <div id="shortcutHint" class="shortcut-hint">
     <span id="hintText"></span>

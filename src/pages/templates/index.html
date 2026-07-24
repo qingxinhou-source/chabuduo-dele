@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>标准模板 - 差不多得</title>
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   <style>
     /* 模板卡片样式 */
     .template-grid {
@@ -175,7 +175,7 @@
       </h1>
       <p class="section-desc">
         职场常用文档模板，帮你快速生成规范、专业的职场文档?br>
-        所有模板遵?中庸之道"：既不邀功，也不背锅?
+        所有模板遵?中庸之道"：既不邀功，也不背锅
       </p>
     </div>
 
@@ -183,7 +183,7 @@
     <div class="category-tabs" id="categoryTabs">
       <div class="category-tab active" data-category="all">全部模板</div>
       <div class="category-tab" data-category="weekly">周报月报</div>
-      <div class="category-tab" data-category="email">邮件沟?/div>
+      <div class="category-tab" data-category="email">邮件沟/div>
       <div class="category-tab" data-category="meeting">会议纪要</div>
       <div class="category-tab" data-category="project">项目管理</div>
       <div class="category-tab" data-category="performance">绩效复盘</div>
@@ -195,7 +195,7 @@
       <div class="template-card" data-category="weekly" onclick="showTemplate('weekly')">
         <span class="icon">📝</span>
         <h3>周报模板</h3>
-        <p>标准周报格式，包含本周工作、下周计划、风险与建议。中庸表达，既不张扬也不敷衍?/p>
+        <p>标准周报格式，包含本周工作、下周计划、风险与建议。中庸表达，既不张扬也不敷衍/p>
         <span class="template-tag">周报</span>
         <span class="template-tag">高频使用</span>
       </div>
@@ -204,7 +204,7 @@
       <div class="template-card" data-category="weekly" onclick="showTemplate('monthly')">
         <span class="icon">📅</span>
         <h3>月报模板</h3>
-        <p>月度工作总结，包含关键成果、数据指标、问题分析与改进计划。适合向领导汇报?/p>
+        <p>月度工作总结，包含关键成果、数据指标、问题分析与改进计划。适合向领导汇报/p>
         <span class="template-tag">月报</span>
         <span class="template-tag">数据驱动</span>
       </div>
@@ -213,7 +213,7 @@
       <div class="template-card" data-category="email" onclick="showTemplate('email-work')">
         <span class="icon">📧</span>
         <h3>工作邮件模板</h3>
-        <p>标准工作邮件格式，包含请求、通知、确认、道歉等场景。礼貌且专业?/p>
+        <p>标准工作邮件格式，包含请求、通知、确认、道歉等场景。礼貌且专业/p>
         <span class="template-tag">邮件</span>
         <span class="template-tag">通用</span>
       </div>
@@ -221,17 +221,17 @@
       <!-- 跨部门协作邮?-->
       <div class="template-card" data-category="email" onclick="showTemplate('email-cross')">
         <span class="icon">🤝</span>
-        <h3>跨部门沟通邮?/h3>
+        <h3>跨部门沟通邮/h3>
         <p>跨部门协作邮件模板，明确需求、时间节点、责任人。避免背锅神器/p>
-        <span class="template-tag">跨部?/span>
-        <span class="template-tag">防背?/span>
+        <span class="template-tag">跨部/span>
+        <span class="template-tag">防背/span>
       </div>
 
       <!-- 会议纪要模板 -->
       <div class="template-card" data-category="meeting" onclick="showTemplate('meeting')">
         <span class="icon">📋</span>
         <h3>会议纪要模板</h3>
-        <p>标准会议纪要格式，包含参会人员、讨论内容、决策事项、行动项。清晰可追溯?/p>
+        <p>标准会议纪要格式，包含参会人员、讨论内容、决策事项、行动项。清晰可追溯/p>
         <span class="template-tag">会议</span>
         <span class="template-tag">规范</span>
       </div>
@@ -239,8 +239,8 @@
       <!-- 项目启动会纪?-->
       <div class="template-card" data-category="meeting" onclick="showTemplate('meeting-project')">
         <span class="icon">🚀</span>
-        <h3>项目启动会纪?/h3>
-        <p>项目启动会议纪要，明确目标、范围、时间节点、责任人。项目管理的第一步?/p>
+        <h3>项目启动会纪/h3>
+        <p>项目启动会议纪要，明确目标、范围、时间节点、责任人。项目管理的第一步/p>
         <span class="template-tag">项目</span>
         <span class="template-tag">启动</span>
       </div>
@@ -249,7 +249,7 @@
       <div class="template-card" data-category="project" onclick="showTemplate('project-schedule')">
         <span class="icon">📊</span>
         <h3>项目排期模板</h3>
-        <p>项目里程碑排期，包含任务拆解、时间节点、责任人、风险点。科学规划，留出缓冲?/p>
+        <p>项目里程碑排期，包含任务拆解、时间节点、责任人、风险点。科学规划，留出缓冲/p>
         <span class="template-tag">排期</span>
         <span class="template-tag">项目管理</span>
       </div>
@@ -258,7 +258,7 @@
       <div class="template-card" data-category="project" onclick="showTemplate('prd')">
         <span class="icon">📱</span>
         <h3>需求文PRD)模板</h3>
-        <p>产品需求文档标准格式，包含背景、目标、功能说明、验收标准。清晰明确?/p>
+        <p>产品需求文档标准格式，包含背景、目标、功能说明、验收标准。清晰明确/p>
         <span class="template-tag">PRD</span>
         <span class="template-tag">产品</span>
       </div>
@@ -267,7 +267,7 @@
       <div class="template-card" data-category="performance" onclick="showTemplate('performance')">
         <span class="icon">🎯</span>
         <h3>绩效复盘模板</h3>
-        <p>季度/年度绩效复盘，包含成果展示、能力成长、不足与改进。客观中立，有数据支撑?/p>
+        <p>季度/年度绩效复盘，包含成果展示、能力成长、不足与改进。客观中立，有数据支撑/p>
         <span class="template-tag">绩效</span>
         <span class="template-tag">复盘</span>
       </div>
@@ -276,7 +276,7 @@
       <div class="template-card" data-category="performance" onclick="showTemplate('okr')">
         <span class="icon">🎯</span>
         <h3>OKR目标管理模板</h3>
-        <p>OKR标准格式，包含目?Objectives)和关键结?Key Results)。对齐公司战略?/p>
+        <p>OKR标准格式，包含目?Objectives)和关键结?Key Results)。对齐公司战略/p>
         <span class="template-tag">OKR</span>
         <span class="template-tag">目标管理</span>
       </div>
@@ -305,10 +305,10 @@
     const templates = {
       weekly: {
         title: '周报模板',
-        desc: '适用于每周五下班前提?,
+        desc: '适用于每周五下班前提,
         content: `【周报】姓?- 部门 - YYYY年第WW?
 
-一、本周工作完成情?
+一、本周工作完成情
 1. [项目/任务名称]：完成[具体工作内容]，输出[交付物]
    - 关键进展：[数据/成果]
    - 遇到问题：[问题描述]（已解决/待解决）
@@ -334,15 +334,15 @@
         desc: '适用于每月末提交',
         content: `【月报】姓?- 部门 - YYYY年MM?
 
-一、本月工作概?
-本月主要围绕[核心工作目标]展开，完成[关键成果1]、[关键成果2]，整体进度符合预期?
+一、本月工作概
+本月主要围绕[核心工作目标]展开，完成[关键成果1]、[关键成果2]，整体进度符合预期
 
 二、关键成果与数据
 1. [成果1]：[具体描述]，数据指标：[XX提升XX%]
 2. [成果2]：[具体描述]，交付时间点：[日期]
 3. [成果3]：[具体描述]
 
-三、遇到的问题与解决方?
+三、遇到的问题与解决方
 - 问题：[问题描述]
   解决方案：[如何解决]
   结果：[最终结果]
@@ -351,7 +351,7 @@
 1. [目标1]：具体行动，时间节点：[日期]
 2. [目标2]：具体行动，时间节点：[日期]
 
-五、个人成长与反?
+五、个人成长与反
 - 收获：[学到了什么]
 - 不足：[需要改进的地方]
 - 计划：[如何改进]
@@ -362,59 +362,59 @@
       },
       'email-work': {
         title: '工作邮件模板',
-        desc: '适用于日常工作沟?,
+        desc: '适用于日常工作沟,
         content: `主题：[简要说明邮件目的]
 
 [收件人称呼，如：XX老师/XX领导/大家好]?
 
-您好?
+您好
 
 [邮件正文，简明扼要说明事情]
 
-具体问题/请求?
+具体问题/请求
 1. [问题1]：[详细说明]
 2. [问题2]：[详细说明]
 
 请您[具体请求，如：审?确认/反馈]，谢谢！
 
-如有任何问题，请随时联系我?
+如有任何问题，请随时联系我
 
-祝好?
+祝好
 [姓名]
 [部门]
 [联系方式]
 [日期]`
       },
       'email-cross': {
-        title: '跨部门沟通邮?,
+        title: '跨部门沟通邮,
         desc: '适用于跨部门协作场景',
-        content: `主题：关于[项目名称/事项]的协作请?
+        content: `主题：关于[项目名称/事项]的协作请
 
 [对方部门/同事称呼]?
 
-您好?
+您好
 
 我是[部门][姓名]，关于[项目名称/事项]需要贵部门协助，具体如下：
 
-一、背景说?
+一、背景说
 [简要说明项目背景和目的]
 
-二、协作需?
-1. [需?]：具体内容、时间节点、交付标
-2. [需?]：具体内容、时间节点、交付标
+二、协作需
+1. [需]：具体内容、时间节点、交付标
+2. [需]：具体内容、时间节点、交付标
 
-三、我方支?
+三、我方支
 - [我方可以提供什么支持]
 - [我方负责的部分和进度]
 
-四、时间节?
+四、时间节
 - 需求确认：[日期]
 - 交付时间：[日期]
 - 验收时间：[日期]
 
-烦请确认以上需求是否可行，如有问题请及时沟通?
+烦请确认以上需求是否可行，如有问题请及时沟通
 
-感谢支持?
+感谢支持
 
 祝工作顺利！
 [姓名]
@@ -424,10 +424,10 @@
       },
       meeting: {
         title: '会议纪要模板',
-        desc: '适用于常规会议记?,
+        desc: '适用于常规会议记,
         content: `【会议纪要】[会议主题]
 
-一、会议基本信?
+一、会议基本信
 - 会议时间：[YYYY-MM-DD HH:MM]
 - 会议地点：[地点/线上链接]
 - 主持人：[姓名]
@@ -435,7 +435,7 @@
 - 参会人员：[列出所有参会人员]
 - 缺席人员：[如有，说明原因]
 
-二、会议议?
+二、会议议
 1. [议程1]
 2. [议程2]
 3. [议程3]
@@ -456,7 +456,7 @@
 | 1    | [任务1] | [姓名] | [日期]   | 待办 |
 | 2    | [任务2] | [姓名] | [日期]   | 待办 |
 
-五、下次会议安?
+五、下次会议安
 - 时间：[YYYY-MM-DD HH:MM]
 - 议题：[下次会议主要议题]
 
@@ -465,11 +465,11 @@
 记录时间：[YYYY-MM-DD]`
       },
       'meeting-project': {
-        title: '项目启动会纪?,
-        desc: '适用于项目启动阶?,
+        title: '项目启动会纪,
+        desc: '适用于项目启动阶,
         content: `【项目启动会纪要】[项目名称]
 
-一、会议基本信?
+一、会议基本信
 - 会议时间：[YYYY-MM-DD HH:MM]
 - 会议地点：[地点]
 - 项目经理：[姓名]
@@ -481,7 +481,7 @@
 - 项目目标：[要实现什么目标，可量化]
 - 成功标准：[如何衡量项目成功]
 
-三、项目范?
+三、项目范
 - 包含范围：[明确做什么]
 - 不包含范围：[明确不做什么，避免scope creep]
 
@@ -515,7 +515,7 @@
         desc: '适用于项目进度管,
         content: `【项目排期】[项目名称]
 
-一、项目基本信?
+一、项目基本信
 - 项目名称：[名称]
 - 项目经理：[姓名]
 - 开始时间：[YYYY-MM-DD]
@@ -525,9 +525,9 @@
 二、里程碑计划
 | 里程?| 内容描述 | 预计完成时间 | 责任?| 状态|
 |--------|---------|-------------|--------|------|
-| M1     | [里程?] | [日期] | [姓名] | 未开?|
-| M2     | [里程?] | [日期] | [姓名] | 未开?|
-| M3     | [里程?] | [日期] | [姓名] | 未开?|
+| M1     | [里程] | [日期] | [姓名] | 未开始|
+| M2     | [里程] | [日期] | [姓名] | 未开始|
+| M3     | [里程] | [日期] | [姓名] | 未开始|
 
 三、任务拆解（WBS?
 第一阶段：[阶段名称]（[开始日期] - [结束日期]?
@@ -554,10 +554,10 @@
       },
       prd: {
         title: '需求文PRD)模板',
-        desc: '适用于产品需求说?,
+        desc: '适用于产品需求说,
         content: `【产品需求文档】[功能/产品名称]
 
-一、文档基本信?
+一、文档基本信
 - 产品名称：[名称]
 - 需求提出人：[姓名/部门]
 - 产品经理：[姓名]
@@ -565,16 +565,16 @@
 - 创建时间：[YYYY-MM-DD]
 - 最后更新：[YYYY-MM-DD]
 
-二、需求背?
+二、需求背
 - 用户痛点：[用户遇到了什么问题]
 - 业务价值：[为什么要做这个功能]
 - 市场分析：[竞品情况，如有]
 
-三、需求目?
+三、需求目
 - 核心目标：[要实现什么]
 - 成功指标：[如何衡量成功，如：DAU提升XX%]
 
-四、功能说?
+四、功能说
 4.1 [功能模块1]
 - 功能描述：[详细说明功能]
 - 用户故事：作为[角色]，我希望[做什么]，以便[达到什么目的]
@@ -586,7 +586,7 @@
 - 用户故事：[描述]
 - 优先级：P0/P1/P2
 
-五、非功能需?
+五、非功能需
 - 性能要求：[如：页面加载时间<2s]
 - 兼容性：[支持哪些浏览设备]
 - 安全性：[安全考虑]
@@ -597,7 +597,7 @@
 - AC3：[可验收的条件3]
 
 七、排期与资源
-- 开发排期：[开?结束时间]
+- 开发排期：[开始结束时间]
 - 开发人员：[姓名]
 - 测试人员：[姓名]
 - 上线计划：[如何上线，灰度还是全量]
@@ -616,12 +616,12 @@
         desc: '适用于季?年度绩效总结',
         content: `【绩效复盘】[姓名] - [部门] - [季度/年度]
 
-一、绩效周期概?
+一、绩效周期概
 - 周期：[YYYY年Q1/Q2/Q3/Q4 ?YYYY年度]
 - 岗位职责：[你的主要工作职责]
 - 核心目标：[本周期的核心工作目标]
 
-二、关键成果展示（STAR法则?
+二、关键成果展示（STAR法则
 成果1：[成果名称]
 - 情境(Situation)：[背景情况]
 - 任务(Task)：[你要完成的任务]
@@ -634,13 +634,13 @@
 - 行动(Action)：[你采取了什么行动]
 - 结果(Result)：[最终结果，最好有数据支撑]
 
-三、数据指标完成情?
+三、数据指标完成情
 | 指标 | 目标| 实际?| 完成?| 说明 |
 |------|--------|--------|--------|------|
 | [指标1] | [目标] | [实际] | [%] | [说明] |
 | [指标2] | [目标] | [实际] | [%] | [说明] |
 
-四、能力成?
+四、能力成
 - 专业技能：[学会了什么新技能]
 - 软实力：[沟通、协作、领导力等提升]
 - 培训学习：[参加了哪些培训]
@@ -701,12 +701,12 @@ O2：[目标2]
   - 当前：[当前值]
   - 进度：[%]
 
-三、行动规?
-为实现O1，我计划?
+三、行动规
+为实现O1，我计划
 1. [行动1]：具体步骤，责任人和时间节点
 2. [行动2]：具体步骤，责任人和时间节点
 
-为实现O2，我计划?
+为实现O2，我计划
 1. [行动1]：具体步骤，责任人和时间节点
 2. [行动2]：具体步骤，责任人和时间节点
 
@@ -715,7 +715,7 @@ O2：[目标2]
 - 依赖：[依赖其他团队/系统的地方]
 - 应对：[如何应对]
 
-五、周/月进度更新记?
+五、周/月进度更新记
 | 日期 | O1进度 | O2进度 | 关键事项 | 风险/问题 |
 |------|--------|--------|----------|-----------|
 | [日期] | [%] | [%] | [事项] | [风险] |
@@ -753,7 +753,7 @@ O2：[目标2]
       if (!currentTemplate) return;
       
       navigator.clipboard.writeText(currentTemplate.content).then(() => {
-        showHint('?模板已复制到剪贴?);
+        showHint('?模板已复制到剪贴);
       }).catch(() => {
         // 降级方案
         const textarea = document.createElement('textarea');
@@ -762,7 +762,7 @@ O2：[目标2]
         textarea.select();
         document.execCommand('copy');
         document.body.removeChild(textarea);
-        showHint('?模板已复制到剪贴?);
+        showHint('?模板已复制到剪贴);
       });
     }
 
@@ -777,10 +777,10 @@ O2：[目标2]
       a.download = `${currentTemplate.title}.txt`;
       a.click();
       URL.revokeObjectURL(url);
-      showHint('⬇️ 模板已下?);
+      showHint('⬇️ 模板已下);
     }
 
-    // 分类筛?
+    // 分类筛
     document.querySelectorAll('.category-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         // 更新active状态

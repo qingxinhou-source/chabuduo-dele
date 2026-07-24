@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -7,8 +7,8 @@
   <title>标签页拟态间谍战 - 差不多得</title>
   
   <!-- 样式文件 -->
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵?/text></svg>">
@@ -120,7 +120,7 @@
       font-size: 14px;
     }
     
-    /* 按钮?*/
+    /* 按钮*/
     .btn-group {
       display: flex;
       gap: 15px;
@@ -224,9 +224,9 @@
       
       <!-- 伪装历史记录 -->
       <div class="fake-history">
-        <h3>📚 注入正能量历史记?/h3>
+        <h3>📚 注入正能量历史记/h3>
         <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
-          注入假的浏览器历史记录，让老板借用电脑时对你肃然起?
+          注入假的浏览器历史记录，让老板借用电脑时对你肃然起
         </p>
         
         <div class="history-list" id="historyList"></div>
@@ -263,13 +263,13 @@
       '项目管理 - PMP 工具',
       'GitLab - 代码仓库',
       'JIRA - 敏捷项目管理',
-      'Confluence - 团队知识?,
+      'Confluence - 团队知识,
       'Oracle | 数据库管,
-      '阿里?- 控制?,
+      '阿里?- 控制,
       '腾讯?- 产品文档',
-      'Linux 命令手册 - 鸟哥?Linux 私房?,
+      'Linux 命令手册 - 鸟哥?Linux 私房,
       'LeetCode - 算法题库',
-      'Stack Overflow - 技术问?
+      'Stack Overflow - 技术问
     ];
     
     // 伪装?Favicon SVG
@@ -278,21 +278,21 @@
       jira: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%230052CC" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm-8-8h12V7H7v2z"/></svg>'
     };
     
-    // 假历史记?
+    // 假历史记
     const fakeHistoryEntries = [
       { title: 'PMP 项目管理 - 进度跟踪', url: 'https://pm.example.com/project/123' },
       { title: 'GitLab - Merge Request #456', url: 'https://gitlab.com/group/project/-/merge_requests/456' },
       { title: 'JIRA - 敏捷看板', url: 'https://jira.example.com/secure/RapidBoard.jspa?rapidView=123' },
       { title: 'Confluence - 技术文, url: 'https://confluence.example.com/display/TECH/Docs' },
       { title: 'Oracle | SQL 优化指南', url: 'https://docs.oracle.com/en/database/oracle/oracle-database/' },
-      { title: '阿里?- ECS 管理控制?, url: 'https://ecs.console.aliyun.com/' },
+      { title: '阿里?- ECS 管理控制, url: 'https://ecs.console.aliyun.com/' },
       { title: '腾讯?- CVM 实例列表', url: 'https://console.cloud.tencent.com/cvm/instance' },
       { title: 'Linux 命令手册 - grep', url: 'https://linux.vbird.org/linux_basic/0320bash.php' },
       { title: 'LeetCode - 算法题库', url: 'https://leetcode.com/problemset/all/' },
       { title: 'Stack Overflow - 如何优化 SQL 查询', url: 'https://stackoverflow.com/questions/12345/how-to-optimize-sql-query' }
     ];
     
-    // 开?Title 伪装
+    // 开始Title 伪装
     function startTitleSpoofing() {
       if (titleSpoofingInterval) return;
       
@@ -300,9 +300,9 @@
       titleSpoofingInterval = setInterval(() => {
         document.title = spoofedTitles[index % spoofedTitles.length];
         index++;
-      }, 3000); // ?秒切换一?
+      }, 3000); // ?秒切换一
       
-      showStatus('titleStatus', '?Title 伪装已启动，?3 秒自动切?, 'success');
+      showStatus('titleStatus', '?Title 伪装已启动，?3 秒自动切, 'success');
     }
     
     // 停止 Title 伪装
@@ -314,7 +314,7 @@
         // 恢复?Title
         document.title = originalTitle;
         
-        showStatus('titleStatus', '⏸️ Title 伪装已停?, 'warning');
+        showStatus('titleStatus', '⏸️ Title 伪装已停, 'warning');
       }
     }
     
@@ -357,17 +357,17 @@
       showStatus('faviconStatus', '↩️ 已恢复原图标', 'warning');
     }
     
-    // 注入假历史记?
+    // 注入假历史记
     function injectFakeHistory() {
-      // 注意：由于浏览器安全限制，无法直接修改真实历史记?
+      // 注意：由于浏览器安全限制，无法直接修改真实历史记
       // 但可以通过 history.pushState 添加假记录到当前会话
       
       fakeHistoryEntries.forEach((entry, index) => {
         setTimeout(() => {
-          // 使用 pushState 添加假记?
+          // 使用 pushState 添加假记
           history.pushState({}, entry.title, entry.url);
           
-          // 添加到显示列?
+          // 添加到显示列
           addHistoryItem(entry);
         }, index * 100);
       });
@@ -375,7 +375,7 @@
       showStatus('historyStatus', `?已注?${fakeHistoryEntries.length} 条正能量历史记录（当前会话）`, 'success');
     }
     
-    // 添加历史记录条目到显示列?
+    // 添加历史记录条目到显示列
     function addHistoryItem(entry) {
       const list = document.getElementById('historyList');
       
@@ -392,15 +392,15 @@
       list.appendChild(item);
     }
     
-    // 清除假历史记?
+    // 清除假历史记
     function clearFakeHistory() {
-      // 注意：无法清除真实历史记录，只能清除显示的列?
+      // 注意：无法清除真实历史记录，只能清除显示的列
       document.getElementById('historyList').innerHTML = '';
       
-      showStatus('historyStatus', '🗑?已清除注入记录（真实历史记录无法清除?, 'warning');
+      showStatus('historyStatus', '🗑?已清除注入记录（真实历史记录无法清除, 'warning');
     }
     
-    // 显示状态消?
+    // 显示状态消
     function showStatus(elementId, message, type) {
       const statusEl = document.getElementById(elementId);
       statusEl.textContent = message;
@@ -411,7 +411,7 @@
       }, 5000);
     }
     
-    // 初始?
+    // 初始
     window.addEventListener('DOMContentLoaded', () => {
       // 保存原始 Title ?Favicon
       originalTitle = document.title;

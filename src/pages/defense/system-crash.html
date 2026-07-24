@@ -47,7 +47,7 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
 .option .desc { font-size:12px; color:rgba(255,255,255,0.6); }
 .hint { text-align:center; margin-top:20px; font-size:13px; color:rgba(255,255,255,0.5); }
 
-/* 快捷键提?*/
+/* 快捷键提*/
 .shortcuts { margin-top:16px; padding:16px; background:rgba(255,255,255,0.05); border-radius:8px; }
 .shortcuts h3 { font-size:14px; margin-bottom:12px; color:rgba(255,255,255,0.8); }
 .shortcuts div { font-size:13px; padding:4px 0; }
@@ -59,7 +59,7 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
 <!-- 蓝屏 -->
 <div class="bsod" id="bsod">
   <div class="bsod-emoji">:(</div>
-  <div class="bsod-title">你的电脑遇到问题，需要重新启动?/div>
+  <div class="bsod-title">你的电脑遇到问题，需要重新启动/div>
   <div class="bsod-msg">
     我们只收集某些错误信息，然后为你重新启动?br><br>
     如果你想了解更多信息，则可以稍后在线搜索此错误：SYSTEM_SERVICE_EXCEPTION
@@ -92,11 +92,11 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
 <!-- 控制面板 -->
 <div class="panel" id="panel">
   <h2>🚨 系统危机伪装</h2>
-  <p style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:16px;">选择一个伪装场景，全屏显示以掩盖你的活?/p>
+  <p style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:16px;">选择一个伪装场景，全屏显示以掩盖你的活/p>
   
   <div class="option" onclick="showScreen('bsod')">
     <span class="icon">💙</span>
-    <div><div class="label">Windows 蓝屏</div><div class="desc">经典蓝屏，进度条爬升?7%后卡?/div></div>
+    <div><div class="label">Windows 蓝屏</div><div class="desc">经典蓝屏，进度条爬升?7%后卡/div></div>
   </div>
   
   <div class="option" onclick="showScreen('update')">
@@ -115,10 +115,10 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
   </div>
 
   <div class="shortcuts">
-    <h3>?自救快捷?/h3>
-    <div><kbd>ESC</kbd> 显示/隐藏此面?/div>
-    <div><kbd>M</kbd> 一键静?/div>
-    <div><kbd>Ctrl+B</kbd> 一键雾?/div>
+    <h3>?自救快捷/h3>
+    <div><kbd>ESC</kbd> 显示/隐藏此面/div>
+    <div><kbd>M</kbd> 一键静/div>
+    <div><kbd>Ctrl+B</kbd> 一键雾/div>
   </div>
 
   <div class="hint">?ESC 键关闭此面板</div>
@@ -130,7 +130,7 @@ let isPanelOpen = false;
 
 // 显示指定屏幕
 function showScreen(type) {
-  // 隐藏所?
+  // 隐藏所
   ['bsod','update','error502'].forEach(id => {
     document.getElementById(id).classList.remove('active');
   });
@@ -143,7 +143,7 @@ function showScreen(type) {
   document.getElementById('panel').classList.remove('active');
   isPanelOpen = false;
   
-  // 开始进度动?
+  // 开始进度动
   if (type === 'bsod') startBsod();
   if (type === 'update') startUpdate();
   
@@ -186,7 +186,7 @@ function enterFullscreen() {
   else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
 }
 
-// 退?
+// 退
 function exitAll() {
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(()=>{});
@@ -222,7 +222,7 @@ document.addEventListener('keydown', e => {
   
   if (e.key === 'm' || e.key === 'M') {
     if (!e.ctrlKey && !e.shiftKey) {
-      showHint('🔇 已静音（模拟?);
+      showHint('🔇 已静音（模拟);
     }
   }
 });

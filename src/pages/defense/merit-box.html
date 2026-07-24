@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -7,8 +7,8 @@
   <title>职场功德盲盒 - 差不多得</title>
   
   <!-- 样式文件 -->
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>">
@@ -66,7 +66,7 @@
       margin-top: 10px;
     }
     
-    /* 输入负能?*/
+    /* 输入负能*/
     .negative-input {
       margin-top: 30px;
       padding: 20px;
@@ -124,7 +124,7 @@
       letter-spacing: 6px;
     }
     
-    /* 碎纸机动?*/
+    /* 碎纸机动*/
     .shredder-overlay {
       display: none;
       position: fixed;
@@ -207,7 +207,7 @@
       color: var(--color-error);
     }
     
-    /* 周五大释?*/
+    /* 周五大释*/
     .friday-release {
       display: none;
       padding: 20px;
@@ -246,7 +246,7 @@
           🪙
         </div>
         <div class="merit-count" id="meritCount">已攒功德</div>
-        <div class="merit-level" id="meritLevel">段位：职场小?/div>
+        <div class="merit-level" id="meritLevel">段位：职场小/div>
       </div>
       
       <!-- 输入负能?-->
@@ -269,10 +269,10 @@
         <h3>📖 本周受难日记（本地加密存储）</h3>
         <div id="diaryList"></div>
         <div class="friday-release" id="fridayRelease">
-          <h3>🎉 周五到了?/h3>
-          <p>本周的委屈可以粉碎了?/p>
+          <h3>🎉 周五到了/h3>
+          <p>本周的委屈可以粉碎了/p>
           <button class="btn btn-primary" onclick="shredNegativeEnergy()">
-            🗑?碎纸机超?
+            🗑?碎纸机超
           </button>
         </div>
       </div>
@@ -285,7 +285,7 @@
   <div class="shredder-overlay" id="shredderOverlay">
     <div class="shredder-animation">
       <div class="shredder-icon">🗑?/div>
-      <div class="shredder-text" id="shredderText">正在粉碎负能?..</div>
+      <div class="shredder-text" id="shredderText">正在粉碎负能..</div>
     </div>
   </div>
 
@@ -301,14 +301,14 @@
     
     // 段位系统
     const levels = [
-      { min: 0, name: '职场小白', className: 'level-1', desc: '界面紧凑，充满干? },
-      { min: 10, name: '混世新手', name: '混世新手', className: 'level-2', desc: '字体稍圆润，开始放? },
-      { min: 50, name: '摸鱼达人', className: 'level-3', desc: '留白增加，从容不? },
-      { min: 100, name: '老油?, className: 'level-4', desc: '字体圆润，佛系工 },
-      { min: 500, name: '中庸大满?, className: 'level-5', desc: '木纹背景，超脱红? }
+      { min: 0, name: '职场小白', className: 'level-1', desc: '界面紧凑，充满干 },
+      { min: 10, name: '混世新手', name: '混世新手', className: 'level-2', desc: '字体稍圆润，开始放 },
+      { min: 50, name: '摸鱼达人', className: 'level-3', desc: '留白增加，从容不 },
+      { min: 100, name: '老油, className: 'level-4', desc: '字体圆润，佛系工 },
+      { min: 500, name: '中庸大满, className: 'level-5', desc: '木纹背景，超脱红 }
     ];
     
-    // 初始?
+    // 初始
     function init() {
       loadMeritData();
       loadDiaryData();
@@ -355,7 +355,7 @@
       return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
     }
     
-    // 敲木?
+    // 敲木
     function knockWoodenFish() {
       meritCount++;
       
@@ -378,7 +378,7 @@
     function updateMeritDisplay() {
       document.getElementById('meritCount').textContent = `已攒功德{meritCount}`;
       
-      // 检查段?
+      // 检查段
       let newLevel = 1;
       for (let i = levels.length - 1; i >= 0; i--) {
         if (meritCount >= levels[i].min) {
@@ -400,7 +400,7 @@
     function updateLevel() {
       const container = document.getElementById('woodenFishContainer');
       
-      // 移除所有等级样?
+      // 移除所有等级样
       levels.forEach(level => {
         container.classList.remove(level.className);
       });
@@ -446,7 +446,7 @@
       setTimeout(() => effect.remove(), 1000);
     }
     
-    // 保存负能?
+    // 保存负能
     function saveNegativeEnergy() {
       const input = document.getElementById('negativeInput');
       const content = input.value.trim();
@@ -479,7 +479,7 @@
       // 刷新显示
       displayDiaryList(diaryList);
       
-      showNotification('🪙 已加密存储，佛祖已收到你的忏?, 'success', 3000);
+      showNotification('🪙 已加密存储，佛祖已收到你的忏, 'success', 3000);
     }
     
     // 自动保存输入
@@ -523,7 +523,7 @@
       }
     }
     
-    // 检查是否周?
+    // 检查是否周
     function checkFriday() {
       const today = new Date().getDay(); // 0=周日, 5=周五
       
@@ -532,7 +532,7 @@
       }
     }
     
-    // 碎纸机超?
+    // 碎纸机超
     function shredNegativeEnergy() {
       const overlay = document.getElementById('shredderOverlay');
       const textEl = document.getElementById('shredderText');
@@ -549,7 +549,7 @@
       }, 2000);
       
       setTimeout(() => {
-        textEl.textContent = '?本周委屈已全部超度，安心下班?;
+        textEl.textContent = '?本周委屈已全部超度，安心下班;
         
         // 清除本周日记
         const weekKey = getWeekKey();

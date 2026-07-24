@@ -30,7 +30,7 @@
       z-index: 0;
     }
 
-    /* 主容?*/
+    /* 主容*/
     .main-container {
       position: relative;
       z-index: 1;
@@ -120,7 +120,7 @@
       box-shadow: 0 4px 12px rgba(0, 255, 255, 0.4);
     }
 
-    /* 倒计时显?*/
+    /* 倒计时显*/
     .countdown-display {
       display: none;
       text-align: center;
@@ -176,7 +176,7 @@
       color: #0a0;
     }
 
-    /* 进度?*/
+    /* 进度*/
     .progress-container {
       width: 100%;
       max-width: 600px;
@@ -281,7 +281,7 @@
       transform: translateX(-5px);
     }
 
-    /* 响应?*/
+    /* 响应*/
     @media (max-width: 768px) {
       .title {
         font-size: 18px;
@@ -315,9 +315,9 @@
   <div class="main-container" id="mainContainer">
     <!-- 设置面板 -->
     <div class="settings-panel" id="settingsPanel">
-      <h3>?薪资倒计时设?/h3>
+      <h3>?薪资倒计时设/h3>
       <div class="input-group">
-        <label>月薪（元?/label>
+        <label>月薪（元/label>
         <input type="number" id="monthlySalary" placeholder="请输入月薪，例如?0000" value="10000">
       </div>
       <div class="input-group">
@@ -339,7 +339,7 @@
       </div>
 
       <div class="money-display">
-        <div class="money-label">今日已白嫖公?/div>
+        <div class="money-label">今日已白嫖公/div>
         <div class="money-value">
           <span class="currency">¥</span>
           <span id="moneyValue">0.00</span>
@@ -361,7 +361,7 @@
 
   <!-- 下班提醒 -->
   <div class="offwork-alert" id="offworkAlert">
-    <div class="alert-text">差不多得了，滚去下班?/div>
+    <div class="alert-text">差不多得了，滚去下班/div>
     <div class="alert-subtext">今天又是被资本剥削的一天，辛苦?💪</div>
   </div>
 
@@ -413,7 +413,7 @@
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        // 边界检?
+        // 边界检
         if (particle.x < 0 || particle.x > particleCanvas.width) particle.vx *= -1;
         if (particle.y < 0 || particle.y > particleCanvas.height) particle.vy *= -1;
 
@@ -517,7 +517,7 @@
       // 更新金额显示
       document.getElementById('moneyValue').textContent = earnedMoney.toFixed(2);
 
-      // 更新进度?
+      // 更新进度
       const totalWorkMs = workHours * 60 * 60 * 1000;
       const workedMs = workedTime;
       const progress = Math.min(100, (workedMs / totalWorkMs) * 100);
@@ -545,7 +545,7 @@
       // 显示下班提醒
       document.getElementById('offworkAlert').style.display = 'flex';
 
-      // 3秒后开始沙化动?
+      // 3秒后开始沙化动
       setTimeout(() => {
         startSandAnimation();
       }, 3000);
@@ -566,7 +566,7 @@
       const sandParticles = [];
       const sandCount = 1000;
 
-      // 获取屏幕上的所有元素位?
+      // 获取屏幕上的所有元素位
       const elements = document.querySelectorAll('*');
       const elementPositions = [];
 
@@ -607,7 +607,7 @@
           particle.y += particle.vy;
           particle.vy += particle.gravity;
 
-          // 边界检?
+          // 边界检
           if (particle.y < sandCanvas.height) {
             allGone = false;
           }
@@ -637,7 +637,7 @@
     // ============================
     document.getElementById('btnStart').addEventListener('click', startCountdown);
 
-    // 回车键触发开?
+    // 回车键触发开
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' && !isRunning) {
         startCountdown();

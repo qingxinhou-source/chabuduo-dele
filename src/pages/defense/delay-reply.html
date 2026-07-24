@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -7,8 +7,8 @@
   <title>防背锅证据链 - 差不多得</title>
   
   <!-- 样式文件 -->
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡?/text></svg>">
@@ -57,7 +57,7 @@
       margin-top: 8px;
     }
     
-    /* 中庸性价比算法显?*/
+    /* 中庸性价比算法显*/
     .algorithm-display {
       margin-top: 30px;
       padding: 20px;
@@ -167,7 +167,7 @@
       opacity: 1;
     }
     
-    /* 按钮?*/
+    /* 按钮*/
     .btn-group {
       display: flex;
       gap: 15px;
@@ -228,7 +228,7 @@
       <!-- 按钮?-->
       <div class="btn-group" style="justify-content: center;">
         <button class="btn btn-primary btn-lg" id="startBtn" onclick="startAnalysis()">
-          🧠 开始分?
+          🧠 开始分
         </button>
         <button class="btn btn-secondary btn-lg" id="resetBtn" onclick="resetAnalysis()" style="display: none;">
           ↩️ 重新设置
@@ -240,7 +240,7 @@
   </main>
 
   <!-- 复制成功提示 -->
-  <div class="copy-toast" id="copyToast">?已复制到剪贴?/div>
+  <div class="copy-toast" id="copyToast">?已复制到剪贴/div>
 
   <!-- JavaScript文件 -->
   <script type="module" src="../../modules/main.js"></script>
@@ -265,9 +265,9 @@
       
       // 根据已过时间计算中庸延迟
       if (diffMinutes < 5) {
-        // 刚收到，立即回复显得太积?
+        // 刚收到，立即回复显得太积
         optimalDelayMinutes = 27; // 经典27分钟
-        statusText = '当前处于：对方正在焦虑，切勿撞在枪口?;
+        statusText = '当前处于：对方正在焦虑，切勿撞在枪口;
         statusClass = '';
       } else if (diffMinutes < 30) {
         // 已经过了一会，可以适当提前
@@ -275,14 +275,14 @@
         statusText = '当前处于：对方已平静，可适当回应';
         statusClass = '';
       } else if (diffMinutes < 120) {
-        // 过了1-2小时，需要解释一?
+        // 过了1-2小时，需要解释一
         optimalDelayMinutes = 5;
         statusText = '当前处于：需要给出合理解释了';
         statusClass = 'urgent';
       } else {
         // 过了2小时以上，危险区
         optimalDelayMinutes = 0;
-        statusText = '⚠️ 警告：已读不回时间过长，建议立即回复?;
+        statusText = '⚠️ 警告：已读不回时间过长，建议立即回复;
         statusClass = 'urgent';
       }
       
@@ -297,7 +297,7 @@
       };
     }
     
-    // 开始分?
+    // 开始分
     function startAnalysis() {
       const messageTime = document.getElementById('messageTime').value;
       
@@ -306,7 +306,7 @@
         return;
       }
       
-      // 隐藏输入，显示分?
+      // 隐藏输入，显示分
       document.getElementById('messageInput').style.display = 'none';
       document.getElementById('algorithmDisplay').classList.add('active');
       document.getElementById('startBtn').style.display = 'none';
@@ -321,7 +321,7 @@
     
     // 开始倒计
     function startCountdown(receiveTime) {
-      // 立即更新一?
+      // 立即更新一
       updateCountdown(receiveTime);
       
       // 每秒更新
@@ -366,12 +366,12 @@
       
       const templates = [];
       
-      // 模板1：短时拖延（15-30分钟?
+      // 模板1：短时拖延（15-30分钟
       if (diffMinutes < 30) {
         templates.push({
-          title: '模板 A - 深思熟虑型（拖?27 分钟?,
+          title: '模板 A - 深思熟虑型（拖?27 分钟,
           content: `收到，这个点切入非常深刻，我需要内部盘点一下现有资源，一小时后给您初步反馈（实则去上厕所）`,
-          delay: '27 分钟后回?
+          delay: '27 分钟后回
         });
       }
       
@@ -380,16 +380,16 @@
         templates.push({
           title: '模板 B - 忙碌缓冲型（拖延 1 小时,
           content: `刚在开会，看到消息。这个需求确实需要仔细评估，我整理一下思路和所需资源，下?3 点前同步给你`,
-          delay: '1 小时后回?
+          delay: '1 小时后回
         });
       }
       
-      // 模板3：长时拖延（2小时以上?
+      // 模板3：长时拖延（2小时以上
       if (diffMinutes >= 30) {
         templates.push({
-          title: '模板 C - 解释救场型（立即回复?,
+          title: '模板 C - 解释救场型（立即回复,
           content: `抱歉刚看到消息（刚在专注写代码）。这个任务我评估一下工作量，今天下班前给到你初步方案，可以吗？`,
-          delay: '立即回复（带解释?
+          delay: '立即回复（带解释
         });
       }
       
@@ -466,15 +466,15 @@
       document.getElementById('startBtn').style.display = 'inline-block';
       document.getElementById('resetBtn').style.display = 'none';
       
-      // 重置时间输入为当?
+      // 重置时间输入为当
       const now = new Date();
       const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
       document.getElementById('messageTime').value = localDateTime;
     }
     
-    // 初始?
+    // 初始
     window.addEventListener('DOMContentLoaded', () => {
-      // 设置默认时间为当?
+      // 设置默认时间为当
       const now = new Date();
       const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
       document.getElementById('messageTime').value = localDateTime;

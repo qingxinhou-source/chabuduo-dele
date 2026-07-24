@@ -57,7 +57,7 @@
       }
     }
 
-    /* 主容?*/
+    /* 主容*/
     .game-container {
       position: relative;
       z-index: 1;
@@ -150,7 +150,7 @@
       margin-bottom: 40px;
     }
 
-    /* 主游戏区?*/
+    /* 主游戏区*/
     .game-main {
       display: grid;
       grid-template-columns: 1fr 1.5fr 1fr;
@@ -621,7 +621,7 @@
       }
     }
 
-    /* 响应?*/
+    /* 响应*/
     @media (max-width: 1400px) {
       .game-main {
         grid-template-columns: 1fr;
@@ -679,7 +679,7 @@
       <div class="player-info">
         <div class="player-level" id="playerLevel">Lv.1 新人战士</div>
         <div>
-          <div style="font-size: 12px; color: #aaa; margin-bottom: 4px;">经验?/div>
+          <div style="font-size: 12px; color: #aaa; margin-bottom: 4px;">经验/div>
           <div class="player-exp">
             <div class="player-exp-fill" id="playerExpFill" style="width: 0%;"></div>
           </div>
@@ -689,7 +689,7 @@
       <div class="stats">
         <div class="stat-item">
           <div class="stat-value" id="totalWins">0</div>
-          <div class="stat-label">总胜?/div>
+          <div class="stat-label">总胜/div>
         </div>
         <div class="stat-item">
           <div class="stat-value" id="winStreak">0</div>
@@ -697,7 +697,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-value" id="totalScore">0</div>
-          <div class="stat-label">总积?/div>
+          <div class="stat-label">总积/div>
         </div>
       </div>
     </div>
@@ -752,46 +752,46 @@
     const CHARACTERS = [
       {
         id: 'finance',
-        name: '卡报销的财?,
+        name: '卡报销的财,
         emoji: '💰',
-        desc: '永远能找到各种理由卡你的报销，从发票贴得不对到审批流程不?,
+        desc: '永远能找到各种理由卡你的报销，从发票贴得不对到审批流程不,
         difficulty: 4,
         dialogues: [
-          '这个发票抬头不对，退回?,
-          '审批流程不对，你找领导重新批?,
-          '这个月报销额度用完了，下个月再来?,
-          '你这个消费记录不清楚，需要提供详细说明?,
-          '这个费用不符合公司规定，不能报销?
+          '这个发票抬头不对，退回,
+          '审批流程不对，你找领导重新批,
+          '这个月报销额度用完了，下个月再来,
+          '你这个消费记录不清楚，需要提供详细说明,
+          '这个费用不符合公司规定，不能报销
         ],
         weakness: '按规矩办事，留下书面记录，引用公司报销制度'
       },
       {
         id: 'sales',
-        name: '打鸡血的销?,
+        name: '打鸡血的销,
         emoji: '📞',
-        desc: '永远在催你做这个做那个，画大饼一把手，落地能力零?,
+        desc: '永远在催你做这个做那个，画大饼一把手，落地能力零,
         difficulty: 3,
         dialogues: [
           '这个需求很简单，你今天能做完吗？',
-          '客户很急，明天就要，你加个班吧?,
-          '这个改改就行了，不用那么久吧?,
-          '我答应客户了，你必须完成?,
-          '客户说这个必须要，你想办法吧?
+          '客户很急，明天就要，你加个班吧,
+          '这个改改就行了，不用那么久吧,
+          '我答应客户了，你必须完成,
+          '客户说这个必须要，你想办法吧
         ],
-        weakness: '要书面确认，明确排期，让销售签字确认需?
+        weakness: '要书面确认，明确排期，让销售签字确认需
       },
       {
         id: 'colleague',
-        name: '甩锅的奇葩同?,
+        name: '甩锅的奇葩同,
         emoji: '🤡',
         desc: '活儿全是你的，锅全是他的，永远能找到理由甩锅',
         difficulty: 5,
         dialogues: [
-          '这个我当时说了的啊，是你没记住?,
-          '我以为你做了，所以我就没做?,
-          '这个不是我负责的，你找别人吧?,
-          '我当时发邮件说了的，你没看吗?,
-          '这个需求我没参与，你问别人吧?
+          '这个我当时说了的啊，是你没记住,
+          '我以为你做了，所以我就没做,
+          '这个不是我负责的，你找别人吧,
+          '我当时发邮件说了的，你没看吗,
+          '这个需求我没参与，你问别人吧
         ],
         weakness: '所有沟通留痕，邮件抄送领导，会议纪要明确分工'
       },
@@ -802,11 +802,11 @@
         desc: '永远在下班前或周末发消息，期待你秒回，不管你是不是在休息',
         difficulty: 4,
         dialogues: [
-          '在吗？有个急事，你看看?,
-          '这个方案不太满意，你改一下?,
-          '明天早会要讲，你今晚准备一下?,
-          '你看到我消息了吗？怎么不回?,
-          '这个很急，你现在处理一下?
+          '在吗？有个急事，你看看,
+          '这个方案不太满意，你改一下,
+          '明天早会要讲，你今晚准备一下,
+          '你看到我消息了吗？怎么不回,
+          '这个很急，你现在处理一下
         ],
         weakness: '设置边界，延迟回复，保护私人时间，工作时间再处理'
       },
@@ -818,10 +818,10 @@
         difficulty: 2,
         dialogues: [
           '公司今年业绩很好，明年给大家加薪,
-          '这个培训很有用，你周末去参加一下?,
-          '我们公司文化很好，你要多融入?,
-          '这个岗位很有发展前景，你要珍惜?,
-          '公司有股权激励，你要好好表现?
+          '这个培训很有用，你周末去参加一下,
+          '我们公司文化很好，你要多融入,
+          '这个岗位很有发展前景，你要珍惜,
+          '公司有股权激励，你要好好表现
         ],
         weakness: '要书面承诺，不要口头画饼，问清楚具体时间和标
       },
@@ -832,10 +832,10 @@
         desc: '需求永远在变，今天说要这个，明天说要那个，永远没有最终版',
         difficulty: 4,
         dialogues: [
-          '这个需求我改了一下，你重新做?,
-          '客户说要改，我们也没办法?,
-          '这个很简单，你加个班吧?,
-          '我不管技术实现，我只要效果?,
+          '这个需求我改了一下，你重新做,
+          '客户说要改，我们也没办法,
+          '这个很简单，你加个班吧,
+          '我不管技术实现，我只要效果,
           '这个需求紧急，你优先处理
         ],
         weakness: '需求变更要走流程，评估工时，影响项目进度要书面确认'
@@ -844,14 +844,14 @@
         id: 'tech_lead',
         name: '技术独裁的Team Leader',
         emoji: '👨‍?,
-        desc: '代码审查永远能挑出毛病，技术方案必须按他的来，不接受反?,
+        desc: '代码审查永远能挑出毛病，技术方案必须按他的来，不接受反,
         difficulty: 4,
         dialogues: [
-          '你这个代码写得不行，重写?,
-          '这个技术方案不行，按我说的做?,
-          '你经验不够，别跟我争论?,
-          '我说的就是标准，你照做就行?,
-          '这个bug是你写的吧？要注意质量?
+          '你这个代码写得不行，重写,
+          '这个技术方案不行，按我说的做,
+          '你经验不够，别跟我争论,
+          '我说的就是标准，你照做就行,
+          '这个bug是你写的吧？要注意质量
         ],
         weakness: '用数据和文档说话，引用行业最佳实践，保持专业态度'
       },
@@ -862,11 +862,11 @@
         desc: '永远以安全为由卡你的权限申请，明明很简单的事要走一个月流程',
         difficulty: 3,
         dialogues: [
-          '这个权限不能给你，不安全?,
-          '你要这个权限干嘛？先写申请?,
-          '这个需要领导审批，你等通知?,
-          '公司安全规定，我也没办法?,
-          '你这个需求不符合安全规范?
+          '这个权限不能给你，不安全,
+          '你要这个权限干嘛？先写申请,
+          '这个需要领导审批，你等通知,
+          '公司安全规定，我也没办法,
+          '你这个需求不符合安全规范
         ],
         weakness: '走正式流程，提供业务理由，找领导签字批准'
       }
@@ -875,22 +875,22 @@
     const CARDS = [
       {
         id: 'rule',
-        name: '中庸·按规矩办?,
+        name: '中庸·按规矩办,
         emoji: '📋',
-        desc: '拿出公司规章制度，按流程走，不急不?,
+        desc: '拿出公司规章制度，按流程走，不急不,
         winRate: 0.85,
         score: 90,
-        feedback: '成功！对方被规矩卡住，你稳稳地按流程推进，对方无话可说?,
+        feedback: '成功！对方被规矩卡住，你稳稳地按流程推进，对方无话可说,
         unlockLevel: 1
       },
       {
         id: 'delay',
         name: '中庸·合理拖延',
         emoji: '?,
-        desc: '不拒绝也不马上做，给出合理理由拖?,
+        desc: '不拒绝也不马上做，给出合理理由拖,
         winRate: 0.75,
         score: 80,
-        feedback: '成功！你给出了合理的延迟理由，对方无法强迫你立即执行?,
+        feedback: '成功！你给出了合理的延迟理由，对方无法强迫你立即执行,
         unlockLevel: 1
       },
       {
@@ -900,17 +900,17 @@
         desc: '所有沟通都留邮件记录，抄送相关人',
         winRate: 0.90,
         score: 95,
-        feedback: '大成功！你有完整的邮件记录，对方想甩锅也甩不掉?,
+        feedback: '大成功！你有完整的邮件记录，对方想甩锅也甩不掉,
         unlockLevel: 2
       },
       {
         id: 'boundary',
         name: '中庸·设立边界',
         emoji: '🚧',
-        desc: '明确告知工作时间和职责范?,
+        desc: '明确告知工作时间和职责范,
         winRate: 0.70,
         score: 75,
-        feedback: '成功！你明确了边界，对方知道你不是随便欺负的?,
+        feedback: '成功！你明确了边界，对方知道你不是随便欺负的,
         unlockLevel: 2
       },
       {
@@ -920,7 +920,7 @@
         desc: '礼貌地把问题反馈给上级，让领导做决定',
         winRate: 0.80,
         score: 85,
-        feedback: '成功！领导出面解决了问题，你在旁边看戏就好?,
+        feedback: '成功！领导出面解决了问题，你在旁边看戏就好,
         unlockLevel: 3
       },
       {
@@ -930,7 +930,7 @@
         desc: '表面上积极配合，实际上慢慢磨',
         winRate: 0.65,
         score: 70,
-        feedback: '一般成功。你表面上配合，实际上拖住了对方节奏?,
+        feedback: '一般成功。你表面上配合，实际上拖住了对方节奏,
         unlockLevel: 3
       },
       {
@@ -940,7 +940,7 @@
         desc: '用幽默的方式化解尴尬，让对方不好发作',
         winRate: 0.72,
         score: 78,
-        feedback: '成功！你用幽默化解了紧张气氛，对方也不好意思太过分?,
+        feedback: '成功！你用幽默化解了紧张气氛，对方也不好意思太过分,
         unlockLevel: 4
       },
       {
@@ -950,7 +950,7 @@
         desc: '用数据和事实说话，让对方无法反驳',
         winRate: 0.88,
         score: 92,
-        feedback: '大成功！你用数据证明了自己的观点，对方哑口无言?,
+        feedback: '大成功！你用数据证明了自己的观点，对方哑口无言,
         unlockLevel: 4
       },
       {
@@ -960,7 +960,7 @@
         desc: '联合其他同事一起对抗，形成舆论压力',
         winRate: 0.82,
         score: 88,
-        feedback: '成功！多个同事一起反馈，对方顶不住压力，只能妥协?,
+        feedback: '成功！多个同事一起反馈，对方顶不住压力，只能妥协,
         unlockLevel: 5
       },
       {
@@ -970,7 +970,7 @@
         desc: '不争不抢，佛系应对，让对方一拳打在棉花上',
         winRate: 0.68,
         score: 72,
-        feedback: '成功！你佛系应对，对方使不出力气，只能放弃?,
+        feedback: '成功！你佛系应对，对方使不出力气，只能放弃,
         unlockLevel: 5
       }
     ];
@@ -1006,7 +1006,7 @@
       },
       {
         id: 'streak_3',
-        name: '三连?,
+        name: '三连,
         emoji: '🔥',
         desc: '达成3连胜',
         condition: (stats) => stats.maxStreak >= 3
@@ -1020,7 +1020,7 @@
       },
       {
         id: 'streak_10',
-        name: '十步杀一?,
+        name: '十步杀一,
         emoji: '💫',
         desc: '达成10连胜',
         condition: (stats) => stats.maxStreak >= 10
@@ -1029,21 +1029,21 @@
         id: 'score_1000',
         name: '千分达人',
         emoji: '💯',
-        desc: '总积分达?000',
+        desc: '总积分达到000',
         condition: (stats) => stats.totalScore >= 1000
       },
       {
         id: 'score_5000',
-        name: '积分王?,
+        name: '积分王,
         emoji: '🌟',
-        desc: '总积分达?000',
+        desc: '总积分达到000',
         condition: (stats) => stats.totalScore >= 5000
       },
       {
         id: 'all_characters',
-        name: '全角色体?,
+        name: '全角色体,
         emoji: '🎯',
-        desc: '与所有角色对线至少一?,
+        desc: '与所有角色对线至少一,
         condition: (stats) => stats.characterCount >= CHARACTERS.length
       }
     ];
@@ -1051,9 +1051,9 @@
     const LEVELS = [
       { level: 1, name: '新人战士', expNeeded: 0 },
       { level: 2, name: '初级对线, expNeeded: 100 },
-      { level: 3, name: '中级谈判?, expNeeded: 300 },
+      { level: 3, name: '中级谈判, expNeeded: 300 },
       { level: 4, name: '高级心理, expNeeded: 600 },
-      { level: 5, name: '职场老油?, expNeeded: 1000 },
+      { level: 5, name: '职场老油, expNeeded: 1000 },
       { level: 6, name: '对线宗师', expNeeded: 1500 },
       { level: 7, name: '职场传说', expNeeded: 2500 }
     ];
@@ -1076,11 +1076,11 @@
       characterCount: 0,
       charactersFaced: [],
       achievements: [],
-      unlockedCards: ['rule', 'delay'] // 初始解锁2张卡?
+      unlockedCards: ['rule', 'delay'] // 初始解锁2张卡
     };
 
     // ============================
-    // 初始?
+    // 初始
     // ============================
     function initGame() {
       loadPlayerData();
@@ -1240,19 +1240,19 @@
       setTimeout(() => {
         if (isWin) {
           const responses = [
-            '好吧，你说得有道理，我考虑一下?,
-            '?..你说的也有道理，那就按你说的办吧?,
-            '行吧，这次就先这样?,
-            '你说得对，是我考虑不周?
+            '好吧，你说得有道理，我考虑一下,
+            '?..你说的也有道理，那就按你说的办吧,
+            '行吧，这次就先这样,
+            '你说得对，是我考虑不周
           ];
           const response = responses[Math.floor(Math.random() * responses.length)];
           addDialogue(currentCharacter.emoji, currentCharacter.name, response, false);
         } else {
           const responses = [
-            '不行，这个不行，你必须按我说的做?,
-            '你这个理由不充分，我不接受?,
+            '不行，这个不行，你必须按我说的做,
+            '你这个理由不充分，我不接受,
             '别废话，赶紧做！',
-            '你这样不行，换个工作方式吧?
+            '你这样不行，换个工作方式吧
           ];
           const response = responses[Math.floor(Math.random() * responses.length)];
           addDialogue(currentCharacter.emoji, currentCharacter.name, response, false);
@@ -1262,13 +1262,13 @@
         setTimeout(() => {
           showResult(card, isWin, score);
           
-          // 保存到历?
+          // 保存到历
           saveHistory(currentCharacter, card, isWin, score);
           
           // 更新玩家数据
           updatePlayerStats(isWin, score);
           
-          // 下一?
+          // 下一
           currentDialogueIndex++;
           if (currentDialogueIndex < currentCharacter.dialogues.length) {
             setTimeout(() => {
@@ -1302,7 +1302,7 @@
           <h4>🎯 对方弱点</h4>
           <p>${currentCharacter.weakness}</p>
           <h4>📝 下次对线建议</h4>
-          <p>${isWin ? '继续保持这种策略，让对方知道你不是好欺负的！' : '换个策略试试，或者联合其他同事一起对抗?}</p>
+          <p>${isWin ? '继续保持这种策略，让对方知道你不是好欺负的！' : '换个策略试试，或者联合其他同事一起对抗}</p>
         </div>
         <button class="btn-next" onclick="resetBattle()">继续对线</button>
       `;
@@ -1350,13 +1350,13 @@
       playerData.totalScore += score;
       playerData.exp += score;
 
-      // 检查升?
+      // 检查升
       checkLevelUp();
 
-      // 检查成?
+      // 检查成
       checkAchievements();
 
-      // 解锁新卡?
+      // 解锁新卡
       unlockNewCards();
 
       // 保存数据
@@ -1372,7 +1372,7 @@
     }
 
     // ============================
-    // 检查升?
+    // 检查升
     // ============================
     function checkLevelUp() {
       for (let i = LEVELS.length - 1; i >= 0; i--) {
@@ -1385,7 +1385,7 @@
     }
 
     // ============================
-    // 解锁新卡?
+    // 解锁新卡
     // ============================
     function unlockNewCards() {
       CARDS.forEach(card => {
@@ -1397,7 +1397,7 @@
     }
 
     // ============================
-    // 检查成?
+    // 检查成
     // ============================
     function checkAchievements() {
       ACHIEVEMENTS.forEach(achievement => {
@@ -1451,7 +1451,7 @@
       const levelData = LEVELS.find(l => l.level === playerData.level) || LEVELS[LEVELS.length - 1];
       document.getElementById('playerLevel').textContent = `Lv.${playerData.level} ${levelData.name}`;
 
-      // 经验?
+      // 经验
       const nextLevel = LEVELS.find(l => l.level === playerData.level + 1);
       let expPercent = 0;
       if (nextLevel) {

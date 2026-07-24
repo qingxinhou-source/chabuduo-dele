@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚽</text></svg>">
   
   <style>
-    /* 带薪如厕结算器样?*/
+    /* 带薪如厕结算器样*/
     .salary-calculator {
       max-width: 600px;
       margin: 40px auto;
@@ -55,7 +55,7 @@
       margin-top: 8px;
     }
     
-    /* 计时器显?*/
+    /* 计时器显*/
     .timer-display {
       text-align: center;
       padding: 40px 20px;
@@ -199,7 +199,7 @@
           value="10000"
         >
         <div class="hint">
-          ?21.75 ?月? 小时/天计算时
+          ?21.75 ?月 小时/天计算时
         </div>
       </div>
       
@@ -207,17 +207,17 @@
       <div class="timer-display" id="timerDisplay">
         <div style="font-size: 18px; opacity: 0.9;">⏱️ 带薪时间</div>
         <div class="timer-time" id="timerTime">00:00</div>
-        <div class="timer-money" id="timerMoney">已赚?.00 ?/div>
-        <div class="timer-status" id="timerStatus">正在为你赚钱?..</div>
+        <div class="timer-money" id="timerMoney">已赚.00 ?/div>
+        <div class="timer-status" id="timerStatus">正在为你赚钱..</div>
       </div>
       
       <!-- 按钮?-->
       <div class="btn-group">
         <button class="btn btn-primary btn-lg" id="startBtn" onclick="startTimer()">
-          💰 开始带薪如?
+          💰 开始带薪如
         </button>
         <button class="btn btn-stop btn-lg" id="stopBtn" onclick="stopTimer()" style="display: none;">
-          结束并结?
+          结束并结
         </button>
       </div>
       
@@ -308,7 +308,7 @@
       // 开始计
       timerInterval = setInterval(updateTimer, 1000);
       
-      // 监听 ESC 键（低调模式?
+      // 监听 ESC 键（低调模式
       document.addEventListener('keydown', handleKeydown);
     }
     
@@ -322,7 +322,7 @@
       const timeStr = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
       const money = (elapsedSeconds / 3600 * hourlyRate).toFixed(2);
       
-      // 更新主显?
+      // 更新主显
       document.getElementById('timerTime').textContent = timeStr;
       document.getElementById('timerMoney').textContent = `已赚?{money} 元`;
       
@@ -330,21 +330,21 @@
       document.getElementById('lpTime').textContent = timeStr;
       document.getElementById('lpMoney').textContent = money;
       
-      // 更新状态提?
+      // 更新状态提
       updateStatus(elapsedSeconds);
     }
     
-    // 更新状态提?
+    // 更新状态提
     function updateStatus(seconds) {
       const statusEl = document.getElementById('timerStatus');
       
-      if (seconds < 300) { // 5分钟?
+      if (seconds < 300) { // 5分钟
         statusEl.textContent = '刚刚离开，很快就回来...';
-      } else if (seconds < 600) { // 10分钟?
-        statusEl.textContent = '正在为你赚钱?..';
-      } else if (seconds < 900) { // 15分钟?
+      } else if (seconds < 600) { // 10分钟
+        statusEl.textContent = '正在为你赚钱..';
+      } else if (seconds < 900) { // 15分钟
         statusEl.textContent = '老板应该不会发现...';
-      } else if (seconds < 1800) { // 30分钟?
+      } else if (seconds < 1800) { // 30分钟
         statusEl.textContent = '⚠️ 注意：离开时间有点长了';
       } else { // 超过30分钟
         statusEl.textContent = '🚨 警告：建议尽快返回工位！';

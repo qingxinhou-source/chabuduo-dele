@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
 <script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>反向排期任务拆解?- 差不多得</title>
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <title>反向排期任务拆解锁- 差不多得</title>
+  <script type="module" src="/src/css-entry.js"></script>
+  
   <style>
-    /* 甘特图样?*/
+    /* 甘特图样*/
     .gantt-container {
       margin-top: var(--space-lg);
       overflow-x: auto;
@@ -123,14 +123,14 @@
     <!-- 标标题-->
     <div class="section" style="text-align: center;">
       <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--space-sm);">
-        📅 "反向排期"任务拆解?
+        📅 "反向排期"任务拆解
       </h1>
       <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
-        根据Deadline自动拆解任务，科学植?5%缓冲时间，生成既专业又留有余地的防催排期?
+        根据Deadline自动拆解任务，科学植入5%缓冲时间，生成既专业又留有余地的防催排期
       </p>
     </div>
 
-    <!-- 输入?-->
+    <!-- 输入口-->
     <div class="card" style="margin-bottom: var(--space-2xl);">
       <div class="grid grid-2 gap-lg">
         <div>
@@ -171,11 +171,11 @@
 
       <div class="flex gap-md" style="margin-top: var(--space-lg);">
         <button class="btn btn-primary btn-lg" onclick="generateSchedule()">
-          📊 生成防催排期?
+          📊 生成防催排期
         </button>
         <div class="flex items-center gap-sm text-hint" style="font-size: var(--font-size-sm);">
           <span>💡</span>
-          <span>将自动植?5%缓冲时间</span>
+          <span>将自动植入5%缓冲时间</span>
         </div>
       </div>
     </div>
@@ -191,11 +191,11 @@
           </div>
           <div>
             <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="workDays">0</div>
-            <div style="font-size: var(--font-size-sm); opacity: 0.9;">实际工作（天?/div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">实际工作（天/div>
           </div>
           <div>
             <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="bufferDays">0</div>
-            <div style="font-size: var(--font-size-sm); opacity: 0.9;">缓冲时间（天?/div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">缓冲时间（天/div>
           </div>
         </div>
       </div>
@@ -208,7 +208,7 @@
 
       <!-- 甘特?-->
       <div class="section">
-        <h3 style="margin-bottom: var(--space-lg);">📊 可视化排?/h3>
+        <h3 style="margin-bottom: var(--space-lg);">📊 可视化排/h3>
         <div class="gantt-container">
           <div class="gantt-chart" id="ganttChart"></div>
         </div>
@@ -216,7 +216,7 @@
 
       <!-- 操作按钮 -->
       <div class="flex gap-md" style="margin-top: var(--space-2xl); margin-bottom: var(--space-3xl);">
-        <button class="btn btn-primary" onclick="copySchedule()">📋 复制排期?/button>
+        <button class="btn btn-primary" onclick="copySchedule()">📋 复制排期/button>
         <button class="btn btn-secondary" onclick="exportMarkdown()">📝 导出Markdown</button>
         <button class="btn btn-secondary" onclick="exportImage()">🖼?导出图片</button>
       </div>
@@ -228,7 +228,7 @@
 
   <script>
     // ============================
-    // 初始?
+    // 初始
     // ============================
     document.addEventListener('DOMContentLoaded', () => {
       // 设置默认deadline?天后
@@ -247,7 +247,7 @@
       const taskDesc = document.getElementById('taskDesc').value.trim();
 
       if (!taskName) {
-        alert('请输入任务名?);
+        alert('请输入任务名);
         return;
       }
 
@@ -281,10 +281,10 @@
       // 渲染任务列表
       renderTaskList(tasks);
 
-      // 渲染甘特?
+      // 渲染甘特
       renderGanttChart(tasks, totalDays);
 
-      // 显示结果?
+      // 显示结果
       document.getElementById('resultSection').style.display = 'block';
       document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
 
@@ -298,13 +298,13 @@
     // 生成任务清单
     // ============================
     function generateTasks(taskName, taskDesc, workDays, deadline) {
-      // 标准4-5步拆?
+      // 标准4-5步拆
       const taskTemplates = [
         { name: '需求分析与方案设计', ratio: 0.15 },
         { name: '核心功能开启, ratio: 0.35 },
         { name: '功能联调与测, ratio: 0.25 },
-        { name: '问题修复与优?, ratio: 0.15 },
-        { name: '交付准备与文档编?, ratio: 0.10 }
+        { name: '问题修复与优, ratio: 0.15 },
+        { name: '交付准备与文档编, ratio: 0.10 }
       ];
 
       const tasks = [];
@@ -349,14 +349,14 @@
               ${formatDate(task.startDate)} ~ ${formatDate(task.endDate)} (${task.days}?
             </div>
           </div>
-          ${task.hasBuffer ? '<div class="buffer-badge">含缓?/div>' : ''}
+          ${task.hasBuffer ? '<div class="buffer-badge">含缓/div>' : ''}
         `;
         taskList.appendChild(item);
       });
     }
 
     // ============================
-    // 渲染甘特?
+    // 渲染甘特
     // ============================
     function renderGanttChart(tasks, totalDays) {
       const chart = document.getElementById('ganttChart');

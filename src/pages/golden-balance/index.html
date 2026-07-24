@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>黄金中庸秤 - 差不多得了</title>
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
   <style>
-    /* 中庸秤主体样?*/
+    /* 中庸秤主体样*/
     .balance-container {
       max-width: 800px;
       margin: var(--space-2xl) auto;
@@ -31,7 +31,7 @@
       font-size: var(--font-size-lg);
     }
 
-    /* 输入框区?*/
+    /* 输入框区*/
     .input-section {
       background: var(--color-white);
       border-radius: var(--radius-lg);
@@ -88,7 +88,7 @@
       animation: fadeIn 0.5s ease;
     }
 
-    /* 中庸指数仪表?*/
+    /* 中庸指数仪表*/
     .balance-meter {
       text-align: center;
       margin-bottom: var(--space-xl);
@@ -347,26 +347,26 @@
     <!-- 页面标题 -->
     <div class="balance-header">
       <h2>⚖️ 黄金中庸/h2>
-      <p>衡量你的职场表达是否达到"中庸之道"的完美平?/p>
+      <p>衡量你的职场表达是否达到"中庸之道"的完美平/p>
     </div>
 
     <!-- 输入区域 -->
     <div class="input-section">
       <h3>📝 输入你的职场表达</h3>
       <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-md);">
-        粘贴你的周报、邮件、工作群消息等内容，系统将分析其中庸指数并给出改进建议?
+        粘贴你的周报、邮件、工作群消息等内容，系统将分析其中庸指数并给出改进建议
       </p>
       <textarea 
         id="inputText" 
-        placeholder="例如?
-本周我完成了登录模块的开发，代码质量非常高，没有一个人能写出比我更优雅的代码。我觉得这个项目没有我肯定做不成?
+        placeholder="例如
+本周我完成了登录模块的开发，代码质量非常高，没有一个人能写出比我更优雅的代码。我觉得这个项目没有我肯定做不成
 
 （点击下方示例快速体验）"
       ></textarea>
 
       <!-- 示例按钮 -->
       <div class="examples">
-        <span style="font-size: var(--font-size-xs); color: var(--color-text-placeholder); line-height: 32px;">示例?/span>
+        <span style="font-size: var(--font-size-xs); color: var(--color-text-placeholder); line-height: 32px;">示例/span>
         <button class="example-btn" onclick="loadExample('arrogant')">过于锋芒</button>
         <button class="example-btn" onclick="loadExample('lazy')">过于敷衍</button>
         <button class="example-btn" onclick="loadExample('perfect')">中庸典范</button>
@@ -374,7 +374,7 @@
       </div>
 
       <button class="btn btn-primary btn-lg analyze-btn" onclick="analyzeText()">
-        ⚖️ 开始衡?
+        ⚖️ 开始衡
       </button>
     </div>
 
@@ -443,7 +443,7 @@
     };
 
     // ============================
-    // 中庸分析算法（纯前端模拟?
+    // 中庸分析算法（纯前端模拟
     // ============================
     function analyzeBalance(text) {
       const result = {
@@ -456,7 +456,7 @@
 
       // 1. 谦逊度 (Humility)
       let humilityScore = 50;
-      const arrogantWords = ['?, '我的', '我做?, '我完?, '我觉?, '我认?, '最?, '最?, '完美', '无敌'];
+      const arrogantWords = ['?, '我的', '我做, '我完, '我觉, '我认, '最, '最, '完美', '无敌'];
       const modestWords = ['我们', '团队', '同事', '帮忙', '建议', '学习', '改进', '优化', '感谢'];
       
       let arrogantCount = 0;
@@ -477,8 +477,8 @@
         humilityScore = Math.min(100, 50 + (modestCount - arrogantCount) * 10);
       }
 
-      // 过于卑微检?
-      const boringWords = ['我不?, '我太?, '活该', '都是我的?, '我一无是?];
+      // 过于卑微检
+      const boringWords = ['我不, '我太, '活该', '都是我的, '我一无是];
       let boringCount = 0;
       boringWords.forEach(word => {
         if (text.includes(word)) boringCount++;
@@ -492,13 +492,13 @@
         score: humilityScore,
         desc: humilityScore > 70 ? '表达谦逊，团队友好' : 
               humilityScore > 40 ? '基本谦逊，可以更好' :
-              humilityScore > 20 ? '稍显锋芒，注意措? : '过于自大或过于卑?
+              humilityScore > 20 ? '稍显锋芒，注意措 : '过于自大或过于卑
       };
 
       // 2. 专业?(Professionalism)
       let profScore = 50;
-      const proWords = ['完成', '开?, '测试', '上线', '优化', '模块', '功能', '接口', '数据', '文档'];
-      const vagueWords = ['东西', '那个', '这个', '差不?, '还行', '算了', '随便'];
+      const proWords = ['完成', '开, '测试', '上线', '优化', '模块', '功能', '接口', '数据', '文档'];
+      const vagueWords = ['东西', '那个', '这个', '差不, '还行', '算了', '随便'];
       
       let proCount = 0;
       let vagueCount = 0;
@@ -514,7 +514,7 @@
       profScore = Math.min(100, Math.max(0, 50 + proCount * 5 - vagueCount * 10));
 
       result.dimensions.professionalism = {
-        label: '专业?,
+        label: '专业,
         score: profScore,
         desc: profScore > 70 ? '表达专业，内容具 : 
               profScore > 40 ? '基本专业，可增加细节' : '表达模糊，缺乏专业度'
@@ -523,7 +523,7 @@
       // 3. 积极?(Positivity)
       let posScore = 50;
       const posWords = ['完成', '推进', '优化', '提升', '改进', '解决', '成功', '达成'];
-      const negWords = ['做不?, '?, '?, '不行', '完蛋', '算了', '麻烦'];
+      const negWords = ['做不, '?, '?, '不行', '完蛋', '算了', '麻烦'];
       
       let posCount = 0;
       let negCount = 0;
@@ -539,15 +539,15 @@
       posScore = Math.min(100, Math.max(0, 50 + posCount * 8 - negCount * 15));
 
       result.dimensions.positivity = {
-        label: '积极?,
+        label: '积极,
         score: posScore,
         desc: posScore > 70 ? '积极向上，结果导 : 
-              posScore > 40 ? '态度尚可，可更积? : '消极抱怨，影响团队'
+              posScore > 40 ? '态度尚可，可更积 : '消极抱怨，影响团队'
       };
 
       // 4. 客观?(Objectivity)
       let objScore = 50;
-      const subjectiveWords = ['我觉?, '我认?, '肯定', '绝对', '一?, '必须'];
+      const subjectiveWords = ['我觉, '我认, '肯定', '绝对', '一, '必须'];
       const objectiveWords = ['数据显示', '结果表明', '根据', '统计', '分析'];
       
       let subCount = 0;
@@ -564,16 +564,16 @@
       objScore = Math.min(100, Math.max(0, 50 + objCount * 10 - subCount * 8));
 
       result.dimensions.objectivity = {
-        label: '客观?,
+        label: '客观,
         score: objScore,
-        desc: objScore > 70 ? '客观有据，数据支? : 
-              objScore > 40 ? '基本客观，可增加数据' : '过于主观，缺乏依?
+        desc: objScore > 70 ? '客观有据，数据支 : 
+              objScore > 40 ? '基本客观，可增加数据' : '过于主观，缺乏依
       };
 
       // 5. 协作?(Collaboration)
       let colScore = 50;
       const colWords = ['我们', '团队', '协作', '配合', '支持', '帮助', '共同'];
-      const soloWords = ['?, '我的', '只有?, '没人?, '全都?];
+      const soloWords = ['?, '我的', '只有, '没人, '全都];
       
       let colCount = 0;
       let soloCount = 0;
@@ -589,10 +589,10 @@
       colScore = Math.min(100, Math.max(0, 50 + colCount * 8 - soloCount * 12));
 
       result.dimensions.collaboration = {
-        label: '协作?,
+        label: '协作,
         score: colScore,
         desc: colScore > 70 ? '团队协作，共赢思维' : 
-              colScore > 40 ? '基本协作，可更开? : '个人英雄主义，缺乏协?
+              colScore > 40 ? '基本协作，可更开 : '个人英雄主义，缺乏协
       };
 
       // 计算总分
@@ -607,15 +607,15 @@
       } else if (result.totalScore >= 60) {
         result.level = '良好平衡';
         result.levelClass = 'level-good';
-        result.levelDesc = '不错！你的表达基本符合中庸之道，只有个别维度需要调整?;
+        result.levelDesc = '不错！你的表达基本符合中庸之道，只有个别维度需要调整;
       } else if (result.totalScore >= 40) {
-        result.level = '需要改?;
+        result.level = '需要改;
         result.levelClass = 'level-warning';
-        result.levelDesc = '你的表达有些偏离中庸之道，建议根据下方建议进行调整?;
+        result.levelDesc = '你的表达有些偏离中庸之道，建议根据下方建议进行调整;
       } else {
         result.level = '严重失衡';
         result.levelClass = 'level-danger';
-        result.levelDesc = '警告！你的表达严重偏离中庸之道，容易引起同事或领导不满。请立即改进?;
+        result.levelDesc = '警告！你的表达严重偏离中庸之道，容易引起同事或领导不满。请立即改进;
       }
 
       // 生成改进建议
@@ -628,29 +628,29 @@
               result.suggestions.push('如果过于卑微，要适当展示自己的贡献，不要妄自菲薄');
               break;
             case '专业?:
-              result.suggestions.push('使用更专业的词汇，避?东西"?那个"等模糊表?);
+              result.suggestions.push('使用更专业的词汇，避?东西"?那个"等模糊表);
               result.suggestions.push('增加具体的数据和事实支撑，如"完成XX功能，提升XX%性能"');
               break;
             case '积极?:
-              result.suggestions.push('用积极的动词替代消极表达，如"推进"替代"差不?');
+              result.suggestions.push('用积极的动词替代消极表达，如"推进"替代"差不');
               result.suggestions.push('聚焦解决方案而非问题本身');
               break;
             case '客观?:
-              result.suggestions.push('用数据和事实说话，减?我觉??我认?等主观表?);
-              result.suggestions.push('增加"数据显示"?结果表明"等客观依?);
+              result.suggestions.push('用数据和事实说话，减?我觉??我认?等主观表);
+              result.suggestions.push('增加"数据显示"?结果表明"等客观依);
               break;
             case '协作?:
               result.suggestions.push('强调团队协作成果，而非个人英雄主义');
-              result.suggestions.push('多用"我们"替代"?，展示团队意?);
+              result.suggestions.push('多用"我们"替代"?，展示团队意);
               break;
           }
         }
       });
 
-      // 如果没有严重问题，给出维护建?
+      // 如果没有严重问题，给出维护建
       if (result.suggestions.length === 0) {
-        result.suggestions.push('保持当前的中庸表达风格，既不邀功也不背?);
-        result.suggestions.push('在适当场合可以适度展示个人贡献，但要以团队成果为前?);
+        result.suggestions.push('保持当前的中庸表达风格，既不邀功也不背);
+        result.suggestions.push('在适当场合可以适度展示个人贡献，但要以团队成果为前);
         result.suggestions.push('继续保持专业、客观、积极的表达方式');
       }
 
@@ -682,7 +682,7 @@
       const resultSection = document.getElementById('resultSection');
       resultSection.classList.add('active');
 
-      // 更新仪表?
+      // 更新仪表
       updateMeter(result.totalScore);
 
       // 更新等级
@@ -698,14 +698,14 @@
       // 更新改进建议
       updateSuggestions(result.suggestions);
 
-      // 保存到历史记?
+      // 保存到历史记
       saveToHistory(text, result.totalScore);
 
-      // 滚动到结果区?
+      // 滚动到结果区
       resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // 更新仪表?
+    // 更新仪表
     function updateMeter(score) {
       const meterFill = document.getElementById('meterFill');
       const meterScore = document.getElementById('meterScore');
@@ -786,7 +786,7 @@
       });
     }
 
-    // 保存到历史记?
+    // 保存到历史记
     function saveToHistory(text, score) {
       let history = JSON.parse(localStorage.getItem('balanceHistory') || '[]');
       
@@ -842,7 +842,7 @@
       });
     }
 
-    // 初始?
+    // 初始
     document.addEventListener('DOMContentLoaded', () => {
       loadHistory();
 

@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>会议纪要废话过滤?- 差不多得</title>
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/main.css">
+  <script type="module" src="/src/css-entry.js"></script>
+  
 </head>
 <body>
   <!-- 头部导航 -->
@@ -24,17 +24,17 @@
         🎯 会议纪要"废话过滤"工具
       </h1>
       <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
-        将冗长的语音转文字内容信息瘦身，精准提炼出：?Owner)、什么时Timeline)、交付什?Deliverable)
+        将冗长的语音转文字内容信息瘦身，精准提炼出：?Owner)、什么时Timeline)、交付什么Deliverable)
       </p>
     </div>
 
     <!-- 主功能区 -->
     <div class="grid grid-2" style="gap: var(--space-xl);">
-      <!-- 输入?-->
+      <!-- 输入口-->
       <div class="card">
         <h3 style="margin-bottom: var(--space-md);">📥 输入会议内容</h3>
         <p class="text-hint" style="font-size: var(--font-size-sm); margin-bottom: var(--space-md);">
-          粘贴语音转文字内容，或手动输入会议记?..
+          粘贴语音转文字内容，或手动输入会议记..
         </p>
         <textarea 
           class="input textarea" 
@@ -68,7 +68,7 @@
 
         <!-- 操作按钮 -->
         <div class="flex gap-sm" style="margin-top: var(--space-lg);">
-          <button class="btn btn-primary" onclick="filterMeeting()">🎯 开始过?/button>
+          <button class="btn btn-primary" onclick="filterMeeting()">🎯 开始过/button>
           <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果</button>
         </div>
       </div>
@@ -114,13 +114,13 @@
     // 加载示例
     // ============================
     function loadExample() {
-      const example = `主持人：好的，我们开始今天的周会。首先，张三你来说一下上周的进度?
-张三：呃，我上周主要是做了登录功能，然后还改了几个bug，嗯...大概完成。0%吧，可能还需要几天?
+      const example = `主持人：好的，我们开始今天的周会。首先，张三你来说一下上周的进度
+张三：呃，我上周主要是做了登录功能，然后还改了几个bug，嗯...大概完成。0%吧，可能还需要几天
 李四：我这边数据库设计完成了，但是性能有点问题，可能需要优化一下，预计本周三能搞定
-王五：前端页面我已经写好了，不过还要和后端联调，这个可能需要到下周?
+王五：前端页面我已经写好了，不过还要和后端联调，这个可能需要到下周
 主持人：好的，那我们这周的目标是：
 张三：我这周三应该能全部完成。
-李四：我周三完成数据库优化?
+李四：我周三完成数据库优化
 王五：我可能要下周一了。
 主持人：好的，那大家加油。`;
 
@@ -135,7 +135,7 @@
       const text = inputText.value.trim();
       
       if (!text) {
-        alert('请输入会议内?);
+        alert('请输入会议内);
         return;
       }
 
@@ -172,7 +172,7 @@
       // 识别废话模式
       const noisePatterns = [
         /^(好的|嗯|啊|呃|那个|就是)/,
-        /^(我们开始|首先|然后|接下?/,
+        /^(我们开始|首先|然后|接下/,
         /(大概|可能|应该|也许)/,
         /^(好的|ok|OK|好的好的)/
       ];
@@ -196,20 +196,20 @@
           return;
         }
 
-        // 提取行动?
+        // 提取行动
         const actionMatch = line.match(/(.+?)[?](.+)/);
         if (actionMatch) {
           const owner = actionMatch[1].trim();
           const content = actionMatch[2].trim();
 
           // 提取时间
-          let timeline = '未明?;
+          let timeline = '未明;
           const timeMatch = content.match(/(周[一二三四五六日]|下周|明天|今天|[\d]+日|[\d]+?/);
           if (timeMatch) {
             timeline = timeMatch[0];
           }
 
-          // 提取交付?
+          // 提取交付
           let deliverable = content;
           deliverable = deliverable.replace(/[大概可能应该也许]/g, '');
           deliverable = deliverable.replace(/[，。！？；]/g, '');
@@ -234,13 +234,13 @@
       const resultArea = document.getElementById('resultArea');
       
       if (result.actionItems.length === 0) {
-        resultArea.innerHTML = '<p class="text-hint">未提取到有效行动项，请检查输入内?..</p>';
+        resultArea.innerHTML = '<p class="text-hint">未提取到有效行动项，请检查输入内..</p>';
         return;
       }
 
       let html = '<div style="space-y-md;">';
       
-      // 黄金三要素表?
+      // 黄金三要素表
       html += `
         <table style="width: 100%; border-collapse: collapse; margin-bottom: var(--space-lg);">
           <thead>
@@ -284,7 +284,7 @@
       const items = [
         { label: '原始行数', value: stats.totalLines, color: 'var(--color-text-primary)' },
         { label: '过滤废话', value: stats.removedLines, color: 'var(--color-error)' },
-        { label: '行动?, value: stats.actionItems, color: 'var(--color-success)' },
+        { label: '行动, value: stats.actionItems, color: 'var(--color-success)' },
         { label: '信息保留, value: Math.round((stats.actionItems / stats.totalLines) * 100) + '%', color: 'var(--color-sage)' }
       ];
 
@@ -307,13 +307,13 @@
       const text = resultArea.innerText;
       
       if (!text || text.includes('提炼结果将显示在这里')) {
-        alert('暂无结果可复?);
+        alert('暂无结果可复);
         return;
       }
 
       navigator.clipboard.writeText(text).then(() => {
         if (window.App && App.showNotification) {
-          App.showNotification('📋 已复制到剪贴?, 'success');
+          App.showNotification('📋 已复制到剪贴, 'success');
         }
       });
     }

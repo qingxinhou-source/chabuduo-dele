@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        'css-entry': resolve(__dirname, 'src/css-entry.js'),
         'white-paper': resolve(__dirname, 'white-paper.html'),
         'pages/defense/index': resolve(__dirname, 'pages/defense/index.html'),
         'pages/defense/fake-work': resolve(__dirname, 'pages/defense/fake-work.html'),
