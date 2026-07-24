@@ -1,0 +1,860 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标准模板 - 差不多得</title>
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  <style>
+    /* 模板卡片样式 */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .template-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .template-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-primary);
+    }
+
+    .template-card .icon {
+      font-size: 48px;
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .template-card h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-sm);
+      color: var(--color-text-primary);
+    }
+
+    .template-card p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-md);
+    }
+
+    .template-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--color-bg);
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      margin-right: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* 模板预览模态框 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: var(--space-lg);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-2xl);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+
+    .template-preview {
+      margin-top: var(--space-lg);
+      background: var(--color-bg);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      font-family: 'Microsoft YaHei', sans-serif;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      font-size: var(--font-size-sm);
+    }
+
+    .copy-btn {
+      margin-top: var(--space-md);
+    }
+
+    /* 分类标签 */
+    .category-tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .category-tab {
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-white);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .category-tab:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .category-tab.active {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- 头部导航 -->
+  <div id="app-header"></div>
+
+  <!-- 主内?-->
+  <main class="container" style="padding-top: 100px;">
+    <!-- 页面标题 -->
+    <div class="section-header" style="margin-bottom: var(--space-2xl);">
+      <h1 class="section-title">
+        <span>📋</span>
+        <span>标准模板/span>
+      </h1>
+      <p class="section-desc">
+        职场常用文档模板，帮你快速生成规范、专业的职场文档?br>
+        所有模板遵?中庸之道"：既不邀功，也不背锅?
+      </p>
+    </div>
+
+    <!-- 分类标签 -->
+    <div class="category-tabs" id="categoryTabs">
+      <div class="category-tab active" data-category="all">全部模板</div>
+      <div class="category-tab" data-category="weekly">周报月报</div>
+      <div class="category-tab" data-category="email">邮件沟?/div>
+      <div class="category-tab" data-category="meeting">会议纪要</div>
+      <div class="category-tab" data-category="project">项目管理</div>
+      <div class="category-tab" data-category="performance">绩效复盘</div>
+    </div>
+
+    <!-- 模板网格 -->
+    <div class="template-grid" id="templateGrid">
+      <!-- 周报模板 -->
+      <div class="template-card" data-category="weekly" onclick="showTemplate('weekly')">
+        <span class="icon">📝</span>
+        <h3>周报模板</h3>
+        <p>标准周报格式，包含本周工作、下周计划、风险与建议。中庸表达，既不张扬也不敷衍?/p>
+        <span class="template-tag">周报</span>
+        <span class="template-tag">高频使用</span>
+      </div>
+
+      <!-- 月报模板 -->
+      <div class="template-card" data-category="weekly" onclick="showTemplate('monthly')">
+        <span class="icon">📅</span>
+        <h3>月报模板</h3>
+        <p>月度工作总结，包含关键成果、数据指标、问题分析与改进计划。适合向领导汇报?/p>
+        <span class="template-tag">月报</span>
+        <span class="template-tag">数据驱动</span>
+      </div>
+
+      <!-- 工作邮件模板 -->
+      <div class="template-card" data-category="email" onclick="showTemplate('email-work')">
+        <span class="icon">📧</span>
+        <h3>工作邮件模板</h3>
+        <p>标准工作邮件格式，包含请求、通知、确认、道歉等场景。礼貌且专业?/p>
+        <span class="template-tag">邮件</span>
+        <span class="template-tag">通用</span>
+      </div>
+
+      <!-- 跨部门协作邮?-->
+      <div class="template-card" data-category="email" onclick="showTemplate('email-cross')">
+        <span class="icon">🤝</span>
+        <h3>跨部门沟通邮?/h3>
+        <p>跨部门协作邮件模板，明确需求、时间节点、责任人。避免背锅神器/p>
+        <span class="template-tag">跨部?/span>
+        <span class="template-tag">防背?/span>
+      </div>
+
+      <!-- 会议纪要模板 -->
+      <div class="template-card" data-category="meeting" onclick="showTemplate('meeting')">
+        <span class="icon">📋</span>
+        <h3>会议纪要模板</h3>
+        <p>标准会议纪要格式，包含参会人员、讨论内容、决策事项、行动项。清晰可追溯?/p>
+        <span class="template-tag">会议</span>
+        <span class="template-tag">规范</span>
+      </div>
+
+      <!-- 项目启动会纪?-->
+      <div class="template-card" data-category="meeting" onclick="showTemplate('meeting-project')">
+        <span class="icon">🚀</span>
+        <h3>项目启动会纪?/h3>
+        <p>项目启动会议纪要，明确目标、范围、时间节点、责任人。项目管理的第一步?/p>
+        <span class="template-tag">项目</span>
+        <span class="template-tag">启动</span>
+      </div>
+
+      <!-- 项目排期模板 -->
+      <div class="template-card" data-category="project" onclick="showTemplate('project-schedule')">
+        <span class="icon">📊</span>
+        <h3>项目排期模板</h3>
+        <p>项目里程碑排期，包含任务拆解、时间节点、责任人、风险点。科学规划，留出缓冲?/p>
+        <span class="template-tag">排期</span>
+        <span class="template-tag">项目管理</span>
+      </div>
+
+      <!-- 需求文档模-->
+      <div class="template-card" data-category="project" onclick="showTemplate('prd')">
+        <span class="icon">📱</span>
+        <h3>需求文PRD)模板</h3>
+        <p>产品需求文档标准格式，包含背景、目标、功能说明、验收标准。清晰明确?/p>
+        <span class="template-tag">PRD</span>
+        <span class="template-tag">产品</span>
+      </div>
+
+      <!-- 绩效复盘模板 -->
+      <div class="template-card" data-category="performance" onclick="showTemplate('performance')">
+        <span class="icon">🎯</span>
+        <h3>绩效复盘模板</h3>
+        <p>季度/年度绩效复盘，包含成果展示、能力成长、不足与改进。客观中立，有数据支撑?/p>
+        <span class="template-tag">绩效</span>
+        <span class="template-tag">复盘</span>
+      </div>
+
+      <!-- OKR模板 -->
+      <div class="template-card" data-category="performance" onclick="showTemplate('okr')">
+        <span class="icon">🎯</span>
+        <h3>OKR目标管理模板</h3>
+        <p>OKR标准格式，包含目?Objectives)和关键结?Key Results)。对齐公司战略?/p>
+        <span class="template-tag">OKR</span>
+        <span class="template-tag">目标管理</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 模板预览模态框 -->
+  <div class="modal-overlay" id="templateModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">?/button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc" style="color: var(--color-text-secondary); margin-top: var(--space-sm);"></p>
+      <div class="template-preview" id="modalPreview"></div>
+      <button class="btn btn-primary copy-btn" onclick="copyTemplate()">📋 复制模板</button>
+      <button class="btn btn-secondary copy-btn" onclick="downloadTemplate()" style="margin-left: var(--space-sm);">⬇️ 下载为Word</button>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <script>
+    // ============================
+    // 模板数据
+    // ============================
+    const templates = {
+      weekly: {
+        title: '周报模板',
+        desc: '适用于每周五下班前提?,
+        content: `【周报】姓?- 部门 - YYYY年第WW?
+
+一、本周工作完成情?
+1. [项目/任务名称]：完成[具体工作内容]，输出[交付物]
+   - 关键进展：[数据/成果]
+   - 遇到问题：[问题描述]（已解决/待解决）
+
+2. [项目/任务名称]：推进[具体工作内容]
+   - 完成进度：XX%
+   - 下周计划：[具体行动]
+
+二、下周工作计
+1. [任务1]：[具体行动]，预计完成时间：[日期]
+2. [任务2]：[具体行动]，预计完成时间：[日期]
+
+三、风险与建议
+- 风险：[如有风险，简要说明]
+- 建议：[如有建议，简要说明]
+
+---
+汇报人：[姓名]
+汇报时间：[YYYY-MM-DD]`
+      },
+      monthly: {
+        title: '月报模板',
+        desc: '适用于每月末提交',
+        content: `【月报】姓?- 部门 - YYYY年MM?
+
+一、本月工作概?
+本月主要围绕[核心工作目标]展开，完成[关键成果1]、[关键成果2]，整体进度符合预期?
+
+二、关键成果与数据
+1. [成果1]：[具体描述]，数据指标：[XX提升XX%]
+2. [成果2]：[具体描述]，交付时间点：[日期]
+3. [成果3]：[具体描述]
+
+三、遇到的问题与解决方?
+- 问题：[问题描述]
+  解决方案：[如何解决]
+  结果：[最终结果]
+
+四、下月工作计
+1. [目标1]：具体行动，时间节点：[日期]
+2. [目标2]：具体行动，时间节点：[日期]
+
+五、个人成长与反?
+- 收获：[学到了什么]
+- 不足：[需要改进的地方]
+- 计划：[如何改进]
+
+---
+汇报人：[姓名]
+汇报时间：[YYYY-MM-DD]`
+      },
+      'email-work': {
+        title: '工作邮件模板',
+        desc: '适用于日常工作沟?,
+        content: `主题：[简要说明邮件目的]
+
+[收件人称呼，如：XX老师/XX领导/大家好]?
+
+您好?
+
+[邮件正文，简明扼要说明事情]
+
+具体问题/请求?
+1. [问题1]：[详细说明]
+2. [问题2]：[详细说明]
+
+请您[具体请求，如：审?确认/反馈]，谢谢！
+
+如有任何问题，请随时联系我?
+
+祝好?
+[姓名]
+[部门]
+[联系方式]
+[日期]`
+      },
+      'email-cross': {
+        title: '跨部门沟通邮?,
+        desc: '适用于跨部门协作场景',
+        content: `主题：关于[项目名称/事项]的协作请?
+
+[对方部门/同事称呼]?
+
+您好?
+
+我是[部门][姓名]，关于[项目名称/事项]需要贵部门协助，具体如下：
+
+一、背景说?
+[简要说明项目背景和目的]
+
+二、协作需?
+1. [需?]：具体内容、时间节点、交付标
+2. [需?]：具体内容、时间节点、交付标
+
+三、我方支?
+- [我方可以提供什么支持]
+- [我方负责的部分和进度]
+
+四、时间节?
+- 需求确认：[日期]
+- 交付时间：[日期]
+- 验收时间：[日期]
+
+烦请确认以上需求是否可行，如有问题请及时沟通?
+
+感谢支持?
+
+祝工作顺利！
+[姓名]
+[部门]
+[联系方式]
+[日期]`
+      },
+      meeting: {
+        title: '会议纪要模板',
+        desc: '适用于常规会议记?,
+        content: `【会议纪要】[会议主题]
+
+一、会议基本信?
+- 会议时间：[YYYY-MM-DD HH:MM]
+- 会议地点：[地点/线上链接]
+- 主持人：[姓名]
+- 记录人：[姓名]
+- 参会人员：[列出所有参会人员]
+- 缺席人员：[如有，说明原因]
+
+二、会议议?
+1. [议程1]
+2. [议程2]
+3. [议程3]
+
+三、讨论内容与决策
+1. [议题1]
+   - 讨论要点：[简要记录]
+   - 决策结果：[明确结论]
+   - 依据：[决策依据]
+
+2. [议题2]
+   - 讨论要点：[简要记录]
+   - 决策结果：[明确结论]
+
+四、行动项（Action Items?
+| 序号 | 任务描述 | 责任?| 截止时间 | 状态|
+|------|---------|--------|----------|------|
+| 1    | [任务1] | [姓名] | [日期]   | 待办 |
+| 2    | [任务2] | [姓名] | [日期]   | 待办 |
+
+五、下次会议安?
+- 时间：[YYYY-MM-DD HH:MM]
+- 议题：[下次会议主要议题]
+
+---
+记录人：[姓名]
+记录时间：[YYYY-MM-DD]`
+      },
+      'meeting-project': {
+        title: '项目启动会纪?,
+        desc: '适用于项目启动阶?,
+        content: `【项目启动会纪要】[项目名称]
+
+一、会议基本信?
+- 会议时间：[YYYY-MM-DD HH:MM]
+- 会议地点：[地点]
+- 项目经理：[姓名]
+- 记录人：[姓名]
+- 参会人员：[项目组成员、相关领导]
+
+二、项目背景与目标
+- 项目背景：[为什么要做这个项目]
+- 项目目标：[要实现什么目标，可量化]
+- 成功标准：[如何衡量项目成功]
+
+三、项目范?
+- 包含范围：[明确做什么]
+- 不包含范围：[明确不做什么，避免scope creep]
+
+四、项目计
+1. 里程?：[名称]，时间：[日期]
+2. 里程?：[名称]，时间：[日期]
+3. 里程?：[名称]，时间：[日期]
+
+五、角色与职责
+| 角色 | 姓名 | 职责 |
+|------|------|------|
+| 项目经理 | [姓名] | [职责] |
+| 产品负责?| [姓名] | [职责] |
+| 技术负责人 | [姓名] | [职责] |
+
+六、风险与应对
+- 风险1：[描述]，应对策略：[如何应对]
+- 风险2：[描述]，应对策略：[如何应对]
+
+七、沟通机
+- 例会时间：[每周X HH:MM]
+- 汇报机制：[向谁汇报、频率]
+- 沟通工具：[如：企业微信、飞书]
+
+---
+记录人：[姓名]
+记录时间：[YYYY-MM-DD]`
+      },
+      'project-schedule': {
+        title: '项目排期模板',
+        desc: '适用于项目进度管,
+        content: `【项目排期】[项目名称]
+
+一、项目基本信?
+- 项目名称：[名称]
+- 项目经理：[姓名]
+- 开始时间：[YYYY-MM-DD]
+- 预计结束时间：[YYYY-MM-DD]
+- 项目周期：[X?X天]
+
+二、里程碑计划
+| 里程?| 内容描述 | 预计完成时间 | 责任?| 状态|
+|--------|---------|-------------|--------|------|
+| M1     | [里程?] | [日期] | [姓名] | 未开?|
+| M2     | [里程?] | [日期] | [姓名] | 未开?|
+| M3     | [里程?] | [日期] | [姓名] | 未开?|
+
+三、任务拆解（WBS?
+第一阶段：[阶段名称]（[开始日期] - [结束日期]?
+1. [任务1.1]：责任人[姓名]，工时[X人天]
+2. [任务1.2]：责任人[姓名]，工时[X人天]
+
+第二阶段：[阶段名称]（[开始日期] - [结束日期]?
+1. [任务2.1]：责任人[姓名]，工时[X人天]
+2. [任务2.2]：责任人[姓名]，工时[X人天]
+
+四、缓冲时
+- 总工时：[X人天]
+- 缓冲时间：[25%缓冲，即X人天]
+- 实际排期：[X人天]
+
+五、依赖关系与风险
+- 依赖：[任务A依赖任务B]
+- 风险：[潜在风险描述]
+- 应对：[应对策略]
+
+---
+制作人：[姓名]
+制作时间：[YYYY-MM-DD]`
+      },
+      prd: {
+        title: '需求文PRD)模板',
+        desc: '适用于产品需求说?,
+        content: `【产品需求文档】[功能/产品名称]
+
+一、文档基本信?
+- 产品名称：[名称]
+- 需求提出人：[姓名/部门]
+- 产品经理：[姓名]
+- 文档版本：V1.0
+- 创建时间：[YYYY-MM-DD]
+- 最后更新：[YYYY-MM-DD]
+
+二、需求背?
+- 用户痛点：[用户遇到了什么问题]
+- 业务价值：[为什么要做这个功能]
+- 市场分析：[竞品情况，如有]
+
+三、需求目?
+- 核心目标：[要实现什么]
+- 成功指标：[如何衡量成功，如：DAU提升XX%]
+
+四、功能说?
+4.1 [功能模块1]
+- 功能描述：[详细说明功能]
+- 用户故事：作为[角色]，我希望[做什么]，以便[达到什么目的]
+- 优先级：P0/P1/P2
+- 原型图：[如有，附上链接]
+
+4.2 [功能模块2]
+- 功能描述：[详细说明功能]
+- 用户故事：[描述]
+- 优先级：P0/P1/P2
+
+五、非功能需?
+- 性能要求：[如：页面加载时间<2s]
+- 兼容性：[支持哪些浏览设备]
+- 安全性：[安全考虑]
+
+六、验收标准（AC?
+- AC1：[可验收的条件1]
+- AC2：[可验收的条件2]
+- AC3：[可验收的条件3]
+
+七、排期与资源
+- 开发排期：[开?结束时间]
+- 开发人员：[姓名]
+- 测试人员：[姓名]
+- 上线计划：[如何上线，灰度还是全量]
+
+八、风险与依赖
+- 技术风险：[如有]
+- 依赖系统：[依赖哪些系统/接口]
+- 应对措施：[如何应对]
+
+---
+文档负责人：[姓名]
+审批人：[姓名]`
+      },
+      performance: {
+        title: '绩效复盘模板',
+        desc: '适用于季?年度绩效总结',
+        content: `【绩效复盘】[姓名] - [部门] - [季度/年度]
+
+一、绩效周期概?
+- 周期：[YYYY年Q1/Q2/Q3/Q4 ?YYYY年度]
+- 岗位职责：[你的主要工作职责]
+- 核心目标：[本周期的核心工作目标]
+
+二、关键成果展示（STAR法则?
+成果1：[成果名称]
+- 情境(Situation)：[背景情况]
+- 任务(Task)：[你要完成的任务]
+- 行动(Action)：[你采取了什么行动]
+- 结果(Result)：[最终结果，最好有数据支撑]
+
+成果2：[成果名称]
+- 情境(Situation)：[背景情况]
+- 任务(Task)：[你要完成的任务]
+- 行动(Action)：[你采取了什么行动]
+- 结果(Result)：[最终结果，最好有数据支撑]
+
+三、数据指标完成情?
+| 指标 | 目标| 实际?| 完成?| 说明 |
+|------|--------|--------|--------|------|
+| [指标1] | [目标] | [实际] | [%] | [说明] |
+| [指标2] | [目标] | [实际] | [%] | [说明] |
+
+四、能力成?
+- 专业技能：[学会了什么新技能]
+- 软实力：[沟通、协作、领导力等提升]
+- 培训学习：[参加了哪些培训]
+
+五、不足与改进
+- 不足：[本周期做得不够好的地方]
+- 原因分析：[为什么会有这些不足]
+- 改进计划：[下周期如何改进]
+
+六、下周期目标
+1. [目标1]：具体行动，衡量标准
+2. [目标2]：具体行动，衡量标准
+
+---
+复盘人：[姓名]
+复盘时间：[YYYY-MM-DD]`
+      },
+      okr: {
+        title: 'OKR目标管理模板',
+        desc: '适用于目标与关键结果管理',
+        content: `【OKR】[姓名/团队] - [周期]
+
+一、OKR基本信息
+- 责任人：[姓名/团队]
+- 周期：[YYYY年Q1/Q2/Q3/Q4]
+- 制定时间：[YYYY-MM-DD]
+- 复盘时间：[YYYY-MM-DD]
+
+二、目标与关键结果（O + KRs?
+
+O1：[目标1，用定性描述，鼓舞人心]
+  进度：[%]  信心指数：[/10]
+
+  KR1：[关键结果1，可量化，有挑战性]
+  - 基线：[当前值]
+  - 目标：[目标值]
+  - 当前：[当前值]
+  - 进度：[%，用进度条展示]
+  
+  KR2：[关键结果2]
+  - 基线：[当前值]
+  - 目标：[目标值]
+  - 当前：[当前值]
+  - 进度：[%]
+
+  KR3：[关键结果3]
+  - 基线：[当前值]
+  - 目标：[目标值]
+  - 当前：[当前值]
+  - 进度：[%]
+
+O2：[目标2]
+  进度：[%]  信心指数：[/10]
+
+  KR1：[关键结果1]
+  - 基线：[当前值]
+  - 目标：[目标值]
+  - 当前：[当前值]
+  - 进度：[%]
+
+三、行动规?
+为实现O1，我计划?
+1. [行动1]：具体步骤，责任人和时间节点
+2. [行动2]：具体步骤，责任人和时间节点
+
+为实现O2，我计划?
+1. [行动1]：具体步骤，责任人和时间节点
+2. [行动2]：具体步骤，责任人和时间节点
+
+四、风险与依赖
+- 风险：[可能影响OKR完成的风险]
+- 依赖：[依赖其他团队/系统的地方]
+- 应对：[如何应对]
+
+五、周/月进度更新记?
+| 日期 | O1进度 | O2进度 | 关键事项 | 风险/问题 |
+|------|--------|--------|----------|-----------|
+| [日期] | [%] | [%] | [事项] | [风险] |
+
+---
+制定人：[姓名]
+审批人：[姓名]`
+      }
+    };
+
+    // ============================
+    // 功能函数
+    // ============================
+    let currentTemplate = null;
+
+    // 显示模板预览
+    function showTemplate(type) {
+      const template = templates[type];
+      if (!template) return;
+
+      currentTemplate = template;
+      document.getElementById('modalTitle').textContent = template.title;
+      document.getElementById('modalDesc').textContent = template.desc;
+      document.getElementById('modalPreview').textContent = template.content;
+      document.getElementById('templateModal').classList.add('active');
+    }
+
+    // 关闭模态框
+    function closeModal() {
+      document.getElementById('templateModal').classList.remove('active');
+    }
+
+    // 复制模板
+    function copyTemplate() {
+      if (!currentTemplate) return;
+      
+      navigator.clipboard.writeText(currentTemplate.content).then(() => {
+        showHint('?模板已复制到剪贴?);
+      }).catch(() => {
+        // 降级方案
+        const textarea = document.createElement('textarea');
+        textarea.value = currentTemplate.content;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showHint('?模板已复制到剪贴?);
+      });
+    }
+
+    // 下载模板
+    function downloadTemplate() {
+      if (!currentTemplate) return;
+      
+      const blob = new Blob([currentTemplate.content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentTemplate.title}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showHint('⬇️ 模板已下?);
+    }
+
+    // 分类筛?
+    document.querySelectorAll('.category-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // 更新active状态
+        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // 筛选模
+        const category = tab.dataset.category;
+        document.querySelectorAll('.template-card').forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 点击模态框外部关闭
+    document.getElementById('templateModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('templateModal')) {
+        closeModal();
+      }
+    });
+
+    // ESC键关闭模态框
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // 显示提示
+    function showHint(message) {
+      const hint = document.createElement('div');
+      hint.textContent = message;
+      hint.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--color-dark-grey, #333);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 10001;
+        animation: fadeIn 0.3s ease;
+      `;
+      document.body.appendChild(hint);
+      setTimeout(() => {
+        hint.style.opacity = '0';
+        hint.style.transition = 'opacity 0.3s';
+        setTimeout(() => hint.remove(), 300);
+      }, 2000);
+    }
+  </script>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="/src/modules/shortcuts.js"></script>
+  <script type="module" src="/src/modules/blur-lock.js"></script>
+  <script type="module" src="/src/modules/main.js"></script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

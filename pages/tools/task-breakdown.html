@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反向排期任务拆解?- 差不多得</title>
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  <style>
+    /* 甘特图样?*/
+    .gantt-container {
+      margin-top: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .gantt-chart {
+      display: grid;
+      gap: var(--space-sm);
+      min-width: 600px;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .gantt-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      text-align: right;
+      padding-right: var(--space-md);
+    }
+
+    .gantt-bar-container {
+      background: var(--color-light-grey);
+      border-radius: var(--radius-sm);
+      height: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gantt-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-relaxed-green), var(--color-sage));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      font-size: var(--font-size-xs);
+      color: white;
+      transition: width var(--transition-slow);
+      position: relative;
+    }
+
+    .gantt-bar.buffer {
+      background: linear-gradient(90deg, var(--color-oatmeal), var(--color-warm-sand));
+    }
+
+    .task-list {
+      margin-top: var(--space-xl);
+    }
+
+    .task-item {
+      background: var(--color-white);
+      border: 1px solid var(--color-light-grey);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .task-number {
+      width: 32px;
+      height: 32px;
+      background: var(--color-relaxed-green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-name {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+
+    .task-time {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-hint);
+    }
+
+    .buffer-badge {
+      font-size: var(--font-size-xs);
+      padding: 2px 8px;
+      background: rgba(201, 185, 154, 0.2);
+      color: var(--color-warm-sand);
+      border-radius: var(--radius-full);
+    }
+  </style>
+</head>
+<body>
+  <!-- 头部导航 -->
+  <div id="app-header"></div>
+
+  <main class="container" style="padding-top: var(--space-2xl);">
+    <!-- 返回按钮 -->
+    <a href="../../index.html#tools" class="btn btn-ghost" style="margin-bottom: var(--space-lg);">
+      ?返回工具
+    </a>
+
+    <!-- 标标题-->
+    <div class="section" style="text-align: center;">
+      <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--space-sm);">
+        📅 "反向排期"任务拆解?
+      </h1>
+      <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
+        根据Deadline自动拆解任务，科学植?5%缓冲时间，生成既专业又留有余地的防催排期?
+      </p>
+    </div>
+
+    <!-- 输入?-->
+    <div class="card" style="margin-bottom: var(--space-2xl);">
+      <div class="grid grid-2 gap-lg">
+        <div>
+          <label style="display: block; margin-bottom: var(--space-sm); font-weight: var(--font-weight-medium);">
+            任务名称
+          </label>
+          <input 
+            type="text" 
+            class="input" 
+            id="taskName"
+            placeholder="例如：用户登录模块开启"
+            value="用户登录模块开启"
+          >
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: var(--space-sm); font-weight: var(--font-weight-medium);">
+            Deadline
+          </label>
+          <input 
+            type="date" 
+            class="input" 
+            id="deadline"
+          >
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg);">
+        <label style="display: block; margin-bottom: var(--space-sm); font-weight: var(--font-weight-medium);">
+          任务描述（可选）
+        </label>
+        <textarea 
+          class="input textarea" 
+          id="taskDesc"
+          placeholder="详细描述任务内容..."
+          style="min-height: 80px;"
+        ></textarea>
+      </div>
+
+      <div class="flex gap-md" style="margin-top: var(--space-lg);">
+        <button class="btn btn-primary btn-lg" onclick="generateSchedule()">
+          📊 生成防催排期?
+        </button>
+        <div class="flex items-center gap-sm text-hint" style="font-size: var(--font-size-sm);">
+          <span>💡</span>
+          <span>将自动植?5%缓冲时间</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果区（初始隐藏?-->
+    <div id="resultSection" style="display: none;">
+      <!-- 总览卡片 -->
+      <div class="card" style="margin-bottom: var(--space-xl); background: linear-gradient(135deg, var(--color-relaxed-green), var(--color-sage)); color: white;">
+        <div class="grid grid-3" style="text-align: center;">
+          <div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="totalDays">0</div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">总工期（天）</div>
+          </div>
+          <div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="workDays">0</div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">实际工作（天?/div>
+          </div>
+          <div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="bufferDays">0</div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">缓冲时间（天?/div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任务拆解列表 -->
+      <div class="section">
+        <h3 style="margin-bottom: var(--space-lg);">📋 任务拆解清单</h3>
+        <div class="task-list" id="taskList"></div>
+      </div>
+
+      <!-- 甘特?-->
+      <div class="section">
+        <h3 style="margin-bottom: var(--space-lg);">📊 可视化排?/h3>
+        <div class="gantt-container">
+          <div class="gantt-chart" id="ganttChart"></div>
+        </div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="flex gap-md" style="margin-top: var(--space-2xl); margin-bottom: var(--space-3xl);">
+        <button class="btn btn-primary" onclick="copySchedule()">📋 复制排期?/button>
+        <button class="btn btn-secondary" onclick="exportMarkdown()">📝 导出Markdown</button>
+        <button class="btn btn-secondary" onclick="exportImage()">🖼?导出图片</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <script>
+    // ============================
+    // 初始?
+    // ============================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 设置默认deadline?天后
+      const dateInput = document.getElementById('deadline');
+      const defaultDate = new Date();
+      defaultDate.setDate(defaultDate.getDate() + 7);
+      dateInput.value = defaultDate.toISOString().split('T')[0];
+    });
+
+    // ============================
+    // 生成排期
+    // ============================
+    function generateSchedule() {
+      const taskName = document.getElementById('taskName').value.trim();
+      const deadline = document.getElementById('deadline').value;
+      const taskDesc = document.getElementById('taskDesc').value.trim();
+
+      if (!taskName) {
+        alert('请输入任务名?);
+        return;
+      }
+
+      if (!deadline) {
+        alert('请选择Deadline');
+        return;
+      }
+
+      // 计算工期
+      const today = new Date();
+      const deadlineDate = new Date(deadline);
+      const totalDays = Math.ceil((deadlineDate - today) / (1000 * 60 * 60 * 24));
+      
+      if (totalDays <= 0) {
+        alert('Deadline必须晚于今天');
+        return;
+      }
+
+      // 计算缓冲时间5%?
+      const bufferDays = Math.ceil(totalDays * 0.25);
+      const workDays = totalDays - bufferDays;
+
+      // 更新总览
+      document.getElementById('totalDays').textContent = totalDays;
+      document.getElementById('workDays').textContent = workDays;
+      document.getElementById('bufferDays').textContent = bufferDays;
+
+      // 生成任务拆解
+      const tasks = generateTasks(taskName, taskDesc, workDays, deadline);
+
+      // 渲染任务列表
+      renderTaskList(tasks);
+
+      // 渲染甘特?
+      renderGanttChart(tasks, totalDays);
+
+      // 显示结果?
+      document.getElementById('resultSection').style.display = 'block';
+      document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+
+      // 显示成功提示
+      if (window.App && App.showNotification) {
+        App.showNotification('?排期表已生成', 'success');
+      }
+    }
+
+    // ============================
+    // 生成任务清单
+    // ============================
+    function generateTasks(taskName, taskDesc, workDays, deadline) {
+      // 标准4-5步拆?
+      const taskTemplates = [
+        { name: '需求分析与方案设计', ratio: 0.15 },
+        { name: '核心功能开启, ratio: 0.35 },
+        { name: '功能联调与测, ratio: 0.25 },
+        { name: '问题修复与优?, ratio: 0.15 },
+        { name: '交付准备与文档编?, ratio: 0.10 }
+      ];
+
+      const tasks = [];
+      let currentDate = new Date();
+
+      taskTemplates.forEach((template, index) => {
+        const taskDays = Math.ceil(workDays * template.ratio);
+        const endDate = new Date(currentDate);
+        endDate.setDate(endDate.getDate() + taskDays);
+
+        tasks.push({
+          id: index + 1,
+          name: taskName.includes(template.name) ? template.name : `${taskName}-${template.name}`,
+          days: taskDays,
+          startDate: new Date(currentDate),
+          endDate: endDate,
+          hasBuffer: index === taskTemplates.length - 1 // 最后一步加缓冲
+        });
+
+        currentDate = new Date(endDate);
+        currentDate.setDate(currentDate.getDate() + 1);
+      });
+
+      return tasks;
+    }
+
+    // ============================
+    // 渲染任务列表
+    // ============================
+    function renderTaskList(tasks) {
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+
+      tasks.forEach(task => {
+        const item = document.createElement('div');
+        item.className = 'task-item';
+        item.innerHTML = `
+          <div class="task-number">${task.id}</div>
+          <div class="task-content">
+            <div class="task-name">${task.name}</div>
+            <div class="task-time">
+              ${formatDate(task.startDate)} ~ ${formatDate(task.endDate)} (${task.days}?
+            </div>
+          </div>
+          ${task.hasBuffer ? '<div class="buffer-badge">含缓?/div>' : ''}
+        `;
+        taskList.appendChild(item);
+      });
+    }
+
+    // ============================
+    // 渲染甘特?
+    // ============================
+    function renderGanttChart(tasks, totalDays) {
+      const chart = document.getElementById('ganttChart');
+      chart.innerHTML = '';
+
+      tasks.forEach(task => {
+        const row = document.createElement('div');
+        row.className = 'gantt-row';
+
+        const label = document.createElement('div');
+        label.className = 'gantt-label';
+        label.textContent = task.name;
+
+        const barContainer = document.createElement('div');
+        barContainer.className = 'gantt-bar-container';
+
+        const bar = document.createElement('div');
+        bar.className = `gantt-bar ${task.hasBuffer ? 'buffer' : ''}`;
+        const widthPercent = (task.days / totalDays) * 100;
+        bar.style.width = '0%';
+        bar.textContent = `${task.days}天`;
+
+        // 动画
+        setTimeout(() => {
+          bar.style.width = `${widthPercent}%`;
+        }, 100);
+
+        barContainer.appendChild(bar);
+        row.appendChild(label);
+        row.appendChild(barContainer);
+        chart.appendChild(row);
+      });
+    }
+
+    // ============================
+    // 工具函数
+    // ============================
+    function formatDate(date) {
+      return `${date.getMonth() + 1}/${date.getDate()}`;
+    }
+
+    // ============================
+    // 导出功能
+    // ============================
+    function copySchedule() {
+      const taskName = document.getElementById('taskName').value;
+      const totalDays = document.getElementById('totalDays').textContent;
+      const workDays = document.getElementById('workDays').textContent;
+      const bufferDays = document.getElementById('bufferDays').textContent;
+
+      let text = `# ${taskName} - 防催排期表\n\n`;
+      text += `总工期：${totalDays}天（实际工作${workDays}?+ 缓冲${bufferDays}天）\n\n`;
+      text += `## 任务拆解\n\n`;
+
+      const taskItems = document.querySelectorAll('.task-item');
+      taskItems.forEach(item => {
+        const name = item.querySelector('.task-name').textContent;
+        const time = item.querySelector('.task-time').textContent;
+        text += `- ${name} (${time})\n`;
+      });
+
+      navigator.clipboard.writeText(text).then(() => {
+        if (window.App && App.showNotification) {
+          App.showNotification('📋 排期表已复制到剪贴板', 'success');
+        }
+      });
+    }
+
+    function exportMarkdown() {
+      copySchedule();
+    }
+
+    function exportImage() {
+      alert('🚧 图片导出功能开发中...');
+    }
+  </script>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="/src/modules/shortcuts.js"></script>
+  <script type="module" src="/src/modules/blur-lock.js"></script>
+  <script type="module" src="/src/modules/main.js"></script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

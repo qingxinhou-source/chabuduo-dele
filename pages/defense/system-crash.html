@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统崩溃伪装 - 差不多得</title>
+<style>
+* { margin:0; padding:0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; width:100vw; }
+
+/* 蓝屏 */
+.bsod { display: none; background: #0078D7; color: white; height:100vh; width:100vw; padding: 10% 15%; font-family: 'Segoe UI', sans-serif; flex-direction: column; justify-content: center; }
+.bsod.active { display: flex; }
+.bsod-emoji { font-size: 120px; margin-bottom: 40px; }
+.bsod-title { font-size: 48px; font-weight: 400; margin-bottom: 20px; }
+.bsod-msg { font-size: 18px; line-height:1.6; margin-bottom: 40px; max-width: 800px; }
+.bsod-progress { font-size: 18px; margin-bottom: 20px; }
+.bsod-bar { width:300px; height:4px; background: rgba(255,255,255,0.3); border-radius:2px; overflow:hidden; margin-top:10px; }
+.bsod-fill { height:100%; background:white; width:0%; transition: width 0.3s; }
+
+/* 更新 */
+.update { display: none; background: #0078D7; color:white; height:100vh; width:100vw; flex-direction: column; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif; }
+.update.active { display: flex; }
+.update-icon { width:80px; height:80px; margin-bottom:40px; animation: spin 3s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.update-text { font-size:24px; margin-bottom:20px; }
+.update-bar { width:400px; height:6px; background: rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; }
+.update-fill { height:100%; background:white; width:0%; animation: fill 30s linear forwards; }
+@keyframes fill { from { width:0%; } to { width:100%; } }
+
+/* 502 */
+.error502 { display: none; background: #f0f0f0; height:100vh; width:100vw; flex-direction: column; justify-content: center; align-items: center; font-family: 'Microsoft YaHei', sans-serif; }
+.error502.active { display: flex; }
+.error502-code { font-size:120px; font-weight:bold; color:#666; margin-bottom:20px; }
+.error502-title { font-size:24px; color:#333; margin-bottom:10px; }
+.error502-msg { font-size:16px; color:#666; margin-bottom:40px; text-align: center; line-height:1.8; }
+
+/* 控制面板 */
+.panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.95); color:white; padding:32px; border-radius:16px; z-index:100000; min-width:360px; display:none; }
+.panel.active { display:block; }
+.panel h2 { margin-bottom:20px; font-size:20px; }
+.option { display:flex; align-items:center; gap:12px; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.1); border-radius:8px; cursor:pointer; transition: background 0.2s; }
+.option:hover { background:rgba(255,255,255,0.2); }
+.option .icon { font-size:28px; }
+.option .label { font-size:16px; font-weight:500; }
+.option .desc { font-size:12px; color:rgba(255,255,255,0.6); }
+.hint { text-align:center; margin-top:20px; font-size:13px; color:rgba(255,255,255,0.5); }
+
+/* 快捷键提?*/
+.shortcuts { margin-top:16px; padding:16px; background:rgba(255,255,255,0.05); border-radius:8px; }
+.shortcuts h3 { font-size:14px; margin-bottom:12px; color:rgba(255,255,255,0.8); }
+.shortcuts div { font-size:13px; padding:4px 0; }
+.shortcuts kbd { background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:4px; margin-right:8px; font-size:12px; }
+</style>
+</head>
+<body>
+
+<!-- 蓝屏 -->
+<div class="bsod" id="bsod">
+  <div class="bsod-emoji">:(</div>
+  <div class="bsod-title">你的电脑遇到问题，需要重新启动?/div>
+  <div class="bsod-msg">
+    我们只收集某些错误信息，然后为你重新启动?br><br>
+    如果你想了解更多信息，则可以稍后在线搜索此错误：SYSTEM_SERVICE_EXCEPTION
+  </div>
+  <div class="bsod-progress"><span id="bsodPct">0</span>% 完成</div>
+  <div class="bsod-bar"><div class="bsod-fill" id="bsodFill"></div></div>
+</div>
+
+<!-- 更新 -->
+<div class="update" id="update">
+  <svg class="update-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="white" stroke-width="3" stroke-dasharray="100 100"/><path d="M24 12 L24 24 L32 28" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="update-text">正在更新你的 Windows</div>
+  <div style="font-size:16px; color:rgba(255,255,255,0.8); margin-bottom:10px;" id="updatePct">0%</div>
+  <div class="update-bar"><div class="update-fill" id="updateFill"></div></div>
+  <div style="font-size:14px; color:rgba(255,255,255,0.6); margin-top:20px;">请勿关闭计算/div>
+</div>
+
+<!-- 502 -->
+<div class="error502" id="error502">
+  <div class="error502-code">502</div>
+  <div class="error502-title">Bad Gateway</div>
+  <div class="error502-msg">
+    公司内部 OA 系统正在进行数据库维?br>
+    预计恢复时间：约 30 分钟<br><br>
+    如有紧急问题，请联?IT 支持：内?8800
+  </div>
+  <button onclick="location.reload()" style="padding:12px 32px; background:#0078D7; color:white; border:none; border-radius:4px; font-size:16px; cursor:pointer;">刷新重试</button>
+</div>
+
+<!-- 控制面板 -->
+<div class="panel" id="panel">
+  <h2>🚨 系统危机伪装</h2>
+  <p style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:16px;">选择一个伪装场景，全屏显示以掩盖你的活?/p>
+  
+  <div class="option" onclick="showScreen('bsod')">
+    <span class="icon">💙</span>
+    <div><div class="label">Windows 蓝屏</div><div class="desc">经典蓝屏，进度条爬升?7%后卡?/div></div>
+  </div>
+  
+  <div class="option" onclick="showScreen('update')">
+    <span class="icon">🔄</span>
+    <div><div class="label">系统更新</div><div class="desc">Windows/macOS 正在安装更新</div></div>
+  </div>
+  
+  <div class="option" onclick="showScreen('502')">
+    <span class="icon">🌐</span>
+    <div><div class="label">内网服务器崩溃/div><div class="desc">502 Bad Gateway - OA系统维护/div></div>
+  </div>
+  
+  <div class="option" onclick="exitAll()">
+    <span class="icon">🚪</span>
+    <div><div class="label">退出伪装/div><div class="desc">返回正常页面</div></div>
+  </div>
+
+  <div class="shortcuts">
+    <h3>?自救快捷?/h3>
+    <div><kbd>ESC</kbd> 显示/隐藏此面?/div>
+    <div><kbd>M</kbd> 一键静?/div>
+    <div><kbd>Ctrl+B</kbd> 一键雾?/div>
+  </div>
+
+  <div class="hint">?ESC 键关闭此面板</div>
+</div>
+
+<script>
+let currentScreen = null;
+let isPanelOpen = false;
+
+// 显示指定屏幕
+function showScreen(type) {
+  // 隐藏所?
+  ['bsod','update','error502'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  
+  // 显示选中
+  document.getElementById(type).classList.add('active');
+  currentScreen = type;
+  
+  // 隐藏面板
+  document.getElementById('panel').classList.remove('active');
+  isPanelOpen = false;
+  
+  // 开始进度动?
+  if (type === 'bsod') startBsod();
+  if (type === 'update') startUpdate();
+  
+  // 进入全屏
+  enterFullscreen();
+}
+
+// 蓝屏进度
+function startBsod() {
+  const pct = document.getElementById('bsodPct');
+  const fill = document.getElementById('bsodFill');
+  let n = 0;
+  const iv = setInterval(() => {
+    if (currentScreen !== 'bsod') { clearInterval(iv); return; }
+    n += Math.random()*3;
+    if (n > 87) { n = 87; clearInterval(iv); }
+    pct.textContent = Math.floor(n);
+    fill.style.width = n + '%';
+  }, 500);
+}
+
+// 更新进度
+function startUpdate() {
+  const pct = document.getElementById('updatePct');
+  const fill = document.getElementById('updateFill');
+  let n = 0;
+  const iv = setInterval(() => {
+    if (currentScreen !== 'update') { clearInterval(iv); return; }
+    n += Math.random()*2;
+    if (n > 100) { n = 100; clearInterval(iv); }
+    pct.textContent = Math.floor(n) + '%';
+    fill.style.width = n + '%';
+  }, 800);
+}
+
+// 全屏
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+// 退?
+function exitAll() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(()=>{});
+  }
+  ['bsod','update','error502'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  currentScreen = null;
+  window.location.href = '../../index.html';
+}
+
+// 面板
+function togglePanel() {
+  const panel = document.getElementById('panel');
+  isPanelOpen = !isPanelOpen;
+  if (isPanelOpen) {
+    panel.classList.add('active');
+  } else {
+    panel.classList.remove('active');
+  }
+}
+
+// 键盘
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    if (currentScreen) {
+      exitAll();
+    } else {
+      togglePanel();
+    }
+  }
+  
+  if (e.key === 'm' || e.key === 'M') {
+    if (!e.ctrlKey && !e.shiftKey) {
+      showHint('🔇 已静音（模拟?);
+    }
+  }
+});
+
+// 提示
+function showHint(text) {
+  let hint = document.getElementById('hint');
+  if (!hint) {
+    hint = document.createElement('div');
+    hint.id = 'hint';
+    hint.style.cssText = 'position:fixed;bottom:30px;right:20px;background:#323233;color:#CCCCCC;padding:8px 16px;border-radius:4px;font-size:12px;opacity:0;transition:opacity 0.3s;z-index:10000;';
+    document.body.appendChild(hint);
+  }
+  hint.textContent = text;
+  hint.style.opacity = '1';
+  setTimeout(() => hint.style.opacity = '0', 2000);
+}
+
+// 禁用右键
+document.addEventListener('contextmenu', e => { e.preventDefault(); return false; });
+
+// 初始化：显示面板
+window.addEventListener('load', () => {
+  togglePanel();
+});
+</script>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

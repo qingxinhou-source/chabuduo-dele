@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标签页拟态间谍战 - 差不多得</title>
+  
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵?/text></svg>">
+  
+  <style>
+    /* 浏览器间谍战样式 */
+    .spy-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+    }
+    
+    /* 伪装历史记录 */
+    .fake-history {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .fake-history h3 {
+      margin-bottom: 15px;
+      color: var(--color-primary);
+    }
+    
+    .history-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .history-item {
+      padding: 10px;
+      margin: 5px 0;
+      background: var(--color-off-white);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .history-item .favicon {
+      width: 16px;
+      height: 16px;
+      background: var(--color-primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    
+    .history-item .url {
+      color: var(--color-text-secondary);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .history-item .title {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+    
+    /* 标签页伪装*/
+    .tab-spoofing {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .tab-preview {
+      margin-top: 15px;
+      padding: 15px;
+      background: var(--color-off-white);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+    }
+    
+    .tab-preview .tab-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .tab-preview .tab-favicon {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    
+    /* 动?Title 切换 */
+    .title-spoofing {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .title-preview {
+      margin-top: 15px;
+      padding: 10px;
+      background: var(--color-off-white);
+      border-radius: var(--radius-sm);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+    }
+    
+    /* 按钮?*/
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .status-message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-sm);
+      display: none;
+    }
+    
+    .status-message.active {
+      display: block;
+    }
+    
+    .status-message.success {
+      background: #f6ffed;
+      border: 1px solid #b7eb8f;
+      color: #52c41a;
+    }
+    
+    .status-message.warning {
+      background: #fffbe6;
+      border: 1px solid #ffe58f;
+      color: #faad14;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================
+       头部导航
+       ============================ -->
+  <div id="app-header"></div>
+
+  <!-- ============================
+       主内容区
+       ============================ -->
+  <main class="container" id="mainContent" style="margin-top: 80px;">
+    
+    <div class="spy-container">
+      <h2 style="text-align: center; margin-bottom: 30px;">🕵?标签页拟态间谍战</h2>
+      <p class="text-secondary" style="text-align: center; margin-bottom: 40px;">
+        高级浏览器伪装技术，保护你的摸鱼隐私
+      </p>
+      
+      <!-- 动?Title 切换 -->
+      <div class="title-spoofing">
+        <h3>📝 动?Title 伪装</h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
+          自动切换页面标题，让标签页看起来像正经工作网
+        </p>
+        
+        <div class="title-preview" id="titlePreview">
+          当前 Title?span id="currentTitle">差不多得了- 职场中庸效率工具平台</span>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="startTitleSpoofing()">
+            ▶️ 开始伪装
+          </button>
+          <button class="btn btn-secondary" onclick="stopTitleSpoofing()">
+            ⏸️ 停止伪装
+          </button>
+        </div>
+        
+        <div class="status-message" id="titleStatus"></div>
+      </div>
+      
+      <!-- 标签页图标伪装-->
+      <div class="tab-spoofing">
+        <h3>🎨 标签页图标伪装/h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
+          更换浏览器标签页图标，伪装成其他网站
+        </p>
+        
+        <div class="tab-preview" id="tabPreview">
+          <div class="tab-title">
+            <img class="tab-favicon" id="previewFavicon" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤷</text></svg>" alt="favicon">
+            <span id="previewTitle">差不多得了- 职场中庸效率工具平台</span>
+          </div>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="spoofFavicon('gitlab')">
+            🦊 伪装?GitLab
+          </button>
+          <button class="btn btn-primary" onclick="spoofFavicon('jira')">
+            📋 伪装?JIRA
+          </button>
+          <button class="btn btn-secondary" onclick="resetFavicon()">
+            ↩️ 恢复原图标
+          </button>
+        </div>
+        
+        <div class="status-message" id="faviconStatus"></div>
+      </div>
+      
+      <!-- 伪装历史记录 -->
+      <div class="fake-history">
+        <h3>📚 注入正能量历史记?/h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
+          注入假的浏览器历史记录，让老板借用电脑时对你肃然起?
+        </p>
+        
+        <div class="history-list" id="historyList"></div>
+        
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="injectFakeHistory()">
+            💉 注入历史记录
+          </button>
+          <button class="btn btn-secondary" onclick="clearFakeHistory()">
+            🗑?清除注入记录
+          </button>
+        </div>
+        
+        <div class="status-message" id="historyStatus"></div>
+      </div>
+      
+    </div>
+    
+  </main>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="/src/modules/main.js"></script>
+  <script>
+    // ============================
+    // 标签页拟态间谍战逻辑
+    // ============================
+    
+    let titleSpoofingInterval = null;
+    let originalTitle = document.title;
+    let originalFavicon = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    
+    // 伪装?Title 列表
+    const spoofedTitles = [
+      '项目管理 - PMP 工具',
+      'GitLab - 代码仓库',
+      'JIRA - 敏捷项目管理',
+      'Confluence - 团队知识?,
+      'Oracle | 数据库管,
+      '阿里?- 控制?,
+      '腾讯?- 产品文档',
+      'Linux 命令手册 - 鸟哥?Linux 私房?,
+      'LeetCode - 算法题库',
+      'Stack Overflow - 技术问?
+    ];
+    
+    // 伪装?Favicon SVG
+    const spoofedFavicons = {
+      gitlab: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="%23fc6d26" d="M15.77 26.67a3.81 3.81 0 01-1.5-3.26v-1.52c0-.47.1-.94.28-1.38l-3.24-6.65a4.7 4.7 0 01-.67.05c-1.14 0-2.1-.44-2.1-1.79 0-1.18.86-2.15 2.1-2.15.6 0 1.15.22 1.57.6l.07.06 1.4 2.88 2.83 5.83-2.94 5.39zM36 18.19L33.23 6.15a1.87 1.87 0 00-1.76-1.28h-8.54L22.43 0h-8.86L13.07 4.87H4.53a1.87 1.87 0 00-1.76 1.28L0 18.19v1.73l3.17 10.13 1.23 3.93h8.35l1.42-2.58h8.08l1.42 2.58h8.35l1.23-3.93L36 19.92z"/><path fill="%23fc6d26" d="M25.63 26.67a3.81 3.81 0 001.5-3.26v-1.52c0-.47-.1-.94-.28-1.38l3.24-6.65a4.7 4.7 0 01.67.05c1.14 0 2.1-.44 2.1-1.79 0-1.18-.86-2.15-2.1-2.15-.6 0-1.15.22-1.57.6l-.07.06-1.4 2.88-2.83 5.83 2.94 5.39z"/><path fill="%23e24329" d="M18 27.47l-8.27-5.55 1.48-3.59 6.79 5.35z"/><path fill="%23fc6d26" d="M18 27.47l8.27-5.55-1.48-3.59-6.79 5.35z"/><path fill="%23fca121" d="M18 24.55l-6.79-5.35L8.78 9.5h18.44l-2.43 9.7z"/></svg>',
+      jira: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%230052CC" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm-8-8h12V7H7v2z"/></svg>'
+    };
+    
+    // 假历史记?
+    const fakeHistoryEntries = [
+      { title: 'PMP 项目管理 - 进度跟踪', url: 'https://pm.example.com/project/123' },
+      { title: 'GitLab - Merge Request #456', url: 'https://gitlab.com/group/project/-/merge_requests/456' },
+      { title: 'JIRA - 敏捷看板', url: 'https://jira.example.com/secure/RapidBoard.jspa?rapidView=123' },
+      { title: 'Confluence - 技术文, url: 'https://confluence.example.com/display/TECH/Docs' },
+      { title: 'Oracle | SQL 优化指南', url: 'https://docs.oracle.com/en/database/oracle/oracle-database/' },
+      { title: '阿里?- ECS 管理控制?, url: 'https://ecs.console.aliyun.com/' },
+      { title: '腾讯?- CVM 实例列表', url: 'https://console.cloud.tencent.com/cvm/instance' },
+      { title: 'Linux 命令手册 - grep', url: 'https://linux.vbird.org/linux_basic/0320bash.php' },
+      { title: 'LeetCode - 算法题库', url: 'https://leetcode.com/problemset/all/' },
+      { title: 'Stack Overflow - 如何优化 SQL 查询', url: 'https://stackoverflow.com/questions/12345/how-to-optimize-sql-query' }
+    ];
+    
+    // 开?Title 伪装
+    function startTitleSpoofing() {
+      if (titleSpoofingInterval) return;
+      
+      let index = 0;
+      titleSpoofingInterval = setInterval(() => {
+        document.title = spoofedTitles[index % spoofedTitles.length];
+        index++;
+      }, 3000); // ?秒切换一?
+      
+      showStatus('titleStatus', '?Title 伪装已启动，?3 秒自动切?, 'success');
+    }
+    
+    // 停止 Title 伪装
+    function stopTitleSpoofing() {
+      if (titleSpoofingInterval) {
+        clearInterval(titleSpoofingInterval);
+        titleSpoofingInterval = null;
+        
+        // 恢复?Title
+        document.title = originalTitle;
+        
+        showStatus('titleStatus', '⏸️ Title 伪装已停?, 'warning');
+      }
+    }
+    
+    // 伪装 Favicon
+    function spoofFavicon(type) {
+      const favicon = document.querySelector("link[rel*='icon']") || document.createElement('link');
+      favicon.type = 'image/x-icon';
+      favicon.rel = 'shortcut icon';
+      
+      if (type === 'gitlab') {
+        favicon.href = spoofedFavicons.gitlab;
+        document.title = 'GitLab';
+        showStatus('faviconStatus', '🦊 已伪装成 GitLab', 'success');
+      } else if (type === 'jira') {
+        favicon.href = spoofedFavicons.jira;
+        document.title = 'JIRA';
+        showStatus('faviconStatus', '📋 已伪装成 JIRA', 'success');
+      }
+      
+      document.getElementsByTagName('head')[0].appendChild(favicon);
+      
+      // 更新预览
+      document.getElementById('previewFavicon').src = favicon.href;
+      document.getElementById('previewTitle').textContent = document.title;
+    }
+    
+    // 恢复 Favicon
+    function resetFavicon() {
+      const favicon = document.querySelector("link[rel*='icon']");
+      if (favicon) {
+        favicon.href = originalFavicon.href || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤷</text></svg>";
+      }
+      
+      document.title = originalTitle;
+      
+      // 更新预览
+      document.getElementById('previewFavicon').src = favicon.href;
+      document.getElementById('previewTitle').textContent = document.title;
+      
+      showStatus('faviconStatus', '↩️ 已恢复原图标', 'warning');
+    }
+    
+    // 注入假历史记?
+    function injectFakeHistory() {
+      // 注意：由于浏览器安全限制，无法直接修改真实历史记?
+      // 但可以通过 history.pushState 添加假记录到当前会话
+      
+      fakeHistoryEntries.forEach((entry, index) => {
+        setTimeout(() => {
+          // 使用 pushState 添加假记?
+          history.pushState({}, entry.title, entry.url);
+          
+          // 添加到显示列?
+          addHistoryItem(entry);
+        }, index * 100);
+      });
+      
+      showStatus('historyStatus', `?已注?${fakeHistoryEntries.length} 条正能量历史记录（当前会话）`, 'success');
+    }
+    
+    // 添加历史记录条目到显示列?
+    function addHistoryItem(entry) {
+      const list = document.getElementById('historyList');
+      
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.innerHTML = `
+        <div class="favicon"></div>
+        <div style="flex: 1;">
+          <div class="title">${entry.title}</div>
+          <div class="url">${entry.url}</div>
+        </div>
+      `;
+      
+      list.appendChild(item);
+    }
+    
+    // 清除假历史记?
+    function clearFakeHistory() {
+      // 注意：无法清除真实历史记录，只能清除显示的列?
+      document.getElementById('historyList').innerHTML = '';
+      
+      showStatus('historyStatus', '🗑?已清除注入记录（真实历史记录无法清除?, 'warning');
+    }
+    
+    // 显示状态消?
+    function showStatus(elementId, message, type) {
+      const statusEl = document.getElementById(elementId);
+      statusEl.textContent = message;
+      statusEl.className = `status-message active ${type}`;
+      
+      setTimeout(() => {
+        statusEl.classList.remove('active');
+      }, 5000);
+    }
+    
+    // 初始?
+    window.addEventListener('DOMContentLoaded', () => {
+      // 保存原始 Title ?Favicon
+      originalTitle = document.title;
+      originalFavicon = document.querySelector("link[rel*='icon']");
+      
+      // 显示当前 Title
+      document.getElementById('currentTitle').textContent = originalTitle;
+    });
+  </script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

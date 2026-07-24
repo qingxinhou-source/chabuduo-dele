@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>防背锅证据链 - 差不多得</title>
+  
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡?/text></svg>">
+  
+  <style>
+    /* 防背锅证据链样式 */
+    .defense-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+    }
+    
+    /* 消息接收时间输入 */
+    .message-input {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .message-input label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    
+    .message-input input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-lg);
+      transition: border-color var(--transition-normal);
+    }
+    
+    .message-input input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    
+    .message-input .hint {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-top: 8px;
+    }
+    
+    /* 中庸性价比算法显?*/
+    .algorithm-display {
+      margin-top: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: var(--radius-md);
+      display: none;
+    }
+    
+    .algorithm-display.active {
+      display: block;
+    }
+    
+    .countdown-timer {
+      text-align: center;
+      padding: 30px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .countdown-time {
+      font-size: 48px;
+      font-weight: bold;
+      color: var(--color-primary);
+      font-family: 'Consolas', 'Monaco', monospace;
+      margin: 20px 0;
+    }
+    
+    .countdown-status {
+      font-size: var(--font-size-md);
+      color: var(--color-text-secondary);
+      margin-top: 10px;
+    }
+    
+    .countdown-status.urgent {
+      color: var(--color-error);
+    }
+    
+    .countdown-status.safe {
+      color: var(--color-success);
+    }
+    
+    /* 回复模板 */
+    .reply-templates {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+    
+    .reply-templates.active {
+      display: block;
+    }
+    
+    .template-item {
+      padding: 15px;
+      margin: 10px 0;
+      background: var(--color-off-white);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--color-primary);
+      cursor: pointer;
+      transition: background var(--transition-normal);
+    }
+    
+    .template-item:hover {
+      background: var(--color-light-grey);
+    }
+    
+    .template-item .title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+    
+    .template-item .content {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    
+    .template-item .delay-info {
+      font-size: 12px;
+      color: var(--color-warning);
+      margin-top: 8px;
+    }
+    
+    /* 复制成功提示 */
+    .copy-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-success);
+      color: white;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      z-index: 100000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .copy-toast.active {
+      opacity: 1;
+    }
+    
+    /* 按钮?*/
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================
+       头部导航
+       ============================ -->
+  <div id="app-header"></div>
+
+  <!-- ============================
+       主内容区
+       ============================ -->
+  <main class="container" id="mainContent" style="margin-top: 80px;">
+    
+    <div class="defense-container">
+      <h2 style="text-align: center; margin-bottom: 30px;">🛡?防背锅证据链 - 已读不回终极时间管理</h2>
+      
+      <!-- 消息接收时间输入 -->
+      <div class="message-input" id="messageInput">
+        <label for="messageTime">📩 收到消息的时/label>
+        <input 
+          type="datetime-local" 
+          id="messageTime" 
+          value=""
+        >
+        <div class="hint">
+          输入你收到高难度任务消息的时间，工具会根?中庸性价比算为你计算最佳回复时
+        </div>
+      </div>
+      
+      <!-- 中庸性价比算法显?-->
+      <div class="algorithm-display" id="algorithmDisplay">
+        <h3>🧠 中庸性价比算法分析中...</h3>
+        
+        <div class="countdown-timer">
+          <div style="font-size: 18px; color: var(--color-text-secondary);">?建议回复倒计/div>
+          <div class="countdown-time" id="countdownTime">00:00:00</div>
+          <div class="countdown-status" id="countdownStatus">
+            计算..
+          </div>
+        </div>
+      </div>
+      
+      <!-- 回复模板 -->
+      <div class="reply-templates" id="replyTemplates">
+        <h3>📝 中庸回复模板（点击复制）</h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
+          根据拖延时长自动生成不同风格的回复模
+        </p>
+        
+        <div id="templateList"></div>
+      </div>
+      
+      <!-- 按钮?-->
+      <div class="btn-group" style="justify-content: center;">
+        <button class="btn btn-primary btn-lg" id="startBtn" onclick="startAnalysis()">
+          🧠 开始分?
+        </button>
+        <button class="btn btn-secondary btn-lg" id="resetBtn" onclick="resetAnalysis()" style="display: none;">
+          ↩️ 重新设置
+        </button>
+      </div>
+      
+    </div>
+    
+  </main>
+
+  <!-- 复制成功提示 -->
+  <div class="copy-toast" id="copyToast">?已复制到剪贴?/div>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="/src/modules/main.js"></script>
+  <script>
+    // ============================
+    // 防背锅证据链逻辑
+    // ============================
+    
+    let countdownInterval = null;
+    let targetReplyTime = null;
+    
+    // 中庸性价比算
+    function calculateOptimalReplyDelay(receiveTime) {
+      const now = new Date();
+      const receive = new Date(receiveTime);
+      const diffMinutes = (now - receive) / (1000 * 60);
+      
+      // 算法参数
+      let optimalDelayMinutes = 0;
+      let statusText = '';
+      let statusClass = '';
+      
+      // 根据已过时间计算中庸延迟
+      if (diffMinutes < 5) {
+        // 刚收到，立即回复显得太积?
+        optimalDelayMinutes = 27; // 经典27分钟
+        statusText = '当前处于：对方正在焦虑，切勿撞在枪口?;
+        statusClass = '';
+      } else if (diffMinutes < 30) {
+        // 已经过了一会，可以适当提前
+        optimalDelayMinutes = Math.max(15, 30 - diffMinutes);
+        statusText = '当前处于：对方已平静，可适当回应';
+        statusClass = '';
+      } else if (diffMinutes < 120) {
+        // 过了1-2小时，需要解释一?
+        optimalDelayMinutes = 5;
+        statusText = '当前处于：需要给出合理解释了';
+        statusClass = 'urgent';
+      } else {
+        // 过了2小时以上，危险区
+        optimalDelayMinutes = 0;
+        statusText = '⚠️ 警告：已读不回时间过长，建议立即回复?;
+        statusClass = 'urgent';
+      }
+      
+      // 计算目标回复时间
+      targetReplyTime = new Date(now.getTime() + optimalDelayMinutes * 60 * 1000);
+      
+      return {
+        delayMinutes: optimalDelayMinutes,
+        targetTime: targetReplyTime,
+        statusText: statusText,
+        statusClass: statusClass
+      };
+    }
+    
+    // 开始分?
+    function startAnalysis() {
+      const messageTime = document.getElementById('messageTime').value;
+      
+      if (!messageTime) {
+        alert('请选择收到消息的时间！');
+        return;
+      }
+      
+      // 隐藏输入，显示分?
+      document.getElementById('messageInput').style.display = 'none';
+      document.getElementById('algorithmDisplay').classList.add('active');
+      document.getElementById('startBtn').style.display = 'none';
+      document.getElementById('resetBtn').style.display = 'inline-block';
+      
+      // 开始倒计
+      startCountdown(messageTime);
+      
+      // 生成回复模板
+      generateReplyTemplates(messageTime);
+    }
+    
+    // 开始倒计
+    function startCountdown(receiveTime) {
+      // 立即更新一?
+      updateCountdown(receiveTime);
+      
+      // 每秒更新
+      countdownInterval = setInterval(() => {
+        updateCountdown(receiveTime);
+      }, 1000);
+    }
+    
+    // 更新倒计
+    function updateCountdown(receiveTime) {
+      const result = calculateOptimalReplyDelay(receiveTime);
+      const now = new Date();
+      
+      if (result.delayMinutes <= 0) {
+        // 立即回复
+        document.getElementById('countdownTime').textContent = '00:00:00';
+        document.getElementById('countdownStatus').textContent = result.statusText;
+        document.getElementById('countdownStatus').className = 'countdown-status ' + result.statusClass;
+        
+        // 停止倒计
+        clearInterval(countdownInterval);
+      } else {
+        // 计算剩余时间
+        const remaining = Math.max(0, targetReplyTime - now);
+        const hours = Math.floor(remaining / (1000 * 60 * 60));
+        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+        
+        const timeStr = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        document.getElementById('countdownTime').textContent = timeStr;
+        document.getElementById('countdownStatus').textContent = result.statusText;
+        document.getElementById('countdownStatus').className = 'countdown-status ' + result.statusClass;
+      }
+    }
+    
+    // 生成回复模板
+    function generateReplyTemplates(receiveTime) {
+      const receive = new Date(receiveTime);
+      const now = new Date();
+      const diffMinutes = (now - receive) / (1000 * 60);
+      
+      const templates = [];
+      
+      // 模板1：短时拖延（15-30分钟?
+      if (diffMinutes < 30) {
+        templates.push({
+          title: '模板 A - 深思熟虑型（拖?27 分钟?,
+          content: `收到，这个点切入非常深刻，我需要内部盘点一下现有资源，一小时后给您初步反馈（实则去上厕所）`,
+          delay: '27 分钟后回?
+        });
+      }
+      
+      // 模板2：中等拖延（1-2小时
+      if (diffMinutes >= 5 && diffMinutes < 120) {
+        templates.push({
+          title: '模板 B - 忙碌缓冲型（拖延 1 小时,
+          content: `刚在开会，看到消息。这个需求确实需要仔细评估，我整理一下思路和所需资源，下?3 点前同步给你`,
+          delay: '1 小时后回?
+        });
+      }
+      
+      // 模板3：长时拖延（2小时以上?
+      if (diffMinutes >= 30) {
+        templates.push({
+          title: '模板 C - 解释救场型（立即回复?,
+          content: `抱歉刚看到消息（刚在专注写代码）。这个任务我评估一下工作量，今天下班前给到你初步方案，可以吗？`,
+          delay: '立即回复（带解释?
+        });
+      }
+      
+      // 通用模板
+      templates.push({
+        title: '模板 D - 万能中庸,
+        content: `收到。我理解这个需求的优先级，让我先梳理一下现有排期和资源情况，今天内给你一个合理的时间规划`,
+        delay: '灵活选择'
+      });
+      
+      // 显示模板
+      displayTemplates(templates);
+    }
+    
+    // 显示模板
+    function displayTemplates(templates) {
+      const listEl = document.getElementById('templateList');
+      const templatesDiv = document.getElementById('replyTemplates');
+      
+      listEl.innerHTML = '';
+      
+      templates.forEach(template => {
+        const item = document.createElement('div');
+        item.className = 'template-item';
+        item.onclick = () => copyTemplate(template.content);
+        
+        item.innerHTML = `
+          <div class="title">${template.title}</div>
+          <div class="content">${template.content}</div>
+          <div class="delay-info">⏱️ ${template.delay}</div>
+        `;
+        
+        listEl.appendChild(item);
+      });
+      
+      templatesDiv.classList.add('active');
+    }
+    
+    // 复制模板
+    function copyTemplate(content) {
+      navigator.clipboard.writeText(content).then(() => {
+        showCopyToast();
+      }).catch(err => {
+        // 降级方案
+        const textarea = document.createElement('textarea');
+        textarea.value = content;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showCopyToast();
+      });
+    }
+    
+    // 显示复制提示
+    function showCopyToast() {
+      const toast = document.getElementById('copyToast');
+      toast.classList.add('active');
+      
+      setTimeout(() => {
+        toast.classList.remove('active');
+      }, 2000);
+    }
+    
+    // 重置分析
+    function resetAnalysis() {
+      // 清理定时
+      clearInterval(countdownInterval);
+      
+      // 重置界面
+      document.getElementById('messageInput').style.display = 'block';
+      document.getElementById('algorithmDisplay').classList.remove('active');
+      document.getElementById('replyTemplates').classList.remove('active');
+      document.getElementById('startBtn').style.display = 'inline-block';
+      document.getElementById('resetBtn').style.display = 'none';
+      
+      // 重置时间输入为当?
+      const now = new Date();
+      const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById('messageTime').value = localDateTime;
+    }
+    
+    // 初始?
+    window.addEventListener('DOMContentLoaded', () => {
+      // 设置默认时间为当?
+      const now = new Date();
+      const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById('messageTime').value = localDateTime;
+    });
+  </script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

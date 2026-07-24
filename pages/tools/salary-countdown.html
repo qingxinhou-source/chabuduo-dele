@@ -1,0 +1,674 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>薪资倒计- 差不多得</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Canvas 背景 */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* 主容?*/
+    .main-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    /* 标题 */
+    .title {
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 40px;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      animation: titleGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+      50% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.3); }
+    }
+
+    /* 设置面板 */
+    .settings-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 40px;
+      min-width: 400px;
+    }
+
+    .settings-panel h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #0ff;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #0ff;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0ff 0%, #08f 100%);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 255, 255, 0.4);
+    }
+
+    /* 倒计时显?*/
+    .countdown-display {
+      display: none;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 时间显示 */
+    .time-display {
+      margin-bottom: 40px;
+    }
+
+    .time-label {
+      font-size: 18px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .time-value {
+      font-size: 72px;
+      font-weight: bold;
+      color: #0ff;
+      text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+      font-family: "Courier New", monospace;
+      letter-spacing: 4px;
+    }
+
+    /* 金钱显示 */
+    .money-display {
+      margin-bottom: 40px;
+    }
+
+    .money-label {
+      font-size: 18px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .money-value {
+      font-size: 56px;
+      font-weight: bold;
+      color: #0f0;
+      text-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+      font-family: "Courier New", monospace;
+    }
+
+    .money-value .currency {
+      font-size: 36px;
+      color: #0a0;
+    }
+
+    /* 进度?*/
+    .progress-container {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 40px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0ff 0%, #0f0 100%);
+      border-radius: 4px;
+      transition: width 1s linear;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    /* 下班提醒 */
+    .offwork-alert {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 100000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .alert-text {
+      font-size: 72px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+      animation: alertPulse 0.5s ease-in-out infinite;
+      margin-bottom: 30px;
+    }
+
+    @keyframes alertPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .alert-subtext {
+      font-size: 24px;
+      color: #aaa;
+      animation: fadeInUp 1s ease 1s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 沙化动画 Canvas */
+    #sandCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 99999;
+      display: none;
+      pointer-events: none;
+    }
+
+    /* 返回按钮 */
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 10px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-5px);
+    }
+
+    /* 响应?*/
+    @media (max-width: 768px) {
+      .title {
+        font-size: 18px;
+      }
+
+      .time-value {
+        font-size: 48px;
+      }
+
+      .money-value {
+        font-size: 36px;
+      }
+
+      .alert-text {
+        font-size: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 返回按钮 -->
+  <a href="../../index.html" class="back-btn">?返回首页</a>
+
+  <!-- 粒子背景 Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- 沙化动画 Canvas -->
+  <canvas id="sandCanvas"></canvas>
+
+  <!-- 主容?-->
+  <div class="main-container" id="mainContainer">
+    <!-- 设置面板 -->
+    <div class="settings-panel" id="settingsPanel">
+      <h3>?薪资倒计时设?/h3>
+      <div class="input-group">
+        <label>月薪（元?/label>
+        <input type="number" id="monthlySalary" placeholder="请输入月薪，例如?0000" value="10000">
+      </div>
+      <div class="input-group">
+        <label>每日工作小时/label>
+        <input type="number" id="workHours" placeholder="请输入每日工作小时数，例如：8" value="8" min="1" max="24">
+      </div>
+      <div class="input-group">
+        <label>下班时间</label>
+        <input type="time" id="offworkTime" value="18:00" step="60">
+      </div>
+      <button class="btn-start" id="btnStart">开始倒计/button>
+    </div>
+
+    <!-- 倒计时显?-->
+    <div class="countdown-display" id="countdownDisplay">
+      <div class="time-display">
+        <div class="time-label">距离今天带薪结束还剩</div>
+        <div class="time-value" id="timeValue">00:00:00</div>
+      </div>
+
+      <div class="money-display">
+        <div class="money-label">今日已白嫖公?/div>
+        <div class="money-value">
+          <span class="currency">¥</span>
+          <span id="moneyValue">0.00</span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>上班</span>
+          <span id="progressPercent">0%</span>
+          <span>下班</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下班提醒 -->
+  <div class="offwork-alert" id="offworkAlert">
+    <div class="alert-text">差不多得了，滚去下班?/div>
+    <div class="alert-subtext">今天又是被资本剥削的一天，辛苦?💪</div>
+  </div>
+
+  <script>
+    // ============================
+    // 全局变量
+    // ============================
+    let monthlySalary = 0;
+    let workHours = 8;
+    let offworkTime = '18:00';
+    let isRunning = false;
+    let countdownInterval = null;
+    let startTime = null;
+
+    // ============================
+    // 粒子背景效果
+    // ============================
+    const particleCanvas = document.getElementById('particleCanvas');
+    const particleCtx = particleCanvas.getContext('2d');
+    let particles = [];
+
+    function initParticleCanvas() {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+
+      // 创建粒子
+      particles = [];
+      const particleCount = 100;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * particleCanvas.width,
+          y: Math.random() * particleCanvas.height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          radius: Math.random() * 2 + 0.5,
+          color: `rgba(0, 255, 255, ${Math.random() * 0.5 + 0.2})`
+        });
+      }
+
+      animateParticles();
+    }
+
+    function animateParticles() {
+      particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+      particles.forEach(particle => {
+        // 更新位置
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        // 边界检?
+        if (particle.x < 0 || particle.x > particleCanvas.width) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > particleCanvas.height) particle.vy *= -1;
+
+        // 绘制粒子
+        particleCtx.beginPath();
+        particleCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        particleCtx.fillStyle = particle.color;
+        particleCtx.fill();
+
+        // 绘制连线
+        particles.forEach(otherParticle => {
+          const dx = particle.x - otherParticle.x;
+          const dy = particle.y - otherParticle.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 100) {
+            particleCtx.beginPath();
+            particleCtx.moveTo(particle.x, particle.y);
+            particleCtx.lineTo(otherParticle.x, otherParticle.y);
+            particleCtx.strokeStyle = `rgba(0, 255, 255, ${0.2 * (1 - distance / 100)})`;
+            particleCtx.lineWidth = 0.5;
+            particleCtx.stroke();
+          }
+        });
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    // ============================
+    // 倒计时逻辑
+    // ============================
+    function startCountdown() {
+      monthlySalary = parseFloat(document.getElementById('monthlySalary').value) || 10000;
+      workHours = parseFloat(document.getElementById('workHours').value) || 8;
+      offworkTime = document.getElementById('offworkTime').value;
+
+      if (!monthlySalary || !workHours || !offworkTime) {
+        alert('请填写完整信息！');
+        return;
+      }
+
+      // 隐藏设置面板，显示倒计
+      document.getElementById('settingsPanel').style.display = 'none';
+      document.getElementById('countdownDisplay').style.display = 'block';
+      document.getElementById('mainContainer').style.justifyContent = 'center';
+
+      isRunning = true;
+      startTime = new Date();
+
+      // 开始倒计
+      countdownInterval = setInterval(updateCountdown, 100);
+    }
+
+    function updateCountdown() {
+      if (!isRunning) return;
+
+      const now = new Date();
+      const [offHour, offMinute] = offworkTime.split(':').map(Number);
+
+      // 计算今天的下班时
+      const offworkToday = new Date(now);
+      offworkToday.setHours(offHour, offMinute, 0, 0);
+
+      // 如果已经过了下班时间，设置为明天的下班时
+      if (now >= offworkToday) {
+        offworkToday.setDate(offworkToday.getDate() + 1);
+      }
+
+      // 计算剩余时间
+      const timeDiff = offworkToday - now;
+
+      if (timeDiff <= 0) {
+        // 下班了！
+        triggerOffwork();
+        return;
+      }
+
+      const hours = Math.floor(timeDiff / (1000 * 60 * 60));
+      const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+      const milliseconds = Math.floor(timeDiff % 1000);
+
+      // 更新时间显示
+      const timeValue = `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}.${Math.floor(milliseconds / 100)}`;
+      document.getElementById('timeValue').textContent = timeValue;
+
+      // 计算今日已工作时
+      const startHour = offHour - workHours;
+      const workStartToday = new Date(now);
+      workStartToday.setHours(startHour, offMinute, 0, 0);
+
+      const workedTime = now - workStartToday;
+      const workedHours = workedTime / (1000 * 60 * 60);
+
+      // 计算已赚金额
+      const dailySalary = monthlySalary / 21.75; // ?1.75天计
+      const hourlySalary = dailySalary / workHours;
+      const earnedMoney = workedHours * hourlySalary;
+
+      // 更新金额显示
+      document.getElementById('moneyValue').textContent = earnedMoney.toFixed(2);
+
+      // 更新进度?
+      const totalWorkMs = workHours * 60 * 60 * 1000;
+      const workedMs = workedTime;
+      const progress = Math.min(100, (workedMs / totalWorkMs) * 100);
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressPercent').textContent = progress.toFixed(1) + '%';
+
+      // 如果快下班了（剩余时间小?小时），改变颜色
+      if (timeDiff < 3600000) {
+        document.getElementById('timeValue').style.color = '#ff0';
+        document.getElementById('timeValue').style.textShadow = '0 0 30px rgba(255, 255, 0, 0.5)';
+      }
+    }
+
+    function padZero(num) {
+      return num.toString().padStart(2, '0');
+    }
+
+    // ============================
+    // 下班触发
+    // ============================
+    function triggerOffwork() {
+      isRunning = false;
+      clearInterval(countdownInterval);
+
+      // 显示下班提醒
+      document.getElementById('offworkAlert').style.display = 'flex';
+
+      // 3秒后开始沙化动?
+      setTimeout(() => {
+        startSandAnimation();
+      }, 3000);
+    }
+
+    // ============================
+    // 沙化动画
+    // ============================
+    function startSandAnimation() {
+      const sandCanvas = document.getElementById('sandCanvas');
+      const sandCtx = sandCanvas.getContext('2d');
+
+      sandCanvas.style.display = 'block';
+      sandCanvas.width = window.innerWidth;
+      sandCanvas.height = window.innerHeight;
+
+      // 创建沙粒
+      const sandParticles = [];
+      const sandCount = 1000;
+
+      // 获取屏幕上的所有元素位?
+      const elements = document.querySelectorAll('*');
+      const elementPositions = [];
+
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          for (let i = 0; i < 10; i++) {
+            elementPositions.push({
+              x: rect.left + Math.random() * rect.width,
+              y: rect.top + Math.random() * rect.height
+            });
+          }
+        }
+      });
+
+      // 创建沙粒
+      elementPositions.forEach(pos => {
+        sandParticles.push({
+          x: pos.x,
+          y: pos.y,
+          vx: (Math.random() - 0.5) * 10,
+          vy: Math.random() * 5 + 2,
+          radius: Math.random() * 3 + 1,
+          color: `rgba(200, 200, 200, ${Math.random() * 0.8 + 0.2})`,
+          gravity: 0.1
+        });
+      });
+
+      // 动画
+      function animateSand() {
+        sandCtx.clearRect(0, 0, sandCanvas.width, sandCanvas.height);
+
+        let allGone = true;
+
+        sandParticles.forEach(particle => {
+          // 更新位置
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += particle.gravity;
+
+          // 边界检?
+          if (particle.y < sandCanvas.height) {
+            allGone = false;
+          }
+
+          // 绘制沙粒
+          sandCtx.beginPath();
+          sandCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          sandCtx.fillStyle = particle.color;
+          sandCtx.fill();
+        });
+
+        if (!allGone) {
+          requestAnimationFrame(animateSand);
+        } else {
+          // 动画结束，跳转到首页
+          setTimeout(() => {
+            window.location.href = '../../index.html';
+          }, 2000);
+        }
+      }
+
+      animateSand();
+    }
+
+    // ============================
+    // 事件监听
+    // ============================
+    document.getElementById('btnStart').addEventListener('click', startCountdown);
+
+    // 回车键触发开?
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !isRunning) {
+        startCountdown();
+      }
+    });
+
+    // 窗口大小改变时，重新初始?Canvas
+    window.addEventListener('resize', function() {
+      initParticleCanvas();
+    });
+
+    // ============================
+    // 页面加载完成后初始化
+    // ============================
+    window.addEventListener('load', function() {
+      initParticleCanvas();
+    });
+  </script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '/src/components/header.js';
+    import { renderFooter } from '/src/components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>
