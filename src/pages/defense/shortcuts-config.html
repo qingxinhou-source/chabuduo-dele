@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>终极自救快捷?- 差不多得</title>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    .shortcuts-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .shortcut-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+    }
+
+    .shortcut-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .shortcut-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .shortcut-header .icon {
+      font-size: 36px;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+    }
+
+    .shortcut-header h3 {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-primary);
+    }
+
+    .shortcut-header p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .key-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--color-bg);
+    }
+
+    .key-row:last-child {
+      border-bottom: none;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      box-shadow: 0 1px 0 var(--color-border);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .key-desc {
+      flex: 1;
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+    }
+
+    .key-note {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-placeholder);
+      font-style: italic;
+    }
+
+    .test-section {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .test-box {
+      background: var(--color-bg);
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-2xl);
+      text-align: center;
+      margin-top: var(--space-lg);
+      transition: all var(--transition-fast);
+    }
+
+    .test-box.active {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+
+    .test-box h4 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-sm);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .status-item {
+      background: var(--color-bg);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .status-item .label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .status-item .value {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .status-item .value.active {
+      color: var(--color-primary);
+    }
+
+    .mute-test {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+    }
+
+    .mute-test label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+    }
+
+    .mute-test input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 头部导航 -->
+  <div id="app-header"></div>
+
+  <!-- 主内?-->
+  <main class="shortcuts-container" style="padding-top: 100px;">
+    <div class="section-header" style="margin-bottom: var(--space-2xl);">
+      <h1 class="section-title">
+        <span>⌨️</span>
+        <span>终极自救快捷?/span>
+      </h1>
+      <p class="section-desc">
+        0毫秒响应的全局安全机制，摸鱼时的最后一道防线br>
+        所有快捷键在防御工事页面中生效，支持自定义?
+      </p>
+    </div>
+
+    <!-- 快捷键列?-->
+    <!-- 静音控制 -->
+    <div class="shortcut-card">
+      <div class="shortcut-header">
+        <div class="icon">🔇</div>
+        <div>
+          <h3>静音控制</h3>
+          <p>一键关闭声音，避免社死现场</p>
+        </div>
+      </div>
+      <div class="key-row">
+        <kbd>M</kbd>
+        <div class="key-desc">一键静?/ 取消静音</div>
+        <div class="key-note">全局生效，无论焦点在?/div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>
+        <div class="key-desc">强制静音模式</div>
+        <div class="key-note">适合紧急情?/div>
+      </div>
+    </div>
+
+    <!-- 视线切换自锁 -->
+    <div class="shortcut-card">
+      <div class="shortcut-header">
+        <div class="icon">👁?/div>
+        <div>
+          <h3>视线切换自锁 (Tab Blur Lock)</h3>
+          <p>当检测到 Alt+Tab 或窗口失焦时，自动隐藏敏感内?/p>
+        </div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>B</kbd>
+        <div class="key-desc">一键雾化（Blur）—?模糊整个页面</div>
+        <div class="key-note">最推荐的安全快捷键</div>
+      </div>
+      <div class="key-row">
+        <div class="key-desc">自动触发?kbd>Alt</kbd>+<kbd>Tab</kbd> / 窗口失焦</div>
+        <div class="key-note">无需手动，自动生?/div>
+      </div>
+    </div>
+
+    <!-- 暂停/隐藏 -->
+    <div class="shortcut-card">
+      <div class="shortcut-header">
+        <div class="icon">⏸️</div>
+        <div>
+          <h3>暂停与隐/h3>
+          <p>快速暂停媒体、隐藏窗?/p>
+        </div>
+      </div>
+      <div class="key-row">
+        <kbd>ESC</kbd>
+        <div class="key-desc">退出全?/ 暂停视频 / 关闭面板</div>
+        <div class="key-note">万能退出键</div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>H</kbd>
+        <div class="key-desc">隐藏当前窗口（模拟最小化?/div>
+        <div class="key-note">配合 Alt+Tab 使用效果更佳</div>
+      </div>
+    </div>
+
+    <!-- VS Code 专用快捷?-->
+    <div class="shortcut-card">
+      <div class="shortcut-header">
+        <div class="icon">💻</div>
+        <div>
+          <h3>VS Code 伪装专用</h3>
+          <p>?VS Code 伪装页面中可用的快捷?/p>
+        </div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>
+        <div class="key-desc">加载小说到代码注释中</div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>
+        <div class="key-desc">嵌入视频到终端区?/div>
+      </div>
+      <div class="key-row">
+        <kbd>Ctrl</kbd> + <kbd>`</kbd>
+        <div class="key-desc">打开/关闭终端面板</div>
+      </div>
+    </div>
+
+    <!-- Excel 专用快捷?-->
+    <div class="shortcut-card">
+      <div class="shortcut-header">
+        <div class="icon">📊</div>
+        <div>
+          <h3>Excel 伪装专用</h3>
+          <p>?Excel 伪装页面中可用的快捷?/p>
+        </div>
+      </div>
+      <div class="key-row">
+        <kbd>N</kbd>
+        <div class="key-desc">开?关闭小说模式（公式框阅读?/div>
+      </div>
+      <div class="key-row">
+        <kbd>?/kbd>
+        <div class="key-desc">下一行（翻页?/div>
+      </div>
+      <div class="key-row">
+        <kbd>?/kbd>
+        <div class="key-desc">上一行（回翻?/div>
+      </div>
+      <div class="key-row">
+        <kbd>F2</kbd>
+        <div class="key-desc">编辑单元?/div>
+      </div>
+    </div>
+
+    <!-- 测试区域 -->
+    <div class="test-section">
+      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-sm);">🧪 快捷键测/h3>
+      <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-lg);">
+        在下方区域测试快捷键是否生效。按对应的快捷键，状态会实时更新?
+      </p>
+
+      <div class="status-grid">
+        <div class="status-item">
+          <div class="label">雾化状态/div>
+          <div class="value" id="blurStatus">关闭</div>
+        </div>
+        <div class="status-item">
+          <div class="label">静音状态/div>
+          <div class="value" id="muteStatus">关闭</div>
+        </div>
+        <div class="status-item">
+          <div class="label">最后按下的?/div>
+          <div class="value" id="lastKey">?/div>
+        </div>
+        <div class="status-item">
+          <div class="label">页面可见?/div>
+          <div class="value" id="visibilityStatus">可见</div>
+        </div>
+      </div>
+
+      <div class="test-box" id="testBox">
+        <h4>测试区域</h4>
+        <p>在这里按下快捷键，观察上方状态变?/p>
+        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: var(--space-md);">
+          提示：按 <kbd>Ctrl+B</kbd> 测试雾化，按 <kbd>M</kbd> 测试静音
+        </p>
+      </div>
+    </div>
+
+    <!-- 使用建议 -->
+    <div class="test-section" style="margin-top: var(--space-xl);">
+      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-lg);">💡 使用建议</h3>
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="padding: var(--space-md); background: var(--color-bg); border-radius: var(--radius-md); border-left: 4px solid var(--color-primary);">
+          <strong>优先级最高：</strong>记住 <kbd>Ctrl+B</kbd>（雾化）?<kbd>ESC</kbd>（退出），这两个能应?9%的突发情况?
+        </div>
+        <div style="padding: var(--space-md); background: var(--color-bg); border-radius: var(--radius-md); border-left: 4px solid var(--color-warning);">
+          <strong>练习建议?/strong>在真正需要之前，先打开防御工事页面熟悉快捷键，形成肌肉记忆?
+        </div>
+        <div style="padding: var(--space-md); background: var(--color-bg); border-radius: var(--radius-md); border-left: 4px solid var(--color-error);">
+          <strong>警告?/strong>这些快捷键只在当前网站页面中生效，离开本网站将失效。部署到内网后，所有页面均可使用?
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <script>
+    // ============================
+    // 快捷键测试逻辑
+    // ============================
+    let isBlurred = false;
+    let isMuted = false;
+
+    // 监听所有键盘事
+    document.addEventListener('keydown', (e) => {
+      const keyParts = [];
+      if (e.ctrlKey) keyParts.push('Ctrl');
+      if (e.shiftKey) keyParts.push('Shift');
+      if (e.altKey) keyParts.push('Alt');
+      if (!['Control','Shift','Alt','Meta'].includes(e.key)) {
+        keyParts.push(e.key.toUpperCase());
+      }
+      const keyStr = keyParts.join(' + ');
+      document.getElementById('lastKey').textContent = keyStr;
+
+      // Ctrl+B：雾?
+      if (e.ctrlKey && e.key === 'b') {
+        e.preventDefault();
+        isBlurred = !isBlurred;
+        document.body.style.filter = isBlurred ? 'blur(20px)' : '';
+        document.getElementById('blurStatus').textContent = isBlurred ? '开? : '关闭';
+        document.getElementById('blurStatus').className = 'value' + (isBlurred ? ' active' : '');
+        showHint(isBlurred ? '🌫?雾化模式已开? : '🌤?雾化已关?);
+      }
+
+      // M：静音（模拟?
+      if (!e.ctrlKey && !e.shiftKey && (e.key === 'm' || e.key === 'M')) {
+        isMuted = !isMuted;
+        document.getElementById('muteStatus').textContent = isMuted ? '开? : '关闭';
+        document.getElementById('muteStatus').className = 'value' + (isMuted ? ' active' : '');
+        showHint(isMuted ? '🔇 已静音（模拟? : '🔊 已取消静?);
+      }
+    });
+
+    // 监听页面可见?
+    document.addEventListener('visibilitychange', () => {
+      document.getElementById('visibilityStatus').textContent =
+        document.hidden ? '隐藏（失焦）' : '可见';
+      document.getElementById('visibilityStatus').className = 'value' + (document.hidden ? ' active' : '');
+    });
+
+    // 提示
+    function showHint(text) {
+      let hint = document.getElementById('hint');
+      if (!hint) {
+        hint = document.createElement('div');
+        hint.id = 'hint';
+        hint.style.cssText = 'position:fixed;bottom:20px;right:20px;background:var(--color-dark-grey,#333);color:white;padding:10px 18px;border-radius:6px;font-size:12px;opacity:0;transition:opacity 0.3s;z-index:100000;pointer-events:none;';
+        document.body.appendChild(hint);
+      }
+      hint.textContent = text;
+      hint.style.opacity = '1';
+      setTimeout(() => { hint.style.opacity = '0'; }, 2200);
+    }
+
+    // 初始化提?
+    document.addEventListener('DOMContentLoaded', () => {
+      showHint('💡 试试Ctrl+B 测试雾化效果');
+    });
+  </script>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="../../modules/shortcuts.js"></script>
+  <script type="module" src="../../modules/blur-lock.js"></script>
+  <script type="module" src="../../modules/main.js"></script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../../components/header.js';
+    import { renderFooter } from '../../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

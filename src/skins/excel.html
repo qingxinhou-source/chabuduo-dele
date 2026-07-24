@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="../modules/disguise-common.js"></script>
+<script type="module" src="../modules/unlock-guard.js" data-redirect="../white-paper.html"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Excel - 工作簿</title>
+<style>
+/* ========= 全局 ========= */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100vh; overflow:hidden; font-size:12px; }
+
+/* ========= 标题栏========= */
+.excel-titlebar { height:32px; background:#217346; display:flex; align-items:center; justify-content:space-between; padding:0 12px; color:white; font-size:13px; -webkit-app-region:drag; user-select:none; }
+.titlebar-left { display:flex; align-items:center; gap:12px; }
+.titlebar-right { display:flex; gap:0; -webkit-app-region:no-drag; }
+.titlebar-btn { width:46px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:white; transition:background 0.1s; -webkit-app-region:no-drag; }
+.titlebar-btn:hover { background:rgba(255,255,255,0.15); }
+.titlebar-btn.close:hover { background:#E81123; color:white; }
+
+/* ========= 功能区Ribbon ========= */
+.ribbon { background:white; border-bottom:1px solid #D6D6D6; }
+.ribbon-tabs { display:flex; padding:0 12px; gap:0; border-bottom:1px solid #D6D6D6; }
+.ribbon-tab { padding:7px 16px; cursor:pointer; font-size:13px; color:#444; border-bottom:2px solid transparent; transition:all 0.1s; position:relative; }
+.ribbon-tab:hover { background:#F0F0F0; color:#111; }
+.ribbon-tab.active { background:white; border-bottom-color:#217346; color:#217346; font-weight:600; }
+.ribbon-content { display:flex; padding:6px 12px; gap:1px; min-height:80px; background:white; align-items:flex-start; }
+
+/* 功能区按钮组 */
+.ribbon-group { display:flex; flex-direction:column; align-items:center; padding:0 12px; border-right:1px solid #E8E8E8; gap:2px; }
+.ribbon-group:last-child { border-right:none; }
+.ribbon-group-label { font-size:10px; color:#888; margin-top:2px; }
+.ribbon-btn { display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 8px; border-radius:4px; cursor:pointer; transition:background 0.1s; min-width:40px; }
+.ribbon-btn:hover { background:#E8F4F8; }
+.ribbon-btn:active { background:#D0EAF5; }
+.ribbon-btn-icon { font-size:18px; }
+.ribbon-btn-label { font-size:10px; color:#444; }
+
+/* ========= 名称+ 公式========= */
+.formula-bar { display:flex; align-items:center; background:white; border-bottom:1px solid #D6D6D6; padding:3px 8px; gap:6px; }
+.formula-label { font-size:12px; color:#888; width:24px; text-align:center; flex-shrink:0; }
+.cell-name-box { width:80px; height:24px; border:1px solid #A0A0A0; padding:0 6px; font-size:12px; display:flex; align-items:center; background:white; flex-shrink:0; font-family:'Segoe UI',sans-serif; }
+.formula-input-wrap { flex:1; height:24px; border:2px solid #0078D4; padding:0 6px; font-size:13px; font-family:'Segoe UI',Calibri,sans-serif; outline:none; background:white; display:flex; align-items:center; cursor:text; overflow:hidden; }
+.formula-input { flex:1; border:none; outline:none; font-size:13px; font-family:'Segoe UI',Calibri,sans-serif; background:transparent; width:100%; }
+.formula-input.novel-mode { color:#0078D4; font-style:italic; }
+
+/* ========= 表格区域 ========= */
+.sheet-container { flex:1; overflow:auto; position:relative; background:#F5F5F5; }
+.sheet-container::-webkit-scrollbar { width:14px; height:14px; }
+.sheet-container::-webkit-scrollbar-track { background:#F0F0F0; }
+.sheet-container::-webkit-scrollbar-thumb { background:#C0C0C0; border:2px solid #F0F0F0; border-radius:7px; }
+.sheet-table { border-collapse:collapse; background:white; table-layout:fixed; min-width:100%; }
+
+/* 表头 */
+.sheet-table thead th { background:#F0F0F0; color:#666; font-size:11px; text-align:center; font-weight:400; height:20px; border:1px solid #E2E2E2; position:sticky; top:0; z-index:10; min-width:60px; user-select:none; }
+.sheet-table thead th:first-child { width:40px; min-width:40px; left:0; z-index:20; background:#F0F0F0; position:sticky; }
+.sheet-table thead th:hover { background:#E0E0E0; }
+
+/* 行号*/
+.sheet-table tbody td:first-child { background:#F0F0F0; color:#666; font-size:11px; text-align:center; width:40px; min-width:40px; border:1px solid #E2E2E2; position:sticky; left:0; z-index:5; font-weight:400; user-select:none; }
+.sheet-table tbody td:first-child:hover { background:#E8E8E8; }
+
+/* 数据单元*/
+.sheet-table td { min-width:80px; height:20px; border:1px solid #E2E2E2; padding:0 4px; font-size:12px; color:#111; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; position:relative; }
+.sheet-table td.selected { border:2px solid #0078D4 !important; z-index:2; }
+.sheet-table td.active-edit { border:2px solid #0078D4 !important; z-index:3; padding:0; background:white; }
+.sheet-table td.active-edit input { width:100%; height:100%; border:none; outline:none; padding:0 4px; font-size:12px; font-family:'Segoe UI',Calibri,sans-serif; background:white; }
+
+/* ========= 工作表标签栏 ========= */
+.sheet-tabs { display:flex; align-items:center; background:#F5F5F5; padding:0 8px; height:28px; border-top:1px solid #D6D6D6; gap:1px; }
+.sheet-tab { padding:4px 16px; font-size:12px; color:#666; cursor:pointer; border-bottom:2px solid transparent; transition:background 0.1s; white-space:nowrap; height:28px; display:flex; align-items:center; }
+.sheet-tab:hover { background:#E8E8E8; }
+.sheet-tab.active { background:white; border-bottom-color:#217346; color:#217346; font-weight:600; }
+.sheet-tab-add { padding:4px 8px; cursor:pointer; color:#888; font-size:14px; height:28px; display:flex; align-items:center; }
+.sheet-tab-add:hover { background:#E8E8E8; }
+
+/* ========= 状态栏 ========= */
+.excel-statusbar { height:24px; background:#217346; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:11px; color:rgba(255,255,255,0.9); flex-shrink:0; }
+.status-left { display:flex; gap:16px; align-items:center; }
+.status-right { display:flex; gap:12px; align-items:center; }
+.status-item { display:flex; align-items:center; gap:4px; cursor:pointer; padding:0 4px; height:24px; }
+.status-item:hover { background:rgba(255,255,255,0.1); }
+.zoom-control { display:flex; gap:4px; align-items:center; }
+.zoom-control span { cursor:pointer; padding:0 4px; }
+.zoom-control span:hover { background:rgba(255,255,255,0.15); }
+
+/* ========= 提示 ========= */
+.hint { position:fixed; bottom:36px; right:20px; background:#323233; color:white; padding:10px 18px; border-radius:4px; font-size:12px; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:100000; white-space:nowrap; }
+.hint.show { opacity:1; }
+
+/* ========= 快捷键面板========= */
+.shortcuts-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#252526; color:white; padding:24px; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,0.5); z-index:100001; display:none; min-width:360px; }
+.shortcuts-panel.active { display:block; }
+.shortcuts-panel h3 { margin-bottom:16px; font-size:16px; }
+.shortcut-row { display:flex; align-items:center; gap:12px; padding:7px 0; font-size:13px; border-bottom:1px solid rgba(255,255,255,0.05); }
+.shortcut-row:last-child { border-bottom:none; }
+.shortcut-row kbd { background:#3C3C3C; padding:4px 10px; border-radius:4px; font-size:12px; min-width:130px; display:inline-block; text-align:center; border:1px solid #555; box-shadow:0 1px 0 #555; }
+.shortcuts-panel .close-btn { margin-top:16px; padding:8px 16px; background:#217346; color:white; border:none; border-radius:4px; cursor:pointer; width:100%; font-size:13px; }
+.shortcuts-panel .close-btn:hover { background:#1A5C38; }
+
+/* ========= 右键菜单（模拟） ========= */
+.context-menu { position:fixed; background:white; border:1px solid #D6D6D6; box-shadow:0 4px 16px rgba(0,0,0,0.15); z-index:100002; padding:4px 0; min-width:180px; display:none; }
+.context-menu.active { display:block; }
+.context-menu-item { padding:6px 24px; font-size:12px; color:#333; cursor:pointer; }
+.context-menu-item:hover { background:#E8F4F8; }
+.context-menu-separator { height:1px; background:#E8E8E8; margin:4px 0; }
+</style>
+</head>
+<body>
+
+<!-- 标题栏-->
+<div class="excel-titlebar">
+  <div class="titlebar-left">
+    <span style="font-weight:bold; font-size:17px; letter-spacing:-1px;">X</span>
+    <span>Microsoft Excel</span>
+    <span style="opacity:0.75; font-size:12px;">📊 工作簿.xlsx</span>
+    <span style="margin-left:10px; font-size:11px; color:rgba(255,255,255,0.7); cursor:pointer;" onclick="toggleShortcuts()">⌨ 自救快捷键/span>
+  </div>
+  <div class="titlebar-right">
+    <div class="titlebar-btn" onclick="minimizeExcel()" title="最小化">─</div>
+    <div class="titlebar-btn" onclick="maximizeExcel()" title="最大化">□</div>
+    <div class="titlebar-btn close" onclick="exitExcel()" title="关闭">×</div>
+  </div>
+</div>
+
+<!-- 功能区Ribbon -->
+<div class="ribbon">
+  <div class="ribbon-tabs">
+    <div class="ribbon-tab active" data-tab="home" onclick="switchRibbonTab(this)">开/div>
+    <div class="ribbon-tab" data-tab="insert" onclick="switchRibbonTab(this)">插入</div>
+    <div class="ribbon-tab" data-tab="page-layout" onclick="switchRibbonTab(this)">页面布局</div>
+    <div class="ribbon-tab" data-tab="formulas" onclick="switchRibbonTab(this)">公式</div>
+    <div class="ribbon-tab" data-tab="data" onclick="switchRibbonTab(this)">数据</div>
+    <div class="ribbon-tab" data-tab="review" onclick="switchRibbonTab(this)">审阅</div>
+    <div class="ribbon-tab" data-tab="view" onclick="switchRibbonTab(this)">视图</div>
+  </div>
+  <div class="ribbon-content" id="ribbonContent">
+    <!-- 开始选项卡内容-->
+    <div class="ribbon-group">
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">剪贴/div>
+      <div style="display:flex;gap:2px;">
+        <div class="ribbon-btn" title="粘贴"><div class="ribbon-btn-icon">📋</div><div class="ribbon-btn-label">粘贴</div></div>
+        <div class="ribbon-btn" title="剪切"><div class="ribbon-btn-icon">✂️</div><div class="ribbon-btn-label">剪切</div></div>
+        <div class="ribbon-btn" title="复制"><div class="ribbon-btn-icon">📄</div><div class="ribbon-btn-label">复制</div></div>
+        <div class="ribbon-btn" title="格式"><div class="ribbon-btn-icon">🖌?/div><div class="ribbon-btn-label">格式/div></div>
+      </div>
+    </div>
+    <div class="ribbon-group">
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">字体</div>
+      <div style="display:flex;gap:2px;">
+        <div class="ribbon-btn" id="btnBold" onclick="toggleBold()"><div class="ribbon-btn-icon" style="font-weight:bold;">B</div></div>
+        <div class="ribbon-btn" id="btnItalic" onclick="toggleItalic()"><div class="ribbon-btn-icon" style="font-style:italic;">I</div></div>
+        <div class="ribbon-btn" id="btnUnderline" onclick="toggleUnderline()"><div class="ribbon-btn-icon" style="text-decoration:underline;">U</div></div>
+      </div>
+      <div style="display:flex;gap:4px;margin-top:4px;align-items:center;">
+        <select style="font-size:11px;padding:2px;width:80px;border:1px solid #CCC;border-radius:2px;" title="字体" onchange="changeFont(this.value)">
+          <option>Calibri</option>
+          <option>微软雅黑</option>
+          <option>宋体</option>
+          <option>Arial</option>
+        </select>
+        <select style="font-size:11px;padding:2px;width:40px;border:1px solid #CCC;border-radius:2px;" title="字号" onchange="changeFontSize(this.value)">
+          <option>11</option>
+          <option>9</option>
+          <option>10</option>
+          <option>12</option>
+          <option>14</option>
+          <option>16</option>
+        </select>
+      </div>
+    </div>
+    <div class="ribbon-group">
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">对齐方式</div>
+      <div style="display:flex;gap:2px;">
+        <div class="ribbon-btn" title="左对齐" onclick="alignLeft()"><div class="ribbon-btn-icon">⬅️</div></div>
+        <div class="ribbon-btn" title="居中" onclick="alignCenter()"><div class="ribbon-btn-icon">↔️</div></div>
+        <div class="ribbon-btn" title="右对齐" onclick="alignRight()"><div class="ribbon-btn-icon">➡️</div></div>
+      </div>
+      <div style="display:flex;gap:2px;margin-top:4px;">
+        <div class="ribbon-btn" title="上对齐"><div class="ribbon-btn-icon">⬆️</div></div>
+        <div class="ribbon-btn" title="居中"><div class="ribbon-btn-icon">↕️</div></div>
+        <div class="ribbon-btn" title="下对>"><div class="ribbon-btn-icon">⬇️</div></div>
+      </div>
+    </div>
+    <div class="ribbon-group">
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">数字</div>
+      <div style="display:flex;gap:2px;">
+        <div class="ribbon-btn" title="百分比样 " onclick="applyPercent()"><div class="ribbon-btn-icon">%</div></div>
+        <div class="ribbon-btn" title="千位分隔样式" onclick="applyComma()"><div class="ribbon-btn-icon">,</div></div>
+        <div class="ribbon-btn" title="增加小数 " onclick="increaseDecimals()"><div class="ribbon-btn-icon">.0</div></div>
+        <div class="ribbon-btn" title="减少小数 " onclick="decreaseDecimals()"><div class="ribbon-btn-icon">.00</div></div>
+      </div>
+    </div>
+    <div class="ribbon-group">
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">样式</div>
+      <div style="display:flex;gap:2px;">
+        <div class="ribbon-btn" title="条件格式" onclick="showHint('💡 条件格式功能（模拟）')"><div class="ribbon-btn-icon">🎨</div><div class="ribbon-btn-label">条件格式</div></div>
+        <div class="ribbon-btn" title="套用表格格式" onclick="showHint('💡 表格格式功能（模拟）')"><div class="ribbon-btn-icon">📊</div><div class="ribbon-btn-label">套用表格</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 名称+ 公式-->
+<div class="formula-bar">
+  <div class="formula-label">fx</div>
+  <div class="cell-name-box" id="selectedCellBox">A1</div>
+  <div class="formula-input-wrap">
+    <input type="text" class="formula-input" id="formulaInput" placeholder="在此输入公式或文..">
+  </div>
+</div>
+
+<!-- 表格区域 -->
+<div class="sheet-container" id="sheetContainer">
+  <table class="sheet-table" id="sheetTable">
+    <thead>
+      <tr id="colHeaderRow">
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="sheetBody">
+    </tbody>
+  </table>
+</div>
+
+<!-- 工作表标签栏 -->
+<div class="sheet-tabs" id="sheetTabs">
+  <div class="sheet-tab active" data-sheet="Sheet1" onclick="switchSheet(this)">Sheet1</div>
+  <div class="sheet-tab" data-sheet="Sheet2" onclick="switchSheet(this)">Sheet2</div>
+  <div class="sheet-tab" data-sheet="Sheet3" onclick="switchSheet(this)">Sheet3</div>
+  <div class="sheet-tab-add" onclick="addSheet()" title="添加工作>+</" div>
+</div>
+
+<!-- 状态栏 -->
+"><div class="excel-statusbar">
+  <div class="status-left">
+    <span class="status-item" id="statusMode">就绪</span>
+  </div>
+  <div class="status-right">
+    <span class="status-item" id="statusAverage" style="display:none;">平均 0</span>
+    <span class="status-item" id="statusCount" style="display:none;">计数: 0</span>
+    <span class="status-item" id="statusSum" style="display:none;">求和: 0</span>
+    <div class="zoom-control">
+      <span onclick="zoomOut()">?/span>
+      <span id="zoomLevel">100%</span>
+      <span onclick="zoomIn()">+</span>
+    </div>
+  </div>
+</div>
+
+<!-- 右键菜单（模拟） -->
+<div class="context-menu" id="contextMenu">
+  <div class="context-menu-item" onclick="closeContextMenu(); copyCell()">复制(C)</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); pasteCell()">粘贴(P)</div>
+  <div class="context-menu-separator"></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); insertRow()">插入/div>
+  <div class="context-menu-item" onclick="closeContextMenu(); insertCol()">插入/div>
+  <div class="context-menu-separator"></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); deleteRow()">删除/div>
+  <div class="context-menu-item" onclick="closeContextMenu(); deleteCol()">删除/div>
+  <div class="context-menu-separator"></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFromFile()">📖 加载小说到公式框</div>
+</div>
+
+<!-- 快捷键面板-->
+<div class="shortcuts-panel" id="shortcutsPanel">
+  <h3>?Excel 快捷/h3>
+  <div class="shortcut-row"><kbd>N</kbd> <span>点击关闭小说模式（公式框阅读/span></div>
+  <div class="shortcut-row"><kbd>?/kbd> <span>下一行（翻页/span></div>
+  <div class="shortcut-row"><kbd>?/kbd> <span>上一行（回翻/span></div>
+  <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）</span></div>
+  <div class="shortcut-row"><kbd>Ctrl + Z</kbd> <span>撤销</span></div>
+  <div class="shortcut-row"><kbd>Tab</kbd> <span>移动到下一单元/span></div>
+  <div class="shortcut-row"><kbd>Enter</kbd> <span>确认输入，移动到下一/span></div>
+  <div class="shortcut-row"><kbd>F2</kbd> <span>编辑单元/span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>取消编辑 / 关闭面板</span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
+  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
+</div>
+
+<!-- 小说模式指示器-->
+<div class="novel-indicator" id="novelIndicator">
+  📖 小说模式已开启，在公式框中阅读，??翻页
+</div>
+
+<!-- 提示 -->
+<div class="hint" id="hint"></div>
+
+<script>
+// ============================
+// 全局状态
+// ============================
+const COLS = 26;  // A~Z
+const ROWS = 50;  // 50?
+let currentSheet = 'Sheet1';
+let sheetsData = {
+  'Sheet1': { data: {}, colWidths: {}, rowHeights: {} },
+  'Sheet2': { data: {}, colWidths: {}, rowHeights: {} },
+  'Sheet3': { data: {}, colWidths: {}, rowHeights: {} }
+};
+let selectedRow = 0;
+let selectedCol = 0;
+let isEditing = false;
+let editInput = null;
+let isNovelMode = false;
+let novelLines = [];
+let novelIndex = 0;
+let zoomPercent = 100;
+
+// 示例数据
+const sampleDataMap = {
+  'Sheet1': {
+    '0,0': '日期', '0,1': '部门', '0,2': '姓名', '0,3': '销售额', '0,4': '完成, '0,5': '排名', '0,6': '备注',
+    '1,0': '2026/1/1', '1,1': '销售部', '1,2': '张三', '1,3': '5200', '1,4': '104%', '1,5': '1', '1,6': '超额完成',
+    '2,0': '2026/1/2', '2,1': '销售部', '2,2': '李四', '2,3': '4800', '2,4': '96%', '2,5': '2', '2,6': '接近目标',
+    '3,0': '2026/1/3', '3,1': '销售部', '3,2': '王五', '3,3': '4500', '3,4': '90%', '3,5': '3', '3,6': '需改进',
+    '4,0': '2026/1/4', '4,1': '市场, '4,2': '赵六', '4,3': '3800', '4,4': '95%', '4,5': '4', '4,6': '良好',
+    '5,0': '2026/1/5', '5,1': '市场, '5,2': '孙七', '5,3': '4100', '5,4': '102%', '5,5': '2', '5,6': '超额完成',
+    '6,0': '2026/1/6', '6,1': '技术部', '6,2': '周八', '6,3': '4600', '6,4': '92%', '6,5': '3', '6,6': '需加,
+    '7,0': '2026/1/7', '7,1': '技术部', '7,2': '吴九', '7,3': '5000', '7,4': '100%', '7,5': '1', '7,6': '达成目标',
+    '8,0': '2026/1/8', '8,1': '销售部', '8,2': '郑十', '8,3': '4300', '8,4': '86%', '8,5': '5', '8,6': '待提,
+    '9,0': '2026/1/9', '9,1': '销售部', '9,2': '钱一', '9,3': '4900', '9,4': '98%', '9,5': '2', '9,6': '接近目标',
+    '10,0': '2026/1/10', '10,1': '市场, '10,2': '陈二', '10,3': '5100', '10,4': '102%', '10,5': '1', '10,6': '超额完成',
+  },
+  'Sheet2': {
+    '0,0': '项目', '0,1': '负责, '0,2': '进度', '0,3': '开始日, '0,4': '截止日期', '0,5': '状态,
+    '1,0': '登录模块', '1,1': '张三', '1,2': '100%', '1,3': '2026/1/1', '1,4': '2026/1/10', '1,5': '已完,
+    '2,0': '注册模块', '2,1': '李四', '2,2': '75%', '2,3': '2026/1/5', '2,4': '2026/1/20', '2,5': '进行,
+    '3,0': '支付模块', '3,1': '王五', '3,2': '30%', '3,3': '2026/1/15', '3,4': '2026/2/10', '3,5': '进行,
+  },
+  'Sheet3': {
+    '0,0': '姓名', '0,1': '部门', '0,2': '职级', '0,3': '基本工资', '0,4': '绩效奖金', '0,5': '合计',
+    '1,0': '张三', '1,1': '技术部', '1,2': 'P7', '1,3': '25000', '1,4': '15000', '1,5': '=D2+E2',
+    '2,0': '李四', '2,1': '技术部', '2,2': 'P6', '2,3': '20000', '2,4': '10000', '2,5': '=D3+E3',
+    '3,0': '王五', '3,1': '产品, '3,2': 'P7', '3,3': '24000', '3,4': '12000', '3,5': '=D4+E4',
+  }
+};
+
+// ============================
+// 初始
+// ============================
+document.addEventListener('DOMContentLoaded', () => {
+  // 加载示例数据
+  Object.keys(sampleDataMap).forEach(sheetName => {
+    sheetsData[sheetName].data = { ...sampleDataMap[sheetName] };
+  });
+
+  buildTable();
+  selectCell(0, 0);
+  updateStatusbar();
+  showHint('💡 Excel 伪装模式已启动，可自由编辑单元格 | ?N 键开启小说模);
+});
+
+// ============================
+// 构建表格
+// ============================
+function buildTable() {
+  const colHeaderRow = document.getElementById('colHeaderRow');
+  const sheetBody = document.getElementById('sheetBody');
+
+  // 清空
+  while (colHeaderRow.children.length > 1) colHeaderRow.removeChild(colHeaderRow.lastChild);
+  sheetBody.innerHTML = '';
+
+  // 列头 A~Z
+  for (let c = 0; c < COLS; c++) {
+    const th = document.createElement('th');
+    th.textContent = colName(c);
+    th.style.minWidth = (sheetsData[currentSheet].colWidths[c] || 80) + 'px';
+    th.onclick = () => selectCol(c);
+    colHeaderRow.appendChild(th);
+  }
+
+  // 数据
+  for (let r = 0; r < ROWS; r++) {
+    const tr = document.createElement('tr');
+    // 行号
+    const rowHdr = document.createElement('th');
+    rowHdr.textContent = r + 1;
+    rowHdr.onclick = () => selectRow(r);
+    tr.appendChild(rowHdr);
+
+    for (let c = 0; c < COLS; c++) {
+      const td = document.createElement('td');
+      td.dataset.row = r;
+      td.dataset.col = c;
+      const val = getCellValue(r, c);
+      if (val) td.textContent = val;
+      td.onclick = (e) => { e.stopPropagation(); selectCell(r, c); };
+      td.ondblclick = () => startEdit(r, c);
+      tr.appendChild(td);
+    }
+    sheetBody.appendChild(tr);
+  }
+}
+
+// ============================
+// 单元格选择 & 编辑
+// ============================
+function selectCell(row, col) {
+  // 如果正在编辑，先保存
+  if (isEditing) finishEdit();
+
+  // 清除之前的选择
+  document.querySelectorAll('.sheet-table td.selected').forEach(td => td.classList.remove('selected'));
+
+  selectedRow = row;
+  selectedCol = col;
+
+  // 高亮选中单元
+  const td = getTableCell(row, col);
+  if (td) td.classList.add('selected');
+
+  // 更新名称
+  document.getElementById('selectedCellBox').textContent = colName(col) + (row + 1);
+
+  // 更新公式
+  const val = getCellValue(row, col);
+  document.getElementById('formulaInput').value = val || '';
+
+  // 如果小说模式开启，更新小说内容
+  if (isNovelMode) {
+    updateFormulaWithNovel();
+  }
+}
+
+function startEdit(row, col) {
+  if (isEditing) finishEdit();
+
+  const td = getTableCell(row, col);
+  if (!td) return;
+
+  isEditing = true;
+  td.classList.add('active-edit');
+  td.textContent = '';
+
+  editInput = document.createElement('input');
+  editInput.type = 'text';
+  editInput.value = getCellValue(row, col) || '';
+  editInput.style.cssText = 'width:100%;height:100%;border:none;outline:none;padding:0 4px;font-size:12px;font-family:"Segoe UI",Calibri,sans-serif;background:white;';
+
+  editInput.onblur = () => finishEdit();
+  editInput.onkeydown = (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); finishEdit(); selectCell(row + 1, col); }
+    if (e.key === 'Tab') { e.preventDefault(); finishEdit(); selectCell(row, col + 1); }
+    if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+  };
+
+  td.appendChild(editInput);
+  editInput.focus();
+  editInput.select();
+
+  document.getElementById('statusMode').textContent = '编辑';
+}
+
+function finishEdit() {
+  if (!isEditing || !editInput) return;
+
+  const val = editInput.value;
+  const row = selectedRow;
+  const col = selectedCol;
+
+  setCellValue(row, col, val);
+
+  const td = getTableCell(row, col);
+  if (td) {
+    td.classList.remove('active-edit');
+    td.textContent = val;
+  }
+
+  isEditing = false;
+  editInput = null;
+  document.getElementById('formulaInput').value = val;
+  document.getElementById('statusMode').textContent = '就绪';
+  updateStatusbar();
+}
+
+function cancelEdit() {
+  if (!isEditing || !editInput) return;
+
+  const row = selectedRow;
+  const col = selectedCol;
+  const oldVal = getCellValue(row, col);
+
+  const td = getTableCell(row, col);
+  if (td) {
+    td.classList.remove('active-edit');
+    td.textContent = oldVal || '';
+  }
+
+  isEditing = false;
+  editInput = null;
+  document.getElementById('statusMode').textContent = '就绪';
+}
+
+function selectRow(row) { showHint('已选择' + (row + 1) + ' ?); }
+function selectCol(col) { showHint('已选择' + colName(col) + ' ?); }
+
+// ============================
+// 数据存取
+// ============================
+function getCellValue(row, col) {
+  return sheetsData[currentSheet].data[row + ',' + col] || '';
+}
+
+function setCellValue(row, col, val) {
+  if (val) {
+    sheetsData[currentSheet].data[row + ',' + col] = val;
+  } else {
+    delete sheetsData[currentSheet].data[row + ',' + col];
+  }
+}
+
+function colName(col) {
+  let name = '';
+  let c = col + 1;
+  while (c > 0) {
+    c--;
+    name = String.fromCharCode(65 + (c % 26)) + name;
+    c = Math.floor(c / 26);
+  }
+  return name;
+}
+
+function getTableCell(row, col) {
+  const tbody = document.getElementById('sheetBody');
+  const tr = tbody.children[row];
+  if (!tr) return null;
+  return tr.children[col + 1];  // +1 因为第一列是行号
+}
+
+// ============================
+// 工作表切
+// ============================
+function switchSheet(tabEl) {
+  // 保存当前编辑状态
+  if (isEditing) finishEdit();
+
+  document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  currentSheet = tabEl.dataset.sheet;
+  buildTable();
+  selectCell(0, 0);
+  updateStatusbar();
+  showHint('已切换到 ' + currentSheet);
+}
+
+function addSheet() {
+  const name = 'Sheet' + (document.querySelectorAll('.sheet-tab').length + 1);
+  if (sheetsData[name]) return;
+
+  sheetsData[name] = { data: {}, colWidths: {}, rowHeights: {} };
+
+  const tabs = document.getElementById('sheetTabs');
+  const addBtn = tabs.querySelector('.sheet-tab-add');
+  const newTab = document.createElement('div');
+  newTab.className = 'sheet-tab';
+  newTab.dataset.sheet = name;
+  newTab.textContent = name;
+  newTab.onclick = function() { switchSheet(this); };
+  tabs.insertBefore(newTab, addBtn);
+  showHint('已添' + name);
+}
+
+// ============================
+// 功能区标签切
+// ============================
+function switchRibbonTab(tabEl) {
+  document.querySelectorAll('.ribbon-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  showHint('已切换到 + tabEl.textContent + '」选项);
+}
+
+// ============================
+// 状态栏更新
+// ============================
+function updateStatusbar() {
+  const data = sheetsData[currentSheet].data;
+  const numericVals = Object.values(data).map(v => parseFloat(v)).filter(v => !isNaN(v));
+
+  if (numericVals.length > 0) {
+    const sum = numericVals.reduce((a, b) => a + b, 0);
+    const avg = sum / numericVals.length;
+    document.getElementById('statusAverage').style.display = '';
+    document.getElementById('statusCount').style.display = '';
+    document.getElementById('statusSum').style.display = '';
+    document.getElementById('statusAverage').textContent = '平均 ' + avg.toFixed(2);
+    document.getElementById('statusCount').textContent = '计数: ' + numericVals.length;
+    document.getElementById('statusSum').textContent = '求和: ' + sum;
+  } else {
+    document.getElementById('statusAverage').style.display = 'none';
+    document.getElementById('statusCount').style.display = 'none';
+    document.getElementById('statusSum').style.display = 'none';
+  }
+}
+
+// ============================
+// 小说模式
+// ============================
+function toggleNovelMode() {
+  isNovelMode = !isNovelMode;
+  const indicator = document.getElementById('novelIndicator');
+  const formulaInput = document.getElementById('formulaInput');
+
+  if (isNovelMode) {
+    if (novelLines.length === 0) {
+      novelLines = [
+        '第一重：初入江湖',
+        '',
+        '少年林平之跪在少林寺门前，心中暗暗发誓：',
+        '"我一定要练成绝世武功，为父母报仇',
+        '',
+        '晨钟暮鼓，寒来暑往，三年苦..',
+        '日子一天天过去，林平之的武功虽有长进，',
+        '但距离报仇的目标，仍如隔山跨海,
+        '',
+        '这一日，师父召集众弟子，宣布了一个消息：',
+        '"下月将举行武林大会，各门各派均可参加',
+        '',
+        '林平之心中一动：这或许是机会...',
+        '',
+        '第二重：奇遇',
+        '',
+        '一日，林平之后山修炼时，偶然发现了一,
+        '隐蔽的山洞。洞中石壁上刻着一套神秘武..',
+        '',
+        '"?..这是失传已久的《辟邪剑法》？"',
+        '林平之惊呼出声，双手微微颤抖,
+        '',
+        '他深知此剑法威力无穷，但修炼之法极为特殊...',
+        '需..需要自宫,
+        '',
+        '林平之陷入了深深的挣扎,
+        '仇恨与理智在心中激烈交..',
+        '',
+        '最终，复仇的火焰战胜了一切,
+        '他咬紧牙关，拿起石壁旁的匕首...',
+      ];
+    }
+    novelIndex = 0;
+    updateFormulaWithNovel();
+    indicator.classList.add('active');
+    showHint('📖 小说模式已开启！??键翻页，?键回);
+  } else {
+    indicator.classList.remove('active');
+    formulaInput.classList.remove('novel-mode');
+    formulaInput.value = getCellValue(selectedRow, selectedCol) || '';
+    showHint('📙 已退出小说模);
+  }
+}
+
+function updateFormulaWithNovel() {
+  if (!isNovelMode || novelLines.length === 0) return;
+  const formulaInput = document.getElementById('formulaInput');
+  formulaInput.value = novelLines[novelIndex] || '(小说结束)';
+  formulaInput.classList.add('novel-mode');
+}
+
+function novelNext() {
+  if (!isNovelMode) return;
+  novelIndex++;
+  if (novelIndex >= novelLines.length) {
+    novelIndex = 0;  // 循环
+  }
+  updateFormulaWithNovel();
+}
+
+function novelPrev() {
+  if (!isNovelMode) return;
+  novelIndex--;
+  if (novelIndex < 0) {
+    novelIndex = novelLines.length - 1;
+  }
+  updateFormulaWithNovel();
+}
+
+// ============================
+// 右键菜单
+// ============================
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  const menu = document.getElementById('contextMenu');
+  menu.style.top = e.clientY + 'px';
+  menu.style.left = e.clientX + 'px';
+  menu.classList.add('active');
+  return false;
+});
+
+document.addEventListener('click', () => {
+  closeContextMenu();
+});
+
+function closeContextMenu() {
+  document.getElementById('contextMenu').classList.remove('active');
+}
+
+// ============================
+// 文件操作（模拟）
+// ============================
+function loadNovelFromFile() {
+  closeContextMenu();
+  Disguise.pickAndReadFile({
+    accept: '.txt,.md,.csv',
+    onLoaded: (filename, lines) => {
+      novelLines = lines;.txt,.md,.csv
+    }
+  });
+}
+    reader.readAsText(file, 'UTF-8');
+  };
+  input.click();
+}
+
+function copyCell() {
+  const val = getCellValue(selectedRow, selectedCol);
+  if (val) {
+    showHint('📋 已复 ' + val.substring(0, 20) + (val.length > 20 ? '...' : ''));
+  }
+}
+
+function pasteCell() {
+  showHint('📋 已粘贴（模拟);
+  // 模拟粘贴
+  const td = getTableCell(selectedRow, selectedCol);
+  if (td && !isEditing) {
+    // 什么都不做，只是提
+  }
+}
+
+// ============================
+// 行列操作
+// ============================
+function insertRow() {
+  showHint('💡 已插入行（模拟）');
+}
+
+function insertCol() {
+  showHint('💡 已插入列（模拟）');
+}
+
+function deleteRow() {
+  setCellValue(selectedRow, selectedCol, '');
+  const td = getTableCell(selectedRow, selectedCol);
+  if (td) td.textContent = '';
+  updateStatusbar();
+  showHint('🗑?已删除行（模拟）');
+}
+
+function deleteCol() {
+  showHint('🗑?已删除列（模拟）');
+}
+
+// ============================
+// 格式按钮
+// ============================
+function toggleBold() {
+  showHint('💡 加粗功能（模拟）');
+  const btn = document.getElementById('btnBold');
+  btn.style.background = btn.style.background ? '' : '#D0EAF5';
+}
+
+function toggleItalic() {
+  showHint('💡 斜体功能（模拟）');
+}
+
+function toggleUnderline() {
+  showHint('💡 下划线功能（模拟);
+}
+
+function changeFont(fontName) {
+  showHint('💡 字体已改 ' + fontName + '（模拟）');
+}
+
+function changeFontSize(size) {
+  showHint('💡 字号已改 ' + size + '（模拟）');
+}
+
+function alignLeft() {
+  showHint('💡 左对齐（模拟);
+}
+
+function alignCenter() {
+  showHint('💡 居中对齐（模拟）');
+}
+
+function alignRight() {
+  showHint('💡 右对齐（模拟);
+}
+
+function applyPercent() {
+  showHint('💡 百分比格式（模拟);
+}
+
+function applyComma() {
+  showHint('💡 千位分隔符（模拟);
+}
+
+function increaseDecimals() {
+  showHint('💡 增加小数位（模拟);
+}
+
+function decreaseDecimals() {
+  showHint('💡 减少小数位（模拟);
+}
+
+// ============================
+// 缩放
+// ============================
+function zoomIn() {
+  zoomPercent = Math.min(400, zoomPercent + 10);
+  document.getElementById('zoomLevel').textContent = zoomPercent + '%';
+  applyZoom();
+}
+
+function zoomOut() {
+  zoomPercent = Math.max(50, zoomPercent - 10);
+  document.getElementById('zoomLevel').textContent = zoomPercent + '%';
+  applyZoom();
+}
+
+function applyZoom() {
+  const table = document.getElementById('sheetTable');
+  table.style.transform = 'scale(' + (zoomPercent / 100) + ')';
+  table.style.transformOrigin = '0 0';
+}
+
+// ============================
+// 快捷键面板
+// ============================
+function toggleShortcuts() {
+  document.getElementById('shortcutsPanel').classList.toggle('active');
+}
+
+function showHint(text) {
+  const hint = document.getElementById('hint');
+  hint.textContent = text;
+  hint.classList.add('show');
+  setTimeout(() => { hint.classList.remove('show'); }, 2500);
+}
+
+// ============================
+// 键盘控制
+// ============================
+document.addEventListener('keydown', (e) => {
+  // 如果正在编辑单元格，不拦截方向键
+  if (isEditing) return;
+
+  // 如果焦点在公式栏
+  if (document.activeElement.id === 'formulaInput') {
+    if (e.key === 'Escape') {
+      document.getElementById('formulaInput').blur();
+    }
+    if (e.key === 'Enter') {
+      // 保存到单元格
+      const val = document.getElementById('formulaInput').value;
+      setCellValue(selectedRow, selectedCol, val);
+      const td = getTableCell(selectedRow, selectedCol);
+      if (td) td.textContent = val;
+      document.getElementById('formulaInput').blur();
+      updateStatusbar();
+    }
+    return;
+  }
+
+  // N 键：小说模式
+  if (e.key === 'n' || e.key === 'N') {
+    if (!e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      toggleNovelMode();
+    }
+  }
+
+  // ?键：小说翻页 or 移动选区
+  if (e.key === 'ArrowDown') {
+    if (isNovelMode) {
+      e.preventDefault();
+      novelNext();
+    } else {
+      selectCell(Math.min(ROWS - 1, selectedRow + 1), selectedCol);
+    }
+  }
+
+  // ?键：小说回翻
+  if (e.key === 'ArrowUp') {
+    if (isNovelMode) {
+      e.preventDefault();
+      novelPrev();
+    } else {
+      selectCell(Math.max(0, selectedRow - 1), selectedCol);
+    }
+  }
+
+  // ??移动选区
+  if (e.key === 'ArrowLeft') {
+    selectCell(selectedRow, Math.max(0, selectedCol - 1));
+  }
+  if (e.key === 'ArrowRight') {
+    selectCell(selectedRow, Math.min(COLS - 1, selectedCol + 1));
+  }
+
+  // Enter：开始编写 or 确认
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!isEditing) startEdit(selectedRow, selectedCol);
+  }
+
+  // F2：编
+  if (e.key === 'F2') {
+    e.preventDefault();
+    if (!isEditing) startEdit(selectedRow, selectedCol);
+  }
+
+  // Delete：清空单元格
+  if (e.key === 'Delete') {
+    setCellValue(selectedRow, selectedCol, '');
+    const td = getTableCell(selectedRow, selectedCol);
+    if (td) td.textContent = '';
+    updateStatusbar();
+  }
+
+  // Ctrl+S：保存（模拟
+  if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    showHint('💾 工作簿已保存（模拟）');
+  }
+
+  // ESC：退
+  if (e.key === 'Escape') {
+    if (document.getElementById('shortcutsPanel').classList.contains('active')) {
+      toggleShortcuts();
+    } else if (isNovelMode) {
+      toggleNovelMode();
+    }
+  }
+
+  // M：静
+  if (!e.ctrlKey && !e.shiftKey && (e.key === 'm' || e.key === 'M')) {
+    showHint('🔇 已静音（模拟）);
+  }
+
+  // Ctrl+B：雾
+  if (e.ctrlKey && e.key === 'b') {
+    e.preventDefault();
+    document.body.style.filter = document.body.style.filter ? '' : 'blur(20px)';
+    showHint(document.body.style.filter ? '🌫?雾化模式已开启 : '🌤?雾化已关闭);
+  }
+});
+
+// ============================
+// 窗口控制
+// ============================
+function minimizeExcel() { showHint('💡 Excel 已最小化到任务栏'); }
+function maximizeExcel() { showHint('💡 Excel 已最大化'); }
+function exitExcel() {
+  if (confirm('是否要关闭工作簿？\n\n（提示：这只是伪装界面，点击「取消」继续摸鱼）')) {
+    window.location.href = '../index.html';
+  }
+}
+</script>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../components/header.js';
+    import { renderFooter } from '../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

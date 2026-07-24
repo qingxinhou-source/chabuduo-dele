@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="../modules/disguise-common.js"></script>
+<script type="module" src="../modules/unlock-guard.js" data-redirect="../white-paper.html"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Studio Code</title>
+<style>
+/* ========== 全局 ========== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:#1E1E1E; color:#D4D4D4; height:100vh; overflow:hidden; font-size:13px; }
+
+/* ========== 标题栏========== */
+.titlebar { height:32px; background:#323233; display:flex; align-items:center; justify-content:space-between; padding:0 12px; -webkit-app-region:drag; user-select:none; }
+.titlebar-left { display:flex; align-items:center; gap:10px; font-size:12px; color:#CCCCCC; }
+.titlebar-right { display:flex; gap:0; -webkit-app-region:no-drag; }
+.titlebar-btn { width:46px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#CCCCCC; font-size:14px; transition:background 0.1s; }
+.titlebar-btn:hover { background:rgba(255,255,255,0.1); }
+.titlebar-btn.close:hover { background:#E81123; color:white; }
+
+/* ========== 主布局 ========== */
+.main-container { display:flex; height:calc(100vh - 32px - 22px); }
+
+/* ========== 活动栏========== */
+.activity-bar { width:48px; background:#333333; display:flex; flex-direction:column; align-items:center; padding-top:4px; gap:2px; }
+.activity-icon { width:48px; height:48px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#858585; font-size:20px; position:relative; transition:color 0.15s; }
+.activity-icon:hover { color:#FFFFFF; }
+.activity-icon.active { color:#FFFFFF; }
+.activity-icon.active::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:2px; height:24px; background:#FFFFFF; border-radius:0 2px 2px 0; }
+
+/* ========== 侧边栏========== */
+.sidebar { width:240px; background:#252526; border-right:1px solid #3C3C3C; display:flex; flex-direction:column; overflow:hidden; transition:width 0.15s; }
+.sidebar.collapsed { width:0; border:none; }
+.sidebar-header { padding:10px 20px; font-size:11px; font-weight:600; text-transform:uppercase; color:#BBBBBB; letter-spacing:0.5px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.sidebar-header .collapse-btn { cursor:pointer; font-size:16px; color:#858585; }
+.sidebar-header .collapse-btn:hover { color:#CCCCCC; }
+.file-tree { flex:1; overflow-y:auto; padding:4px 0; }
+.file-tree::-webkit-scrollbar { width:8px; }
+.file-tree::-webkit-scrollbar-track { background:transparent; }
+.file-tree::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:4px; }
+
+.tree-item { padding:2px 20px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:6px; color:#CCCCCC; height:22px; transition:background 0.1s; }
+.tree-item:hover { background:#2A2D2E; }
+.tree-item.active { background:#37373D; color:#FFFFFF; }
+.tree-item.folder { color:#DCBC7A; }
+.tree-item .arrow { font-size:10px; color:#858585; width:12px; text-align:center; }
+
+/* ========== 编辑器区域========== */
+.editor-area { flex:1; display:flex; flex-direction:column; background:#1E1E1E; min-width:0; }
+
+/* 标签页*/
+.tab-bar { height:36px; background:#252526; display:flex; align-items:center; border-bottom:1px solid #252526; overflow-x:auto; flex-shrink:0; }
+.tab-bar::-webkit-scrollbar { height:0; }
+.tab { height:36px; padding:0 16px; display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; background:#2D2D2D; color:#969696; border-right:1px solid #252526; white-space:nowrap; transition:background 0.1s; flex-shrink:0; }
+.tab:hover { background:#2D2D2D; }
+.tab.active { background:#1E1E1E; color:#FFFFFF; }
+.tab .close-btn { font-size:14px; color:#858585; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:4px; }
+.tab .close-btn:hover { background:rgba(255,255,255,0.1); color:#CCCCCC; }
+
+/* 编辑器内容*/
+.editor-content { flex:1; display:flex; overflow:auto; }
+.editor-content::-webkit-scrollbar { width:12px; height:12px; }
+.editor-content::-webkit-scrollbar-track { background:#1E1E1E; }
+.editor-content::-webkit-scrollbar-thumb { background:#424242; border-radius:6px; }
+
+.line-numbers { padding:8px 0; text-align:right; color:#858585; font-family:'Cascadia Code','Consolas',monospace; font-size:13px; line-height:20px; padding-right:12px; padding-left:16px; background:#1E1E1E; user-select:none; min-width:50px; flex-shrink:0; }
+.code-area { flex:1; padding:8px 16px; font-family:'Cascadia Code','Consolas',monospace; font-size:13px; line-height:20px; overflow:auto; white-space:pre; outline:none; tab-size:4; color:#D4D4D4; min-height:100%; }
+.code-area:empty::before { content:'// 开始编写代码...'; color:#858585; font-style:italic; }
+
+/* 代码高亮 */
+.code-keyword { color:#569CD6; }
+.code-string { color:#CE9178; }
+.code-comment { color:#6A9955; font-style:italic; }
+.code-function { color:#DCDCAA; }
+.code-number { color:#B5CEA8; }
+.code-operator { color:#D4D4D4; }
+.code-class { color:#4EC9B0; }
+
+/* Minimap */
+.minimap { width:60px; background:#1E1E1E; border-left:1px solid #3C3C3C; position:relative; overflow:hidden; flex-shrink:0; }
+.minimap canvas { width:100%; height:100%; opacity:0.6; }
+
+/* ========== 面板（终端问题等） ========== */
+.panel-container { display:none; border-top:1px solid #3C3C3C; }
+.panel-container.active { display:block; }
+.panel-tabs { display:flex; background:#252526; height:32px; align-items:center; padding:0 8px; gap:0; flex-shrink:0; }
+.panel-tab { padding:0 12px; height:32px; display:flex; align-items:center; font-size:12px; color:#969696; cursor:pointer; border-bottom:1px solid transparent; }
+.panel-tab:hover { color:#CCCCCC; }
+.panel-tab.active { color:#FFFFFF; border-bottom-color:#007ACC; }
+.panel-content { background:#1E1E1E; height:200px; overflow:auto; padding:8px 16px; font-family:'Cascadia Code','Consolas',monospace; font-size:12px; line-height:20px; }
+.panel-content::-webkit-scrollbar { width:8px; }
+.panel-content::-webkit-scrollbar-track { background:#1E1E1E; }
+.panel-content::-webkit-scrollbar-thumb { background:#424242; border-radius:4px; }
+.panel-content .terminal-line { display:flex; gap:8px; }
+.panel-content .terminal-prompt { color:#569CD6; }
+.panel-content .terminal-text { color:#CCCCCC; }
+.panel-content .terminal-error { color:#F48771; }
+.panel-content .terminal-success { color:#89D185; }
+
+.terminal-cursor { display:inline-block; width:7px; height:14px; background:#CCCCCC; animation:blink 1s infinite; }
+@keyframes blink { 0%,50% { opacity:1; } 51%,100% { opacity:0; } }
+
+/* ========== 状态栏 ========== */
+.status-bar { height:22px; background:#007ACC; display:flex; align-items:center; justify-content:space-between; padding:0 10px; font-size:12px; color:#FFFFFF; flex-shrink:0; }
+.status-left, .status-right { display:flex; gap:12px; align-items:center; }
+.status-item { cursor:pointer; padding:0 4px; height:22px; display:flex; align-items:center; }
+.status-item:hover { background:rgba(255,255,255,0.1); }
+.status-item.error { background:#E51400; }
+
+/* ========== 视频覆盖层========== */
+.video-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#1E1E1E; z-index:99999; display:none; flex-direction:column; }
+.video-overlay.active { display:flex; }
+.video-titlebar { height:32px; background:#323233; display:flex; align-items:center; justify-content:space-between; padding:0 12px; color:#CCCCCC; font-size:12px; }
+.video-close { cursor:pointer; padding:4px 8px; }
+.video-close:hover { background:#E81123; color:white; }
+.video-container { flex:1; display:flex; align-items:center; justify-content:center; background:#000; }
+
+/* ========== 快捷键面板========== */
+.shortcuts-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#252526; color:white; padding:24px; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,0.5); z-index:100000; display:none; min-width:360px; }
+.shortcuts-panel.active { display:block; }
+.shortcuts-panel h3 { margin-bottom:16px; font-size:16px; }
+.shortcut-row { display:flex; align-items:center; gap:12px; padding:8px 0; font-size:13px; border-bottom:1px solid rgba(255,255,255,0.05); }
+.shortcut-row:last-child { border-bottom:none; }
+.shortcut-row kbd { background:#3C3C3C; padding:4px 10px; border-radius:4px; font-size:12px; min-width:130px; display:inline-block; text-align:center; border:1px solid #555; box-shadow:0 1px 0 #555; }
+.shortcuts-panel .close-btn { margin-top:16px; padding:8px 16px; background:#0E639C; color:white; border:none; border-radius:4px; cursor:pointer; width:100%; font-size:13px; }
+.shortcuts-panel .close-btn:hover { background:#1177BB; }
+
+/* ========== 提示 ========== */
+.hint { position:fixed; bottom:30px; right:20px; background:#323233; color:#CCCCCC; padding:10px 18px; border-radius:4px; font-size:12px; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:100001; white-space:nowrap; }
+.hint.show { opacity:1; }
+
+/* ========== 小说模式指示器========== */
+.novel-indicator { position:fixed; top:40px; right:20px; background:rgba(0,120,212,0.9); color:white; padding:6px 14px; border-radius:4px; font-size:12px; z-index:100000; display:none; }
+.novel-indicator.active { display:block; }
+</style>
+</head>
+<body>
+
+<!-- 标题栏-->
+<div class="titlebar">
+  <div class="titlebar-left">
+    <span style="color:#007ACC;font-size:18px;font-weight:bold;">?/span>
+    <span>Visual Studio Code</span>
+    <span style="color:#858585;font-size:11px;margin-left:4px;">?可编/span>
+    <span style="color:#569CD6;font-size:11px;margin-left:12px;cursor:pointer;" onclick="toggleShortcuts()">?快捷/span>
+  </div>
+  <div class="titlebar-right">
+    <div class="titlebar-btn" onclick="minimizeVS()" title="最小化">─</div>
+    <div class="titlebar-btn" onclick="maximizeVS()" title="最大化">□</div>
+    <div class="titlebar-btn close" onclick="exitVS()" title="关闭">×</div>
+  </div>
+</div>
+
+<!-- 主内容区 -->
+<div class="main-container">
+  <!-- 活动栏-->
+  <div class="activity-bar">
+    <div class="activity-icon active" id="act-explorer" onclick="switchActivity('explorer')" title="资源管理器 Ctrl+Shift+E">📁</div>
+    <div class="activity-icon" id="act-search" onclick="switchActivity('search')" title="搜索 Ctrl+Shift+F">🔍</div>
+    <div class="activity-icon" id="act-git" onclick="switchActivity('git')" title="源代码管理 Ctrl+Shift+G">🌿</div>
+    <div class="activity-icon" id="act-debug" onclick="switchActivity('deug')" title="运行和调试 Ctrl+Shift+D">🐞</div>
+    <div class="activity-icon" id="act-extensions" onclick="switchActivity('extensions')" title="扩展 Ctrl+Shift+X">🧩</div>
+    <div style="flex:1;"></div>
+    <div class="activity-icon" id="act-settings" onclick="switchActivity('settings')" title="管理">⚙️</div>
+  </div>
+
+  <!-- 侧边栏-->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span id="sidebarTitle">资源管理/span>
+      <span class="collapse-btn" onclick="toggleSidebar()">?/span>
+    </div>
+    <div class="file-tree" id="fileTree"></div>
+  </div>
+
+  <!-- 编辑器区域-->
+  <div class="editor-area">
+    <!-- 标签页-->
+    <div class="tab-bar" id="tabBar"></div>
+
+    <!-- 编辑器内容-->
+    <div style="display:flex;flex:1;overflow:hidden;">
+      <div class="editor-content" id="editorContent">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <div class="code-area" id="codeArea" contenteditable="true" spellcheck="false"></div>
+      </div>
+      <!-- Minimap -->
+      <div class="minimap" id="minimap">
+        <canvas id="minimapCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- 终端面板 -->
+    <div class="panel-container" id="panelContainer">
+      <div class="panel-tabs">
+        <div class="panel-tab active" id="tab-terminal" onclick="switchPanelTab('terminal')">终端</div>
+        <div class="panel-tab" id="tab-problems" onclick="switchPanelTab('problems')">问题</div>
+        <div class="panel-tab" id="tab-output" onclick="switchPanelTab('output')">输出</div>
+        <div style="flex:1;"></div>
+        <div style="padding:0 8px;cursor:pointer;height:32px;display:flex;align-items:center;color:#858585;" onclick="togglePanel()">?/div>
+      </div>
+      <div class="panel-content" id="panelContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 状态栏 -->
+<div class="status-bar" id="statusBar">
+  <div class="status-left">
+    <span class="status-item" onclick="togglePanel()" title="切换终端 Ctrl+`">?终端</span>
+    <span class="status-item" id="statusBranch">🌿 main</span>
+    <span class="status-item" id="statusErrors" style="display:none;">?0 ?0</span>
+  </div>
+  <div class="status-right">
+    <span class="status-item" id="statusCursor">?1, ?1</span>
+    <span class="status-item">空格: 2</span>
+    <span class="status-item">UTF-8</span>
+    <span class="status-item" id="statusLang">JavaScript</span>
+    <span class="status-item">通知: ?/span>
+  </div>
+</div>
+
+<!-- 视频覆盖层-->
+<div class="video-overlay" id="videoOverlay">
+  <div class="video-titlebar">
+    <span>🎬 终端视频模式 (?ESC 退</span>
+    <span class="video-close" onclick="closeVideo()">?/span>
+  </div>
+  <div class="video-container" id="videoContainer">
+    <div style="color:#666;font-size:14px;">按 Ctrl+Shift+V 加载视频到终/div>
+  </div>
+</div>
+
+<!-- 快捷键面板-->
+<div class="shortcuts-panel" id="shortcutsPanel">
+  <h3>?VS Code 快捷/h3>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+E</kbd> <span>打开/关闭侧边栏/span></div>
+  <div class="shortcut-row"><kbd>Ctrl+`</kbd> <span>打开/关闭终端</span></div>
+  <div class="shortcut-row"><kbd>Ctrl+Tab</kbd> <span>切换文件标签</span></div>
+  <div class="shortcut-row"><kbd>Ctrl+S</kbd> <span>保存文件（模拟）</span></div>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+N</kbd> <span>加载小说到注释/span></div>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+V</kbd> <span>嵌入视频到终端/span></div>
+  <div class="shortcut-row"><kbd>Ctrl+B</kbd> <span>一键雾化（摸鱼模式）/span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>退出视频/关闭面板</span></div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
+</div>
+
+<!-- 小说模式指示器-->
+<div class="novel-indicator" id="novelIndicator">
+  📖 小说模式已开启，注释中显示小说内容
+</div>
+
+<!-- 提示 -->
+<div class="hint" id="hint"></div>
+
+<script>
+// ============================
+// 文件数据
+// ============================
+const projectFiles = [
+  {
+    name: 'package.json',
+    type: 'file',
+    icon: '📄',
+    content: `{
+  "name": "my-awesome-project",
+  "version": "1.0.0",
+  "description": "一个很棒的项目",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.5.0",
+    "vite": "^5.0.0"
+  }
+}`
+  },
+  {
+    name: 'src',
+    type: 'folder',
+    icon: '📁',
+    children: [
+      {
+        name: 'index.js',
+        type: 'file',
+        icon: '📄',
+        content: `import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import './style.css'
+
+const app = createApp(App)
+app.use(router)
+app.mount('#app')
+
+// 启动成功
+console.log('🚀 App launched successfully!')`,
+        active: true
+      },
+      {
+        name: 'App.vue',
+        type: 'file',
+        icon: '📄',
+        content: `<template>
+  <div id="app">
+    <div id="app-header"></div>
+    <main>
+      <router-view />
+    </main>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'App'
+}
+</script>
+
+<style>
+#app {
+  font-family: 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+</style>`
+      },
+      {
+        name: 'router.js',
+        type: 'file',
+        icon: '📄',
+        content: `import { createRouter, createWebHistory } from 'vue-router'
+import Home from './views/Home.vue'
+import About from './views/About.vue'
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', name: 'Home', component: Home },
+    { path: '/about', name: 'About', component: About }
+  ]
+})
+
+export default router`
+      },
+      {
+        name: 'style.css',
+        type: 'file',
+        icon: '📄',
+        content: `/* 全局样式 */
+:root {
+  --primary: #0078D4;
+  --secondary: #859900;
+  --bg: #1E1E1E;
+  --text: #D4D4D4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}`
+      }
+    ]
+  },
+  {
+    name: 'README.md',
+    type: 'file',
+    icon: '📄',
+    content: `# My Awesome Project
+
+## 简
+这是一个很棒的项目，使用了最新的技术栈
+
+## 安装
+\`\`\`bash
+npm install
+\`\`\`
+
+## 运行
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## 构建
+\`\`\`bash
+npm run build
+\`\`\``
+  },
+  {
+    name: '.gitignore',
+    type: 'file',
+    icon: '📄',
+    content: `node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.vscode/
+*.swp`
+  }
+];
+
+// ============================
+// 全局状态
+// ============================
+let openTabs = [];
+let activeFileName = null;
+let isNovelMode = false;
+let novelLines = [];
+let terminalLines = [];
+let panelVisible = false;
+
+// ============================
+// 初始
+// ============================
+document.addEventListener('DOMContentLoaded', () => {
+  renderFileTree();
+  const defaultFile = findFileByName(projectFiles, 'index.js');
+  if (defaultFile) {
+    openFile(defaultFile);
+  }
+  setupCodeArea();
+  setupTerminal();
+  showHint('💡 VS Code 伪装模式已启动，可自由编辑 | ESC 查看快捷键);
+});
+
+// ============================
+// 文件树渲
+// ============================
+function renderFileTree() {
+  const tree = document.getElementById('fileTree');
+  tree.innerHTML = '';
+  renderTreeItem(projectFiles, tree, 0);
+}
+
+function renderTreeItem(items, parentEl, depth) {
+  items.forEach((item) => {
+    const el = document.createElement('div');
+    el.className = 'tree-item' + (item.type === 'folder' ? ' folder' : '') + (item.active ? ' active' : '');
+    el.style.paddingLeft = (20 + depth * 16) + 'px';
+
+    if (item.type === 'folder') {
+      el.innerHTML = '<span class="arrow">?/span><span>' + item.icon + '</span><span>' + item.name + '/</span>';
+      el.onclick = (e) => { e.stopPropagation(); toggleFolder(el); };
+      parentEl.appendChild(el);
+      const childContainer = document.createElement('div');
+      childContainer.style.display = 'block';
+      if (item.children) {
+        item.children.forEach(child => {
+          renderTreeItem([child], childContainer, depth + 1);
+        });
+      }
+      parentEl.appendChild(childContainer);
+    } else {
+      el.innerHTML = '<span style="width:12px;"></span><span>' + item.icon + '</span><span>' + item.name + '</span>';
+      el.onclick = () => openFile(item);
+      parentEl.appendChild(el);
+    }
+  });
+}
+
+function toggleFolder(el) {
+  const arrow = el.querySelector('.arrow');
+  const container = el.nextElementSibling;
+  if (container && container.style) {
+    if (container.style.display === 'none') {
+      container.style.display = 'block';
+      arrow.textContent = '?;
+    } else {
+      container.style.display = 'none';
+      arrow.textContent = '?;
+    }
+  }
+}
+
+function findFileByName(items, name) {
+  for (const item of items) {
+    if (item.name === name && item.type === 'file') return item;
+    if (item.children) {
+      const found = findFileByName(item.children, name);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+// ============================
+// 标签页& 编辑
+// ============================
+function openFile(file) {
+  if (openTabs.find(t => t.name === file.name)) {
+    activateTab(file.name);
+    return;
+  }
+  openTabs.push({ ...file, id: Date.now() });
+  renderTabs();
+  activateTab(file.name);
+}
+
+function renderTabs() {
+  const tabBar = document.getElementById('tabBar');
+  tabBar.innerHTML = '';
+  openTabs.forEach(tab => {
+    const tabEl = document.createElement('div');
+    tabEl.className = 'tab' + (activeFileName === tab.name ? ' active' : '');
+    tabEl.onclick = () => activateTab(tab.name);
+    tabEl.innerHTML = '<span>📄</span><span>' + tab.name + '</span><span class="close-btn" onclick="event.stopPropagation();closeTab(\'' + tab.name + '\')">×</span>';
+    tabBar.appendChild(tabEl);
+  });
+}
+
+function activateTab(fileName) {
+  const tab = openTabs.find(t => t.name === fileName);
+  if (!tab) return;
+
+  activeFileName = fileName;
+  renderTabs();
+
+  const codeArea = document.getElementById('codeArea');
+  codeArea.textContent = tab.content || '';
+
+  updateStatusBar(tab.name);
+  updateLineNumbers();
+}
+
+function closeTab(fileName) {
+  openTabs = openTabs.filter(t => t.name !== fileName);
+  if (activeFileName === fileName) {
+    activeFileName = openTabs.length > 0 ? openTabs[openTabs.length - 1].name : null;
+    if (activeFileName) {
+      activateTab(activeFileName);
+    } else {
+      document.getElementById('codeArea').textContent = '';
+      document.getElementById('lineNumbers').textContent = '1';
+    }
+  }
+  renderTabs();
+}
+
+function updateStatusBar(fileName) {
+  const langMap = {
+    'js': 'JavaScript',
+    'vue': 'Vue',
+    'css': 'CSS',
+    'md': 'Markdown',
+    'json': 'JSON',
+    'gitignore': 'Plain Text'
+  };
+  const parts = fileName ? fileName.split('.') : [''];
+  const ext = parts[parts.length - 1];
+  document.getElementById('statusLang').textContent = langMap[ext] || 'Plain Text';
+}
+
+// ============================
+// 代码编辑
+// ============================
+function setupCodeArea() {
+  const codeArea = document.getElementById('codeArea');
+
+  codeArea.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      document.execCommand('insertText', false, '  ');
+    }
+  });
+
+  codeArea.addEventListener('input', () => {
+    updateLineNumbers();
+    updateCursorPosition();
+    saveCurrentFile();
+  });
+
+  codeArea.addEventListener('click', updateCursorPosition);
+  codeArea.addEventListener('keyup', updateCursorPosition);
+}
+
+function updateLineNumbers() {
+  const codeArea = document.getElementById('codeArea');
+  const lineNumbers = document.getElementById('lineNumbers');
+  const lines = (codeArea.textContent || '').split('\n').length;
+  let nums = '';
+  for (let i = 1; i <= Math.max(lines, 1); i++) {
+    nums += i + '\n';
+  }
+  lineNumbers.textContent = nums;
+}
+
+function updateCursorPosition() {
+  const codeArea = document.getElementById('codeArea');
+  const sel = window.getSelection();
+  if (!sel.rangeCount) return;
+
+  const range = sel.getRangeAt(0);
+  const preCaretRange = range.cloneRange();
+  preCaretRange.selectNodeContents(codeArea);
+  preCaretRange.setEnd(range.endContainer, range.endOffset);
+  const text = preCaretRange.toString();
+  const lines = text.split('\n');
+  const line = lines.length;
+  const col = lines[lines.length - 1].length + 1;
+
+  document.getElementById('statusCursor').textContent = '?' + line + ', ?' + col;
+}
+
+function saveCurrentFile() {
+  const tab = openTabs.find(t => t.name === activeFileName);
+  if (tab) {
+    tab.content = document.getElementById('codeArea').textContent;
+  }
+}
+
+// ============================
+// 终端
+// ============================
+function setupTerminal() {
+  const panel = document.getElementById('panelContainer');
+  const content = document.getElementById('panelContent');
+
+  const initialLines = [
+    { type: 'line', text: 'Microsoft Windows [版本 10.0.22621.2861]' },
+    { type: 'line', text: '(c) Microsoft Corporation。保留所有权利。 },
+    { type: 'line', text: '' },
+    { type: 'prompt', text: 'C:\\Users\\Dev> npm run dev' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '> my-awesome-project@1.0.0 dev' },
+    { type: 'output', text: '> vite' },
+    { type: 'output', text: '' },
+    { type: 'success', text: '  VITE v5.0.0  ready in 320 ms' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '  ➜ Local:   http://localhost:5173/' },
+    { type: 'output', text: '  ➜ Network: use --host to expose' },
+    { type: 'output', text: '' },
+    { type: 'prompt', text: 'C:\\Users\\Dev> ' }
+  ];
+
+  renderTerminal(initialLines);
+  terminalLines = [...initialLines];
+}
+
+function renderTerminal(lines) {
+  const content = document.getElementById('panelContent');
+  content.innerHTML = '';
+  lines.forEach(line => {
+    const div = document.createElement('div');
+    div.className = 'terminal-line';
+    if (line.type === 'prompt') {
+      div.innerHTML = '<span class="terminal-prompt">' + line.text + '</span>';
+    } else if (line.type === 'error') {
+      div.innerHTML = '<span class="terminal-error">' + line.text + '</span>';
+    } else if (line.type === 'success') {
+      div.innerHTML = '<span class="terminal-success">' + line.text + '</span>';
+    } else {
+      div.innerHTML = '<span class="terminal-text">' + line.text + '</span>';
+    }
+    content.appendChild(div);
+  });
+  content.scrollTop = content.scrollHeight;
+}
+
+function addTerminalLine(text, type) {
+  type = type || 'output';
+  terminalLines.push({ type: type, text: text });
+  renderTerminal(terminalLines);
+}
+
+// ============================
+// 面板切换
+// ============================
+function togglePanel() {
+  const panel = document.getElementById('panelContainer');
+  panelVisible = !panelVisible;
+  if (panelVisible) {
+    panel.classList.add('active');
+  } else {
+    panel.classList.remove('active');
+  }
+}
+
+function switchPanelTab(tab) {
+  document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+  const tabEl = document.getElementById('tab-' + tab);
+  if (tabEl) tabEl.classList.add('active');
+
+  const content = document.getElementById('panelContent');
+  if (tab === 'terminal') {
+    renderTerminal(terminalLines);
+  } else if (tab === 'problems') {
+    content.innerHTML = '<div style="color:#F48771;">未检测到问标题/div>';
+  } else if (tab === 'output') {
+    content.innerHTML = '<div style="color:#CCCCCC;">正在监视编译输出...</div><div style="color:#89D185;">[ready] Vite dev server running</div>';
+  }
+}
+
+// ============================
+// 侧边栏切
+// ============================
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('collapsed');
+}
+
+function switchActivity(tab) {
+  document.querySelectorAll('.activity-icon').forEach(i => i.classList.remove('active'));
+  const icon = document.getElementById('act-' + tab);
+  if (icon) icon.classList.add('active');
+
+  const titles = {
+    'explorer': '资源管理,
+    'search': '搜索',
+    'git': '源代码管,
+    'deug': '运行和调试,
+    'extensions': '扩展',
+    'settings': '设置'
+  };
+  document.getElementById('sidebarTitle').textContent = titles[tab] || '';
+
+  if (tab === 'explorer') {
+    document.getElementById('sidebar').classList.remove('collapsed');
+  }
+}
+
+// ============================
+// 小说模式
+// ============================
+function loadNovel() {
+  Disguise.pickAndReadFile({
+    accept: '.txt,.md',
+    onLoaded: (filename, lines) => {
+      novelLines = lines;loadNovel
+    }
+  });
+}
+    reader.readAsText(file, 'UTF-8');
+  };
+  input.click();
+}
+
+function insertNovelToComments() {
+  if (!isNovelMode || novelLines.length === 0) return;
+  const codeArea = document.getElementById('codeArea');
+  let current = codeArea.textContent || '';
+  let novelText = '\n\n// ========= 小说阅读 =========\n';
+  novelLines.forEach(line => {
+    novelText += '// ' + line + '\n';
+  });
+  novelText += '// ========= 小说结束 =========\n';
+  codeArea.textContent = current + novelText;
+  updateLineNumbers();
+}
+
+// ============================
+// 视频嵌入
+// ============================
+function isSafeVideoUrl(url) {
+  const u = (url || '').trim();
+  if (/^(javascript|data|vbscript):/i.test(u)) return false; // 拦截危险协议
+  if (/^(https?:)?\/\//i.test(u)) return true;               // http/https 或协议相
+  if (/^[\w.-]+\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(u)) return true; // 相对文件
+  if (/^[\/.]/.test(u)) return true;                          // 相对路径
+  return false;
+}
+
+function loadVideo() {
+  const url = prompt('请输入视频URL（支持mp4/m3u8 直链）：', 'https://www.w3schools.com/html/mov_bbb.mp4');
+  if (!url) return;
+  const container = document.getElementById('videoContainer');
+  const video = Disguise.embedVideo(container, url, (err) => {
+    if (err === 'unsafe') {
+      showHint('⚠️ 不支持的视频地址格式');
+      return;
+    }
+    container.innerHTML = '<div style="color:#F48771;padding:40px;text-align:center;">'
+      + '<div style="font-size:48px;margin-bottom:16px;">⚠️</div>'
+      + '<div>视频加载失败</div>'
+      + '<div style="font-size:12px;color:#858585;margin-top:8px;">请检查URL是否为直接视频链接/div>'
+      + '</div>';
+  });
+  if (video) {
+    document.getElementById('videoOverlay').classList.add('active');
+  }
+}
+
+function closeVideo() {
+  document.getElementById('videoOverlay').classList.remove('active');
+  const video = document.getElementById('embedVideo');
+  if (video) video.pause();
+}
+
+// ============================
+// 快捷键面板
+// ============================
+function toggleShortcuts() {
+  document.getElementById('shortcutsPanel').classList.toggle('active');
+}
+
+function showHint(text) {
+  const hint = document.getElementById('hint');
+  hint.textContent = text;
+  hint.classList.add('show');
+  setTimeout(() => hint.classList.remove('show'), 2500);
+}
+
+// ============================
+// 窗口控制
+// ============================
+function minimizeVS() { showHint('💡 已最小化到任务栏'); }
+function maximizeVS() { showHint('💡 已最大化'); }
+function exitVS() {
+  if (confirm('是否要关闭Visual Studio Code？\n\n（提示：这只是伪装界面，点击「取消」继续摸鱼）')) {
+    window.location.href = '../index.html';
+  }
+}
+
+// ============================
+// 键盘快捷
+// ============================
+document.addEventListener('keydown', (e) => {
+  const active = document.activeElement;
+  const isEditing = active && (active.id === 'codeArea' || active.isContentEditable);
+
+  // ESC
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    if (document.getElementById('videoOverlay').classList.contains('active')) {
+      closeVideo();
+    } else if (document.getElementById('shortcutsPanel').classList.contains('active')) {
+      toggleShortcuts();
+    } else if (isEditing) {
+      active.blur();
+    } else {
+      toggleShortcuts();
+    }
+    return;
+  }
+
+  // Ctrl+Shift+N - 加载小说
+  if (e.ctrlKey && e.shiftKey && e.key === 'N') {
+    e.preventDefault();
+    loadNovel();
+    return;
+  }
+
+  // Ctrl+Shift+V - 嵌入视频
+  if (e.ctrlKey && e.shiftKey && e.key === 'V') {
+    e.preventDefault();
+    loadVideo();
+    return;
+  }
+
+  // Ctrl+` - 切换终端
+  if (e.ctrlKey && e.key === '`') {
+    e.preventDefault();
+    togglePanel();
+    return;
+  }
+
+  // Ctrl+Tab - 切换标签
+  if (e.ctrlKey && e.key === 'Tab') {
+    e.preventDefault();
+    if (openTabs.length > 1) {
+      const idx = openTabs.findIndex(t => t.name === activeFileName);
+      const next = (idx + 1) % openTabs.length;
+      activateTab(openTabs[next].name);
+    }
+    return;
+  }
+
+  // Ctrl+S - 保存（模拟）
+  if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    saveCurrentFile();
+    showHint('💾 文件已保存（模拟）);
+    return;
+  }
+
+  // Ctrl+B - 雾化
+  if (e.ctrlKey && e.key === 'b') {
+    e.preventDefault();
+    document.body.style.filter = document.body.style.filter ? '' : 'blur(20px)';
+    showHint(document.body.style.filter ? '🌫?雾化模式已开启 : '🌤?雾化已关闭);
+    return;
+  }
+
+  // M - 静音
+  if (!e.ctrlKey && !e.shiftKey && (e.key === 'm' || e.key === 'M') && !isEditing) {
+    e.preventDefault();
+    showHint('🔇 已静音（模拟）);
+    return;
+  }
+});
+
+// 禁用右键
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+</script>
+
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../components/header.js';
+    import { renderFooter } from '../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

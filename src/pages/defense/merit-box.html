@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职场功德盲盒 - 差不多得</title>
+  
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>">
+  
+  <style>
+    /* 职场功德盲盒样式 */
+    .merit-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+    }
+    
+    /* 木鱼区域 */
+    .wooden-fish-container {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+      border-radius: var(--radius-lg);
+      margin-bottom: 30px;
+      transition: all 0.5s ease;
+    }
+    
+    .wooden-fish {
+      font-size: 120px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      user-select: none;
+      display: inline-block;
+    }
+    
+    .wooden-fish:active {
+      transform: scale(0.95);
+    }
+    
+    .wooden-fish.clicked {
+      animation: knock 0.2s ease;
+    }
+    
+    @keyframes knock {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(0.9) rotate(-5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    
+    .merit-count {
+      font-size: 24px;
+      margin-top: 20px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+    
+    .merit-level {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      margin-top: 10px;
+    }
+    
+    /* 输入负能?*/
+    .negative-input {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .negative-input textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-md);
+      resize: vertical;
+      transition: border-color var(--transition-normal);
+    }
+    
+    .negative-input textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    
+    .negative-input button {
+      margin-top: 15px;
+    }
+    
+    /* 功德等级样式 */
+    .level-1 {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    }
+    
+    .level-2 {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+      font-family: 'KaiTi', 'STKaiti', serif;
+    }
+    
+    .level-3 {
+      background: linear-gradient(135deg, #f5f0ff 0%, #e8e0ff 100%);
+      font-family: 'KaiTi', 'STKaiti', serif;
+      letter-spacing: 2px;
+    }
+    
+    .level-4 {
+      background: linear-gradient(135deg, #f0f5ff 0%, #e0e8ff 100%);
+      font-family: 'KaiTi', 'STKaiti', serif;
+      letter-spacing: 4px;
+    }
+    
+    .level-5 {
+      background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 100%);
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4b896' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      font-family: 'KaiTi', 'STKaiti', serif;
+      letter-spacing: 6px;
+    }
+    
+    /* 碎纸机动?*/
+    .shredder-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .shredder-overlay.active {
+      display: flex;
+    }
+    
+    .shredder-animation {
+      text-align: center;
+      color: white;
+    }
+    
+    .shredder-icon {
+      font-size: 100px;
+      animation: shred 2s ease-in-out;
+    }
+    
+    @keyframes shred {
+      0% { transform: translateY(-100vh); opacity: 0; }
+      50% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+    
+    .shredder-text {
+      font-size: 24px;
+      margin-top: 30px;
+    }
+    
+    /* 受难日记列表 */
+    .suffering-diary {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .diary-item {
+      padding: 15px;
+      margin: 10px 0;
+      background: var(--color-off-white);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--color-warning);
+      position: relative;
+    }
+    
+    .diary-item .date {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: 5px;
+    }
+    
+    .diary-item .content {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+    }
+    
+    .diary-item .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .diary-item .delete-btn:hover {
+      color: var(--color-error);
+    }
+    
+    /* 周五大释?*/
+    .friday-release {
+      display: none;
+      padding: 20px;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+      text-align: center;
+    }
+    
+    .friday-release.active {
+      display: block;
+    }
+    
+    .friday-release button {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================
+       头部导航
+       ============================ -->
+  <div id="app-header"></div>
+
+  <!-- ============================
+       主内容区
+       ============================ -->
+  <main class="container" id="mainContent" style="margin-top: 80px;">
+    
+    <div class="merit-container">
+      <h2 style="text-align: center; margin-bottom: 30px;">🪙 职场功德盲盒</h2>
+      
+      <!-- 木鱼区域 -->
+      <div class="wooden-fish-container" id="woodenFishContainer">
+        <div class="wooden-fish" id="woodenFish" onclick="knockWoodenFish()">
+          🪙
+        </div>
+        <div class="merit-count" id="meritCount">已攒功德</div>
+        <div class="merit-level" id="meritLevel">段位：职场小?/div>
+      </div>
+      
+      <!-- 输入负能?-->
+      <div class="negative-input">
+        <h3>📝 记录今日受难</h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
+          记录今天的烂人烂事，加密存储在本地面向佛祖忏悔（绝不上传！）
+        </p>
+        <textarea 
+          id="negativeInput" 
+          placeholder="比如：PPT又被改回第一版、老板第N次改需求、会议室又有人开会到饭点..."
+        ></textarea>
+        <button class="btn btn-primary" onclick="saveNegativeEnergy()">
+          加密存储（本地超度）
+        </button>
+      </div>
+      
+      <!-- 受难日记列表 -->
+      <div class="suffering-diary" id="sufferingDiary">
+        <h3>📖 本周受难日记（本地加密存储）</h3>
+        <div id="diaryList"></div>
+        <div class="friday-release" id="fridayRelease">
+          <h3>🎉 周五到了?/h3>
+          <p>本周的委屈可以粉碎了?/p>
+          <button class="btn btn-primary" onclick="shredNegativeEnergy()">
+            🗑?碎纸机超?
+          </button>
+        </div>
+      </div>
+      
+    </div>
+    
+  </main>
+
+  <!-- 碎纸机动?-->
+  <div class="shredder-overlay" id="shredderOverlay">
+    <div class="shredder-animation">
+      <div class="shredder-icon">🗑?/div>
+      <div class="shredder-text" id="shredderText">正在粉碎负能?..</div>
+    </div>
+  </div>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="../../modules/main.js"></script>
+  <script>
+    // ============================
+    // 职场功德盲盒逻辑
+    // ============================
+    
+    let meritCount = 0;
+    let currentLevel = 1;
+    
+    // 段位系统
+    const levels = [
+      { min: 0, name: '职场小白', className: 'level-1', desc: '界面紧凑，充满干? },
+      { min: 10, name: '混世新手', name: '混世新手', className: 'level-2', desc: '字体稍圆润，开始放? },
+      { min: 50, name: '摸鱼达人', className: 'level-3', desc: '留白增加，从容不? },
+      { min: 100, name: '老油?, className: 'level-4', desc: '字体圆润，佛系工 },
+      { min: 500, name: '中庸大满?, className: 'level-5', desc: '木纹背景，超脱红? }
+    ];
+    
+    // 初始?
+    function init() {
+      loadMeritData();
+      loadDiaryData();
+      checkFriday();
+      
+      // 自动保存输入
+      document.getElementById('negativeInput').addEventListener('input', autoSaveInput);
+    }
+    
+    // 加载功德数据
+    function loadMeritData() {
+      const savedMerit = localStorage.getItem('meritCount');
+      if (savedMerit) {
+        meritCount = parseInt(savedMerit, 10) || 0;
+        updateMeritDisplay();
+      }
+    }
+    
+    // 加载日记数据
+    function loadDiaryData() {
+      const weekKey = getWeekKey();
+      const savedDiary = localStorage.getItem('diary_' + weekKey);
+      
+      if (savedDiary) {
+        const diaryList = JSON.parse(savedDiary);
+        displayDiaryList(diaryList);
+      }
+    }
+    
+    // 获取周键
+    function getWeekKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const week = getWeekNumber(now);
+      return `${year}_week${week}`;
+    }
+    
+    // 获取周数
+    function getWeekNumber(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+    
+    // 敲木?
+    function knockWoodenFish() {
+      meritCount++;
+      
+      // 保存
+      localStorage.setItem('meritCount', meritCount.toString());
+      
+      // 更新显示
+      updateMeritDisplay();
+      
+      // 动画效果
+      const fish = document.getElementById('woodenFish');
+      fish.classList.add('clicked');
+      setTimeout(() => fish.classList.remove('clicked'), 200);
+      
+      // 显示 +1 特效
+      showMeritEffect();
+    }
+    
+    // 更新功德显示
+    function updateMeritDisplay() {
+      document.getElementById('meritCount').textContent = `已攒功德{meritCount}`;
+      
+      // 检查段?
+      let newLevel = 1;
+      for (let i = levels.length - 1; i >= 0; i--) {
+        if (meritCount >= levels[i].min) {
+          newLevel = i + 1;
+          break;
+        }
+      }
+      
+      if (newLevel !== currentLevel) {
+        currentLevel = newLevel;
+        updateLevel();
+      }
+      
+      const levelInfo = levels[currentLevel - 1];
+      document.getElementById('meritLevel').textContent = `段位?{levelInfo.name}`;
+    }
+    
+    // 更新段位样式
+    function updateLevel() {
+      const container = document.getElementById('woodenFishContainer');
+      
+      // 移除所有等级样?
+      levels.forEach(level => {
+        container.classList.remove(level.className);
+      });
+      
+      // 添加当前等级样式
+      const levelInfo = levels[currentLevel - 1];
+      container.classList.add(levelInfo.className);
+      
+      // 显示升级提示
+      if (currentLevel > 1) {
+        showNotification(`🎉 恭喜升级！当前段位：${levelInfo.name}`, 'success', 3000);
+      }
+    }
+    
+    // 显示功德特效
+    function showMeritEffect() {
+      const effect = document.createElement('div');
+      effect.textContent = '+1';
+      effect.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 48px;
+        color: #ffd700;
+        font-weight: bold;
+        pointer-events: none;
+        animation: floatUp 1s ease-out forwards;
+        z-index: 100000;
+      `;
+      
+      // 添加动画
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes floatUp {
+          0% { opacity: 1; transform: translate(-50%, -50%); }
+          100% { opacity: 0; transform: translate(-50%, -100%); }
+        }
+      `;
+      document.head.appendChild(style);
+      
+      document.body.appendChild(effect);
+      setTimeout(() => effect.remove(), 1000);
+    }
+    
+    // 保存负能?
+    function saveNegativeEnergy() {
+      const input = document.getElementById('negativeInput');
+      const content = input.value.trim();
+      
+      if (!content) {
+        alert('请输入受难内容！');
+        return;
+      }
+      
+      // 加密存储（简单混淆）
+      const encrypted = btoa(encodeURIComponent(content));
+      
+      const entry = {
+        date: new Date().toLocaleString('zh-CN'),
+        content: encrypted
+      };
+      
+      // 保存?localStorage
+      const weekKey = getWeekKey();
+      const savedDiary = localStorage.getItem('diary_' + weekKey);
+      const diaryList = savedDiary ? JSON.parse(savedDiary) : [];
+      
+      diaryList.push(entry);
+      localStorage.setItem('diary_' + weekKey, JSON.stringify(diaryList));
+      
+      // 清空输入
+      input.value = '';
+      localStorage.removeItem('negativeInput');
+      
+      // 刷新显示
+      displayDiaryList(diaryList);
+      
+      showNotification('🪙 已加密存储，佛祖已收到你的忏?, 'success', 3000);
+    }
+    
+    // 自动保存输入
+    function autoSaveInput() {
+      const input = document.getElementById('negativeInput').value;
+      localStorage.setItem('negativeInput', input);
+    }
+    
+    // 显示日记列表
+    function displayDiaryList(diaryList) {
+      const listEl = document.getElementById('diaryList');
+      listEl.innerHTML = '';
+      
+      diaryList.forEach((entry, index) => {
+        const item = document.createElement('div');
+        item.className = 'diary-item';
+        
+        // 解密
+        const decrypted = decodeURIComponent(atob(entry.content));
+        
+        item.innerHTML = `
+          <div class="date">${entry.date}</div>
+          <div class="content">${decrypted}</div>
+          <button class="delete-btn" onclick="deleteDiaryEntry(${index})">×</button>
+        `;
+        
+        listEl.appendChild(item);
+      });
+    }
+    
+    // 删除日记条目
+    function deleteDiaryEntry(index) {
+      const weekKey = getWeekKey();
+      const savedDiary = localStorage.getItem('diary_' + weekKey);
+      
+      if (savedDiary) {
+        const diaryList = JSON.parse(savedDiary);
+        diaryList.splice(index, 1);
+        localStorage.setItem('diary_' + weekKey, JSON.stringify(diaryList));
+        displayDiaryList(diaryList);
+      }
+    }
+    
+    // 检查是否周?
+    function checkFriday() {
+      const today = new Date().getDay(); // 0=周日, 5=周五
+      
+      if (today === 5) { // 周五
+        document.getElementById('fridayRelease').classList.add('active');
+      }
+    }
+    
+    // 碎纸机超?
+    function shredNegativeEnergy() {
+      const overlay = document.getElementById('shredderOverlay');
+      const textEl = document.getElementById('shredderText');
+      
+      overlay.classList.add('active');
+      
+      // 动画序列
+      setTimeout(() => {
+        textEl.textContent = '正在粉碎本周委屈...';
+      }, 1000);
+      
+      setTimeout(() => {
+        textEl.textContent = '负能量已转化为功..';
+      }, 2000);
+      
+      setTimeout(() => {
+        textEl.textContent = '?本周委屈已全部超度，安心下班?;
+        
+        // 清除本周日记
+        const weekKey = getWeekKey();
+        localStorage.removeItem('diary_' + weekKey);
+        
+        // 刷新显示
+        document.getElementById('diaryList').innerHTML = '';
+        
+        // 关闭动画
+        setTimeout(() => {
+          overlay.classList.remove('active');
+        }, 2000);
+      }, 3000);
+    }
+    
+    // 显示通知
+    function showNotification(message, type = 'info', duration = 3000) {
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentNode.remove()" style="
+          background: none;
+          border: none;
+          color: inherit;
+          cursor: pointer;
+          margin-left: 12px;
+          font-size: 18px;
+        ">&times;</button>
+      `;
+      
+      Object.assign(notification.style, {
+        position: 'fixed',
+        top: '20px',
+        right: '20px',
+        padding: '16px 24px',
+        background: type === 'error' ? '#C47A6A' : type === 'success' ? '#8FA87A' : '#A0B0BE',
+        color: 'white',
+        borderRadius: '10px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        zIndex: '100001',
+        display: 'flex',
+        alignItems: 'center',
+        animation: 'slideIn 0.3s ease-out',
+        maxWidth: '400px'
+      });
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.style.opacity = '0';
+          notification.style.transform = 'translateX(100%)';
+          notification.style.transition = 'all 0.3s ease';
+          setTimeout(() => notification.remove(), 300);
+        }
+      }, duration);
+    }
+    
+    // 页面加载时初始化
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../../components/header.js';
+    import { renderFooter } from '../../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

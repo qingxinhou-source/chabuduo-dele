@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="../modules/disguise-common.js"></script>
+<script type="module" src="../modules/unlock-guard.js" data-redirect="../white-paper.html"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数英 - 英语学习</title>
+<style>
+/* ========= 全局 ========= */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#F5F7FA; height:100vh; overflow:hidden; font-size:14px; }
+
+/* ========= 顶部导航 ========= */
+.shuying-nav { height:52px; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; padding:0 24px; color:white; -webkit-app-region:drag; user-select:none; }
+.shuying-nav .logo { font-size:19px; font-weight:700; -webkit-app-region:no-drag; cursor:pointer; letter-spacing:1px; }
+.shuying-nav .nav-links { display:flex; gap:0; margin-left:48px; -webkit-app-region:no-drag; }
+.shuying-nav .nav-link { padding:14px 20px; cursor:pointer; font-size:13px; opacity:0.85; transition:all 0.15s; border-bottom:2px solid transparent; }
+.shuying-nav .nav-link:hover { opacity:1; background:rgba(255,255,255,0.1); }
+.shuying-nav .nav-link.active { opacity:1; border-bottom-color:white; font-weight:500; }
+.shuying-nav .nav-right { margin-left:auto; display:flex; gap:14px; align-items:center; -webkit-app-region:no-drag; }
+.shuying-nav .nav-icon { cursor:pointer; font-size:15px; opacity:0.8; transition:opacity 0.15s; }
+.shuying-nav .nav-icon:hover { opacity:1; }
+
+/* ========= 主内容区 ========= */
+.main-wrap { display:flex; height:calc(100vh - 52px); overflow:hidden; }
+
+/* ========= 左侧文章列表 ========= */
+.article-list { width:320px; background:white; border-right:1px solid #E8E8E8; display:flex; flex-direction:column; flex-shrink:0; }
+.article-search { padding:12px 16px; border-bottom:1px solid #F0F0F0; }
+.article-search input { width:100%; height:34px; border:1px solid #E0E0E0; border-radius:17px; padding:0 16px 0 38px; font-size:13px; outline:none; transition:border-color 0.15s; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 12px center no-repeat; }
+.article-search input:focus { border-color:#667eea; }
+.article-items { flex:1; overflow-y:auto; }
+.article-item { display:flex; gap:12px; padding:14px 16px; cursor:pointer; transition:background 0.1s; border-left:3px solid transparent; }
+.article-item:hover { background:#F5F7FA; }
+.article-item.active { background:#F0EDFF; border-left-color:#667eea; }
+.article-item .thumb { width:64px; height:48px; border-radius:6px; background:#E8E8E8; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:20px; overflow:hidden; }
+.article-item .info { flex:1; min-width:0; }
+.article-item .title { font-size:13px; font-weight:500; color:#333; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.article-item .meta { font-size:11px; color:#999; margin-top:4px; }
+
+/* ========= 右侧文章内容 ========= */
+.article-content { flex:1; overflow-y:auto; padding:32px 48px; background:white; }
+.article-content .article-header { margin-bottom:28px; }
+.article-content .article-category { font-size:12px; color:#667eea; font-weight:500; margin-bottom:6px; letter-spacing:0.5px; text-transform:uppercase; }
+.article-content h1 { font-size:26px; font-weight:700; color:#1a1a1a; line-height:1.4; margin-bottom:12px; }
+.article-content .article-info { font-size:12px; color:#999; display:flex; gap:16px; margin-bottom:20px; }
+.article-content .article-body { font-size:15px; line-height:2; color:#333; }
+.article-content .article-body p { margin-bottom:16px; }
+.article-content .article-body .highlight { background:#F0EDFF; padding:1px 4px; border-radius:2px; color:#667eea; }
+.article-content .audio-player { display:flex; align-items:center; gap:12px; background:#F5F7FA; padding:12px 16px; border-radius:8px; margin:20px 0; }
+.article-content .audio-player .play-btn { width:32px; height:32px; border-radius:50%; background:#667eea; color:white; border:none; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.article-content .audio-player .waveform { flex:1; height:24px; display:flex; align-items:center; gap:2px; }
+.article-content .audio-player .waveform .bar { width:3px; background:#667eea; border-radius:2px; opacity:0.4; }
+.article-content .audio-player .time { font-size:11px; color:#999; }
+
+/* ========= 小说模式覆盖层========= */
+.novel-overlay { position:fixed; top:52px; left:320px; right:0; bottom:0; background:rgba(255,255,255,0.98); z-index:9999; display:none; overflow-y:auto; padding:40px 64px; font-size:15px; line-height:2.2; color:#1a1a1a; }
+.novel-overlay.active { display:block; }
+.novel-line { padding:3px 0; border-bottom:1px solid transparent; transition:background 0.1s; }
+.novel-line:hover { background:#F5F7FA; }
+.novel-line.current { background:#F0EDFF; font-weight:500; border-radius:4px; }
+
+/* ========= 看剧悬浮窗========= */
+.video-float { position:fixed; bottom:20px; right:20px; width:400px; height:250px; background:#0a0a0a; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.4); z-index:10000; display:none; overflow:hidden; }
+.video-float.active { display:block; }
+.video-float .title-bar { height:30px; background:#1a1a2e; display:flex; align-items:center; justify-content:space-between; padding:0 12px; color:#CCC; font-size:12px; cursor:move; }
+.video-float .title-bar .btns { display:flex; gap:0; }
+.video-float .title-bar .btn { width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#999; font-size:13px; }
+.video-float .title-bar .btn:hover { background:rgba(255,255,255,0.1); }
+.video-float .screen { width:100%; height:calc(100% - 30px); display:flex; align-items:center; justify-content:center; position:relative; }
+.video-float .screen .play-icon { font-size:48px; opacity:0.2; color:white; }
+.video-float .screen .subtitle { position:absolute; bottom:14px; left:0; right:0; text-align:center; color:white; font-size:13px; padding:6px 16px; background:rgba(0,0,0,0.45); }
+.video-float .progress { position:absolute; bottom:0; left:0; right:0; height:3px; background:#333; }
+.video-float .progress-fill { height:100%; background:linear-gradient(90deg, #667eea, #764ba2); width:20%; transition:width 0.3s; }
+
+/* ========= 提示 ========= */
+.hint { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#333; color:white; padding:10px 24px; border-radius:6px; font-size:13px; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:100001; white-space:nowrap; }
+.hint.show { opacity:1; }
+
+/* ========= 快捷键面板========= */
+.shortcuts-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:28px; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.18); z-index:100002; display:none; min-width:400px; }
+.shortcuts-panel.active { display:block; }
+.shortcuts-panel h3 { margin-bottom:20px; font-size:17px; color:#1a1a1a; }
+.shortcut-row { display:flex; align-items:center; gap:16px; padding:8px 0; font-size:13px; color:#555; border-bottom:1px solid #F0F0F0; }
+.shortcut-row:last-child { border-bottom:none; }
+.shortcut-row kbd { background:#F0F0F0; padding:4px 12px; border-radius:4px; font-size:12px; min-width:140px; display:inline-block; text-align:center; border:1px solid #DDD; font-family:inherit; }
+.shortcuts-panel .close-btn { margin-top:20px; padding:10px 0; background:linear-gradient(135deg, #667eea, #764ba2); color:white; border:none; border-radius:8px; cursor:pointer; width:100%; font-size:14px; font-weight:500; }
+.shortcuts-panel .close-btn:hover { opacity:0.9; }
+
+/* ========= 右键菜单 ========= */
+.context-menu { position:fixed; background:white; border:1px solid #E0E0E0; box-shadow:0 4px 16px rgba(0,0,0,0.1); z-index:100003; padding:4px 0; min-width:170px; display:none; border-radius:6px; }
+.context-menu.active { display:block; }
+.context-menu-item { padding:8px 20px; font-size:13px; color:#333; cursor:pointer; }
+.context-menu-item:hover { background:#F0EDFF; }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="shuying-nav">
+  <div class="logo" onclick="toggleShortcuts()">数英</div>
+  <div class="nav-links">
+    <div class="nav-link active">精选文/div>
+    <div class="nav-link">听力训练</div>
+    <div class="nav-link">口语跟读</div>
+    <div class="nav-link">每日一/div>
+    <div class="nav-link">我的收藏</div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-icon" title="搜索">🔍</span>
+    <span class="nav-icon" title="打卡">?/span>
+    <span class="nav-icon" title="设置">⚙️</span>
+  </div>
+</div>
+
+<!-- 主内容-->
+<div class="main-wrap">
+
+  <!-- 左侧文章列表 -->
+  <div class="article-list">
+    <div class="article-search">
+      <input type="text" placeholder="搜索文章...">
+    </div>
+    <div class="article-items" id="articleList">
+      <!-- JS 动态生成-->
+    </div>
+  </div>
+
+  <!-- 右侧文章内容 -->
+  <div class="article-content" id="articleContent">
+    <!-- JS 动态生成-->
+  </div>
+</div>
+
+<!-- 小说模式覆盖层-->
+<div class="novel-overlay" id="novelOverlay">
+  <div id="novelContent"></div>
+</div>
+
+<!-- 看剧悬浮窗-->
+<div class="video-float" id="videoFloat">
+  <div class="title-bar">
+    <span>🎬 数英·双语剧场</span>
+    <div class="btns">
+      <div class="btn" onclick="toggleVideo()">?/div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="play-icon">?/div>
+    <div class="subtitle" id="videoSubtitle">正在加载视频...</div>
+    <div class="progress"><div class="progress-fill" id="videoProgress"></div></div>
+  </div>
+</div>
+
+<!-- 右键菜单 -->
+<div class="context-menu" id="contextMenu">
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFile()">📖 加载小说文件</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮/div>
+</div>
+
+<!-- 提示 -->
+<div class="hint" id="hint"></div>
+
+<!-- 快捷键面板-->
+<div class="shortcuts-panel" id="shortcutsPanel">
+  <h3>⌨️ 数英快捷/h3>
+  <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖文章区阅读/span></div>
+  <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮/span></div>
+  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页</span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板</span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
+  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
+</div>
+
+<script>
+// ============================
+// 全局状态
+// ============================
+let isNovelMode = false;
+let isVideoMode = false;
+let novelLines = [];
+let novelIndex = 0;
+let currentArticle = 0;
+
+// 文章数据
+const articlesData = [
+  { title: 'The Surprising Science of Happiness', category: '心理, time: '8 分钟, hasAudio: true },
+  { title: 'Why We Procrastinate and How to Stop', category: '自我提升', time: '15 分钟, hasAudio: true },
+  { title: 'The Power of Small Habits', category: '习惯养成', time: '1 小时, hasAudio: false },
+  { title: 'How to Speak So People Want to Listen', category: '沟通技, time: '2 小时, hasAudio: true },
+  { title: 'The Art of Saying No', category: '职场', time: '3 小时, hasAudio: true },
+  { title: 'Why Walking Makes You More Creative', category: '创造力', time: '5 小时, hasAudio: false },
+  { title: 'The Science of Sleep: How to Get Better Rest', category: '健康', time: '昨天', hasAudio: true },
+  { title: 'How to Build Confidence That Lasts', category: '心理, time: '昨天', hasAudio: true },
+];
+
+// 默认文章内容（HTML格式
+const articleContents = [
+  `<div class="article-header">
+    <div class="article-category">心理· 精/div>
+    <h1>The Surprising Science of Happiness</h1>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?3.2万阅/span><span>⏱️ 8分钟阅读</span></div>
+  </div>
+  <div class="article-body">
+    <p>Happiness is something we all strive for, yet it remains one of the most misunderstood concepts in modern life. <span class="highlight">What if everything you thought you knew about happiness was wrong?</span></p>
+    <div class="audio-player">
+      <button class="play-btn">?/button>
+      <div class="waveform">` + Array(40).fill('<div class="bar" style="height:'+Math.random()*16+4+'px"></div>').join('') + `</div>
+      <span class="time">3:24 / 8:00</span>
+    </div>
+    <p>Research from Harvard University suggests that our intuition about what will make us happy is often flawed. People consistently overestimate how much pleasure they'll get from external achievements.</p>
+    <p><span class="highlight">The hedonic treadmill</span> is a psychological phenomenon where humans quickly return to a relatively stable level of happiness despite major positive or negative events.</p>
+    <p>So what actually works? Studies show that experiences bring more lasting satisfaction than material purchases. Social connections, meaningful work, and gratitude practices have measurable impacts on well-being.</p>
+    <p>The good news is that happiness is not a fixed trait. Through intentional habits—like daily gratitude journaling, regular exercise, and prioritizing relationships—we can increase our baseline level of happiness over time.</p>
+  </div>`,
+  `<div class="article-header">
+    <div class="article-category">自我提升 · 精/div>
+    <h1>Why We Procrastinate and How to Stop</h1>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?2.8万阅/span><span>⏱️ 6分钟阅读</span></div>
+  </div>
+  <div class="article-body">
+    <p>Procrastination is not a time management problem—it's an <span class="highlight">emotional regulation problem</span>. We don't avoid the task; we avoid the negative emotions associated with it.</p>
+    <p>Research by Dr. Tim Pychyl at Carleton University shows that procrastination is driven by mood repair. When a task makes us feel anxious, bored, or insecure, we seek immediate mood repair by turning to something more enjoyable.</p>
+    <p><span class="highlight">The 5-minute rule</span> is one of the most effective anti-procrastination techniques. Commit to doing just five minutes of the dreaded task. Often, the hardest part is starting—once you begin, momentum carries you forward.</p>
+    <p>Another powerful strategy is "temptation bundling": pair a task you avoid with something you enjoy. Listen to your favorite podcast only while doing laundry. Drink your favorite coffee only while working on that challenging project.</p>
+    <p>Understanding that procrastination is about emotions—not laziness—can help you approach it with self-compassion rather than self-criticism. Be kind to yourself, and start small.</p>
+  </div>`
+];
+
+// 默认小说内容
+const defaultNovel = [
+  '第一章：异世界职,
+  '',
+  '林平之睁开眼睛，发现自己坐在一个陌生的办公桌前,
+  '电脑屏幕上显示着：欢迎来到异世界职场系统，您的新身份是：中级程序员',
+  '',
+  '"这是什么情.."林平之喃喃自语,
+  '',
+  '一个半透明的系统面板浮现在眼前,
+  '【姓名】林平之',
+  '【职位】中级程序员',
+  '【技能】编程 Lv.3 | 沟通 Lv.2 | 摸鱼 Lv.MAX',
+  '【任务】完成今日代码提交（0/3?,
+  '',
+  '第二章：系统规则',
+  '',
+  '系统声音在脑海中响起,
+  '"欢迎来到异世界职场。在这里，你需要完成各种工作任务来提升等级',
+  '"警告：如果连续三天未完成KPI，将会被辞退并返回原世界',
+  '',
+  '林平之心里一沉。什么？还要KPI?,
+  '',
+  '不过，系统补充道：好消息是，您拥有独特的技能——摸鱼。在适当的时机摸鱼，可以恢复体力值',
+  '',
+  '林平之眼睛一亮。这个技能，他在原世界已经是宗师级别..',
+  '',
+  '第三章：第一次任,
+  '',
+  '产品经理走过来，放下一份需求文档,
+  '"小林，这个需求今天下班前上线，没问题吧？"',
+  '',
+  '林平之看了看需求——整整二十页，功能复杂到离谱,
+  '',
+  '他深吸一口气，打开了系统面板,
+  '',
+  '"系统，有没有什么技能可以应对这种情况？"',
+  '',
+  '"检测到紧急任务。推荐技能：【反向排期】——科学地拆解任务，植入缓冲时间',
+  '',
+  '林平之点击了使用,
+  '',
+  '下一秒，他对产品经理露出了职业微笑：',
+  '"这个需求涉及多个模块，我需要和技术Leader评估一下工作量，明天给您详细的排期方案',
+  '',
+  '产品经理满意地点了点头，离开了,
+  '',
+  '【系统提示】成功化解紧急需求！经验+50，摸鱼技能熟练度+10?,
+];
+
+// 视频字幕
+const videoSubs = [
+  '第一集：异世界职场系,
+  '林平之醒来发现自己在一个陌生的办公室里',
+  '面前出现了一个半透明的系统面,
+  '他的新身份是：中级程序员',
+  '',
+  '第二集：KPI的威,
+  '系统提示：连续三天未完成KPI将被辞退',
+  '林平之感到了巨大的压,
+  '但他发现自己拥有满级摸鱼技..',
+  '',
+  '第三集：产品经理来袭',
+  '一个看似紧急的需求被扔到了他的桌,
+  '林平之深吸一口气，打开了系统面,
+  '【反向排期】技能发动！',
+  '',
+  '第四集：职场中庸之道',
+  '林平之逐渐领悟了异世界职场的生存法,
+  '既不过度表现，也不消极怠工',
+  '这就是——差不多得了,
+  '',
+  '第五集：系统升级',
+  '经过一个月的努力，林平之升到了高级程序,
+  '系统解锁了新的技能树,
+  '【黄金中庸秤】【标准模板库】【防御工事..',
+  '',
+  '最终集：返回现,
+  '林平之终于攒够了返回现实世界的积,
+  '在他离开的那天，系统最后提示：',
+  '"记住：差不多得了，才是职场最高境界',
+];
+let videoSubIndex = 0;
+let videoTimer = null;
+
+// ============================
+// 初始
+// ============================
+document.addEventListener('DOMContentLoaded', () => {
+  buildArticles();
+  renderArticle(0);
+  novelLines = [...defaultNovel];
+  showHint('💡 数英伪装模式已启动。按N 看小说，V 看剧');
+});
+
+// ============================
+// 构建文章列表
+// ============================
+function buildArticles() {
+  const container = document.getElementById('articleList');
+  container.innerHTML = '';
+  articlesData.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'article-item' + (i === 0 ? ' active' : '');
+    div.onclick = () => renderArticle(i);
+    div.innerHTML = `
+      <div class="thumb">${['📄','🎧','📊','🗣?,'💼','🎨','😴','💪'][i]}</div>
+      <div class="info">
+        <div class="title">${a.title}</div>
+        <div class="meta">${a.time}${a.hasAudio ? ' · 🔊' : ''}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ============================
+// 渲染文章
+// ============================
+function renderArticle(index) {
+  currentArticle = index;
+  document.querySelectorAll('.article-item').forEach((el, i) => {
+    el.classList.toggle('active', i === index);
+  });
+  const content = articleContents[index] || articleContents[0];
+  document.getElementById('articleContent').innerHTML = content;
+}
+
+// ============================
+// 小说模式
+// ============================
+function toggleNovel() {
+  if (isVideoMode) toggleVideo();
+
+  isNovelMode = !isNovelMode;
+  const overlay = document.getElementById('novelOverlay');
+
+  if (isNovelMode) {
+    overlay.classList.add('active');
+    renderNovel();
+    showHint('📖 小说模式已开启。按翻页，ESC 关闭');
+  } else {
+    overlay.classList.remove('active');
+    showHint('📙 已退出小说模);
+  }
+}
+
+function renderNovel() {
+  const container = document.getElementById('novelContent');
+  container.innerHTML = '';
+  const start = Math.max(0, novelIndex - 8);
+  const end = Math.min(novelLines.length, novelIndex + 20);
+
+  for (let i = start; i < end; i++) {
+    const div = document.createElement('div');
+    div.className = 'novel-line' + (i === novelIndex ? ' current' : '');
+    div.textContent = novelLines[i] || '　';
+    container.appendChild(div);
+  }
+
+  container.scrollTop = (novelIndex - start - 4) * 35;
+}
+
+function novelNext() {
+  if (!isNovelMode) return;
+  novelIndex = Math.min(novelLines.length - 1, novelIndex + 1);
+  renderNovel();
+}
+
+function novelPrev() {
+  if (!isNovelMode) return;
+  novelIndex = Math.max(0, novelIndex - 1);
+  renderNovel();
+}
+
+// ============================
+// 看剧模式
+// ============================
+function toggleVideo() {
+  if (isNovelMode) toggleNovel();
+
+  isVideoMode = !isVideoMode;
+  const float = document.getElementById('videoFloat');
+
+  if (isVideoMode) {
+    float.classList.add('active');
+    videoSubIndex = 0;
+    updateVideoSub();
+    startVideoTimer();
+    showHint('🎬 看剧模式已开启。右下角悬浮播放，ESC 关闭');
+  } else {
+    float.classList.remove('active');
+    clearInterval(videoTimer);
+    showHint('🎬 已退出看剧模);
+  }
+}
+
+function updateVideoSub() {
+  const el = document.getElementById('videoSubtitle');
+  if (el && videoSubs[videoSubIndex]) {
+    el.textContent = videoSubs[videoSubIndex];
+  }
+  const prog = document.getElementById('videoProgress');
+  if (prog) prog.style.width = ((videoSubIndex / videoSubs.length) * 100) + '%';
+}
+
+function startVideoTimer() {
+  clearInterval(videoTimer);
+  videoTimer = setInterval(() => {
+    if (!isVideoMode) { clearInterval(videoTimer); return; }
+    videoSubIndex = (videoSubIndex + 1) % videoSubs.length;
+    updateVideoSub();
+  }, 3500);
+}
+
+// ============================
+// 加载小说文件
+// ============================
+function loadNovelFile() {
+  Disguise.pickAndReadFile({
+    accept: '.txt,.md,.epub',
+    onLoaded: (filename, lines) => {
+      novelLines = lines;loadNovelFile
+    }
+  });
+}
+    reader.readAsText(file, 'UTF-8');
+  };
+  input.click();
+}
+
+// ============================
+// 右键菜单
+// ============================
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  const menu = document.getElementById('contextMenu');
+  menu.style.top = e.clientY + 'px';
+  menu.style.left = e.clientX + 'px';
+  menu.classList.add('active');
+});
+document.addEventListener('click', () => closeContextMenu());
+
+function closeContextMenu() {
+  document.getElementById('contextMenu').classList.remove('active');
+}
+
+// ============================
+// 快捷键面板
+// ============================
+function toggleShortcuts() {
+  document.getElementById('shortcutsPanel').classList.toggle('active');
+}
+
+// ============================
+// 提示
+// ============================
+function showHint(text) {
+  const hint = document.getElementById('hint');
+  hint.textContent = text;
+  hint.classList.add('show');
+  setTimeout(() => hint.classList.remove('show'), 2500);
+}
+
+// ============================
+// 全局键盘控制
+// ============================
+document.addEventListener('keydown', (e) => {
+  // 如果焦点在搜索框
+  if (document.activeElement.tagName === 'INPUT') {
+    if (e.key === 'Escape') document.activeElement.blur();
+    return;
+  }
+
+  if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    toggleNovel();
+  }
+  if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    toggleVideo();
+  }
+  if (e.key === 'ArrowDown' && isNovelMode) {
+    e.preventDefault();
+    novelNext();
+  }
+  if (e.key === 'ArrowUp' && isNovelMode) {
+    e.preventDefault();
+    novelPrev();
+  }
+  if (e.key === 'Escape') {
+    if (isNovelMode) { toggleNovel(); return; }
+    if (isVideoMode) { toggleVideo(); return; }
+    if (document.getElementById('shortcutsPanel').classList.contains('active')) {
+      toggleShortcuts(); return;
+    }
+  }
+  if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.shiftKey) {
+    showHint('🔇 已静音（模拟）);
+  }
+  if (e.ctrlKey && (e.key === 'b' || e.key === 'B')) {
+    e.preventDefault();
+    document.body.style.filter = document.body.style.filter ? '' : 'blur(20px)';
+    showHint(document.body.style.filter ? '🌫?雾化已开 : '🌤?雾化已关闭);
+  }
+});
+</script>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../components/header.js';
+    import { renderFooter } from '../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

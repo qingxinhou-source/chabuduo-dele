@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="../modules/disguise-common.js"></script>
+<script type="module" src="../modules/unlock-guard.js" data-redirect="../white-paper.html"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有道词典 - 英语学习好帮</title>
+<style>
+/* ========= 全局 ========= */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#F5F7FA; height:100vh; overflow:hidden; font-size:14px; }
+
+/* ========= 顶部导航 ========= */
+.youdao-nav { height:56px; background:linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%); display:flex; align-items:center; padding:0 24px; color:white; -webkit-app-region:drag; user-select:none; }
+.youdao-nav .logo { font-size:20px; font-weight:700; letter-spacing:1px; -webkit-app-region:no-drag; cursor:pointer; }
+.youdao-nav .search-bar { margin-left:32px; flex:1; max-width:600px; -webkit-app-region:no-drag; }
+.youdao-nav .search-bar input { width:100%; height:36px; border:none; border-radius:18px; padding:0 20px 0 44px; font-size:14px; outline:none; background:rgba(255,255,255,0.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 16px center no-repeat; }
+.youdao-nav .nav-right { margin-left:auto; display:flex; gap:16px; align-items:center; -webkit-app-region:no-drag; }
+.youdao-nav .nav-btn { cursor:pointer; font-size:13px; opacity:0.9; transition:opacity 0.15s; }
+.youdao-nav .nav-btn:hover { opacity:1; }
+
+/* ========= 主内容========= */
+.main-wrap { display:flex; height:calc(100vh - 56px); }
+
+/* ========= 左侧栏========= */
+.sidebar { width:220px; background:white; border-right:1px solid #E8E8E8; display:flex; flex-direction:column; flex-shrink:0; }
+.sidebar-section { padding:16px 0 8px; border-bottom:1px solid #F0F0F0; }
+.sidebar-title { font-size:11px; color:#999; padding:0 20px 8px; text-transform:uppercase; letter-spacing:1px; }
+.sidebar-item { display:flex; align-items:center; gap:10px; padding:9px 20px; font-size:13px; color:#555; cursor:pointer; transition:background 0.1s; }
+.sidebar-item:hover { background:#F5F7FA; }
+.sidebar-item.active { background:#EBF5FE; color:#4FACFE; font-weight:500; }
+.sidebar-item .icon { font-size:16px; width:20px; text-align:center; }
+
+/* ========= 查词结果区========= */
+.content { flex:1; overflow-y:auto; padding:32px 40px; }
+.word-header { display:flex; align-items:baseline; gap:16px; margin-bottom:20px; }
+.word-title { font-size:36px; font-weight:700; color:#2C3E50; }
+.word-phonetic { font-size:15px; color:#888; }
+.word-audio { width:32px; height:32px; border-radius:50%; background:#4FACFE; display:flex; align-items:center; justify-content:center; cursor:pointer; color:white; font-size:14px; border:none; transition:transform 0.15s; }
+.word-audio:hover { transform:scale(1.1); }
+
+/* 释义区块 */
+.meaning-block { background:white; border-radius:12px; padding:20px 24px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+.meaning-type { font-size:12px; color:#4FACFE; font-weight:600; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+.meaning-item { padding:6px 0; font-size:15px; color:#333; line-height:1.7; display:flex; gap:12px; }
+.meaning-item .pos { color:#999; font-size:13px; min-width:32px; }
+.meaning-item .def { flex:1; }
+
+/* 例句 */
+.example-block { background:white; border-radius:12px; padding:20px 24px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+.example-item { padding:12px 0; border-bottom:1px solid #F5F5F5; }
+.example-item:last-child { border-bottom:none; }
+.example-en { font-size:14px; color:#2C3E50; line-height:1.7; margin-bottom:4px; }
+.example-cn { font-size:13px; color:#888; line-height:1.7; }
+.example-src { font-size:11px; color:#BBB; margin-top:4px; }
+
+/* 同义*/
+.synonym-block { background:white; border-radius:12px; padding:20px 24px; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+.synonym-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.synonym-tag { padding:5px 14px; background:#F0F7FF; color:#4FACFE; border-radius:16px; font-size:13px; cursor:pointer; transition:background 0.15s; }
+.synonym-tag:hover { background:#D6EBFE; }
+
+/* ========= 小说模式覆盖层========= */
+.novel-overlay { position:fixed; top:56px; left:220px; right:0; bottom:0; background:rgba(255,255,255,0.97); z-index:9999; display:none; overflow-y:auto; padding:40px 60px; font-size:15px; line-height:2.2; color:#2C3E50; }
+.novel-overlay.active { display:block; }
+.novel-line { padding:3px 0; border-bottom:1px solid transparent; transition:background 0.1s; }
+.novel-line:hover { background:#F5F9FF; }
+.novel-line.current { background:#EBF5FE; font-weight:500; border-radius:4px; }
+
+/* ========= 看剧悬浮窗========= */
+.video-float { position:fixed; bottom:20px; right:20px; width:380px; height:240px; background:#111; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); z-index:10000; display:none; overflow:hidden; }
+.video-float.active { display:block; }
+.video-float .bar { height:30px; background:#1A1A1A; display:flex; align-items:center; justify-content:space-between; padding:0 12px; color:#CCC; font-size:12px; cursor:move; }
+.video-float .bar .btns { display:flex; gap:0; }
+.video-float .bar .btn { width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#999; font-size:13px; }
+.video-float .bar .btn:hover { background:rgba(255,255,255,0.1); }
+.video-float .screen { width:100%; height:calc(100% - 30px); display:flex; align-items:center; justify-content:center; position:relative; }
+.video-float .screen .play-icon { font-size:52px; opacity:0.25; color:white; }
+.video-float .screen .subtitle { position:absolute; bottom:12px; left:0; right:0; text-align:center; color:white; font-size:13px; padding:6px 12px; background:rgba(0,0,0,0.45); }
+.video-float .progress { position:absolute; bottom:0; left:0; right:0; height:3px; background:#333; }
+.video-float .progress-fill { height:100%; background:#4FACFE; width:25%; transition:width 0.3s; }
+
+/* ========= 提示 ========= */
+.hint { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#333; color:white; padding:10px 24px; border-radius:6px; font-size:13px; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:100001; white-space:nowrap; }
+.hint.show { opacity:1; }
+
+/* ========= 快捷键面板========= */
+.shortcuts-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:28px; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.18); z-index:100002; display:none; min-width:400px; }
+.shortcuts-panel.active { display:block; }
+.shortcuts-panel h3 { margin-bottom:20px; font-size:17px; color:#2C3E50; }
+.shortcut-row { display:flex; align-items:center; gap:16px; padding:8px 0; font-size:13px; color:#555; border-bottom:1px solid #F0F0F0; }
+.shortcut-row:last-child { border-bottom:none; }
+.shortcut-row kbd { background:#F0F0F0; padding:4px 12px; border-radius:4px; font-size:12px; min-width:140px; display:inline-block; text-align:center; border:1px solid #DDD; font-family:inherit; }
+.shortcuts-panel .close-btn { margin-top:20px; padding:10px 0; background:#4FACFE; color:white; border:none; border-radius:8px; cursor:pointer; width:100%; font-size:14px; font-weight:500; }
+.shortcuts-panel .close-btn:hover { background:#3D9BED; }
+
+/* ========= 右键菜单 ========= */
+.context-menu { position:fixed; background:white; border:1px solid #E0E0E0; box-shadow:0 4px 16px rgba(0,0,0,0.1); z-index:100003; padding:4px 0; min-width:170px; display:none; border-radius:6px; }
+.context-menu.active { display:block; }
+.context-menu-item { padding:8px 20px; font-size:13px; color:#333; cursor:pointer; }
+.context-menu-item:hover { background:#F0F7FF; }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="youdao-nav">
+  <div class="logo" onclick="toggleShortcuts()">有道词典</div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="输入单词或短语，?Enter 查词..." onkeydown="if(event.key==='Enter') searchWord()">
+  </div>
+  <div class="nav-right">
+    <span class="nav-btn">登录</span>
+    <span class="nav-btn">会员</span>
+    <span class="nav-btn" onclick="toggleShortcuts()">⚙️</span>
+  </div>
+</div>
+
+<!-- 主内容-->
+<div class="main-wrap">
+
+  <!-- 左侧栏-->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">功能</div>
+      <div class="sidebar-item active"><span class="icon">📖</span>查词</div>
+      <div class="sidebar-item"><span class="icon">📝</span>背单/div>
+      <div class="sidebar-item"><span class="icon">📄</span>文档翻译</div>
+      <div class="sidebar-item"><span class="icon">🎧</span>听力练习</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">我的</div>
+      <div class="sidebar-item"><span class="icon">📋</span>生词/div>
+      <div class="sidebar-item"><span class="icon">📊</span>学习报告</div>
+      <div class="sidebar-item"><span class="icon">?/span>收藏</div>
+    </div>
+  </div>
+
+  <!-- 查词结果区-->
+  <div class="content" id="contentArea">
+
+    <!-- 单词头部 -->
+    <div class="word-header">
+      <div class="word-title" id="wordTitle">serendipity</div>
+      <div class="word-phonetic">/ˌserənˈdipətē/</div>
+      <button class="word-audio" title="发音">🔊</button>
+    </div>
+
+    <!-- 释义 -->
+    <div class="meaning-block">
+      <div class="meaning-type">n. 名词</div>
+      <div class="meaning-item">
+        <span class="pos">n.</span>
+        <span class="def">机缘巧合；意外发现美好事物的能力</span>
+      </div>
+      <div class="meaning-item">
+        <span class="pos">n.</span>
+        <span class="def">（不期而遇的）幸运；阴差阳错的好运</span>
+      </div>
+    </div>
+
+    <!-- 例句 -->
+    <div class="example-block">
+      <div class="meaning-type">例句</div>
+      <div class="example-item">
+        <div class="example-en">It was pure <b>serendipity</b> that led her to this amazing job.</div>
+        <div class="example-cn">完全是机缘巧合，让她得到了这份很棒的工作/div>
+        <div class="example-src">?来自有道词典例句/div>
+      </div>
+      <div class="example-item">
+        <div class="example-en">The discovery of penicillin was a case of <b>serendipity</b>.</div>
+        <div class="example-cn">青霉素的发现是一个意外之喜/div>
+        <div class="example-src">?来自有道词典例句/div>
+      </div>
+    </div>
+
+    <!-- 同义词-->
+    <div class="synonym-block">
+      <div class="meaning-type">相关词汇</div>
+      <div class="synonym-tags">
+        <span class="synonym-tag">chance</span>
+        <span class="synonym-tag">fortuity</span>
+        <span class="synonym-tag">luck</span>
+        <span class="synonym-tag">accident</span>
+        <span class="synonym-tag">fluke</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 小说模式覆盖层-->
+<div class="novel-overlay" id="novelOverlay" onclick="if(event.target===this) toggleNovel()">
+  <div id="novelContent"></div>
+</div>
+
+<!-- 看剧悬浮窗-->
+<div class="video-float" id="videoFloat">
+  <div class="bar">
+    <span>🎬 有道·双语字幕剧场</span>
+    <div class="btns">
+      <div class="btn" onclick="toggleVideo()">?/div>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="play-icon">?/div>
+    <div class="subtitle" id="videoSubtitle">正在加载视频...</div>
+    <div class="progress"><div class="progress-fill" id="videoProgress"></div></div>
+  </div>
+</div>
+
+<!-- 右键菜单 -->
+<div class="context-menu" id="contextMenu">
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFile()">📖 加载小说文件</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮/div>
+</div>
+
+<!-- 提示 -->
+<div class="hint" id="hint"></div>
+
+<!-- 快捷键面板-->
+<div class="shortcuts-panel" id="shortcutsPanel">
+  <h3>⌨️ 有道词典快捷/h3>
+  <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖查词区阅读/span></div>
+  <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮/span></div>
+  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页</span></div>
+  <div class="shortcut-row"><kbd>Enter</kbd> <span>查词</span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板</span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
+  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
+</div>
+
+<script>
+// ============================
+// 全局状态
+// ============================
+let isNovelMode = false;
+let isVideoMode = false;
+let novelLines = [];
+let novelIndex = 0;
+
+// 默认小说内容
+const defaultNovel = [
+  'Chapter 1 The Unexpected Letter',
+  '',
+  'The morning post arrived at ten o\'clock, as it did every day.',
+  'Elizabeth Bennet was sitting by the window, reading a letter from her sister Jane,',
+  'when the door opened and the housekeeper entered with a surprise.',
+  '',
+  '"A letter for you, Miss Bennet," the housekeeper said,',
+  'placing a finely sealed envelope on the small table.',
+  '',
+  'Elizabeth looked up, surprised. "For me? From whom?"',
+  '',
+  '"The crest is unfamiliar, Miss. The messenger waited for a reply."',
+  '',
+  'She broke the seal with trembling fingers.',
+  'The handwriting was elegant but urgent.',
+  '',
+  '"Dear Miss Bennet," it began,',
+  '"I write to you in the utmost haste, for circumstances have arisen..."',
+  '',
+  'Chapter 2 A Walk in the Woods',
+  '',
+  'The following afternoon, Elizabeth went for her usual walk in the woods behind Longbourn.',
+  'The air was crisp, the kind that made one\'s cheeks pink and one\'s spirits rise.',
+  '',
+  'She had not walked far when she saw a figure approaching along the path.',
+  'At first she thought it was Mr. Darcy, but as the figure drew nearer,',
+  'she realized with relief that it was only Mr. Bingley.',
+  '',
+  '"Miss Bennet!" he called out, with his usual cheerful smile.',
+  '"What a pleasant surprise! I was just thinking of calling at your house."',
+  '',
+  '"Mr. Bingley," she replied, curtsying. "The woods are open to all, I believe."',
+  '',
+  'He laughed. "Touché, Miss Bennet. May I walk with you?"',
+  '',
+  '"If you wish. Though I walk rather fast, and I warn you—I often prefer my own thoughts to conversation."',
+  '',
+  '"Then I shall be quiet," he said, falling into step beside her.',
+  'But he was not quiet for long.',
+  '',
+  'Chapter 3 An Uninvited Guest',
+  '',
+  'That evening, the Bennets had an unexpected visitor.',
+  'The sound of a carriage drew up the gravel drive,',
+  'and a moment later, the drawing room door burst open.',
+  '',
+  '"Lydia!!"',
+  '',
+  'Elizabeth sprang up from her chair. It was indeed her youngest sister,',
+  'flushed with excitement, carrying a small travel bag,',
+  'and—most surprisingly—accompanied by a young officer in a smart red coat.',
+  '',
+  '"Oh, Lizzy, you\'ll never guess!" Lydia cried, rushing into the room.',
+  '"I\'ve been invited to Brighton! Mrs. Forster says I may come and stay with her for the summer!"',
+  '',
+  'Mrs. Bennet clasped her hands in delight.',
+  '"Brighton! How wonderful! And who is this handsome gentleman?"',
+  '',
+  'The officer bowed. "Wickham, Madam. A pleasure to make your acquaintance."',
+  '',
+  'Elizabeth felt a sudden chill.',
+  'She had heard that name before.',
+];
+
+// 视频字幕
+const videoSubs = [
+  '第一集：意外的来,
+  '伊丽莎白·班纳特坐在窗边读着姐姐简的来,
+  '突然，管家走了进来，手里拿着一个精美的信封',
+  '"班纳特小姐，有您的信"',
+  '',
+  '第二集：林中漫步',
+  '第二天下午，伊丽莎白像往常一样去屋后的树林散,
+  '空气清新，让人精神振,
+  '她没走多远，就看到路上有人影走来',
+  '',
+  '第三集：不速之,
+  '那天晚上，班纳特家来了位意外访客',
+  '一辆马车的声音在碎石车道上响起',
+  '片刻之后，客厅的门突然被推开,
+  '',
+  '第四集：布莱顿之,
+  '丽迪雅兴奋地冲进房间',
+  '"我要去布莱顿了！福斯特太太说我可以和她一起过夏天',
+  '',
+  '第五集：真相浮现',
+  '伊丽莎白读完那封信，手在颤抖',
+  '达西先生写道：请允许我解释..."',
+  '她突然意识到，自己对他的所有判断都是错,
+];
+let videoSubIndex = 0;
+let videoTimer = null;
+
+// ============================
+// 初始
+// ============================
+document.addEventListener('DOMContentLoaded', () => {
+  novelLines = [...defaultNovel];
+  showHint('💡 有道词典伪装模式已启动。按N 看小说，V 看剧');
+});
+
+// ============================
+// 查词
+// ============================
+function searchWord() {
+  const input = document.getElementById('searchInput');
+  const word = input.value.trim();
+  if (!word) return;
+  document.getElementById('wordTitle').textContent = word;
+  showHint('🔍 已查询：? + word + '?);
+}
+
+// ============================
+// 小说模式
+// ============================
+function toggleNovel() {
+  if (isVideoMode) toggleVideo();
+  
+  isNovelMode = !isNovelMode;
+  const overlay = document.getElementById('novelOverlay');
+  
+  if (isNovelMode) {
+    overlay.classList.add('active');
+    renderNovel();
+    showHint('📖 小说模式已开启。按翻页，ESC 关闭');
+  } else {
+    overlay.classList.remove('active');
+    showHint('📙 已退出小说模);
+  }
+}
+
+function renderNovel() {
+  const container = document.getElementById('novelContent');
+  container.innerHTML = '';
+  const start = Math.max(0, novelIndex - 8);
+  const end = Math.min(novelLines.length, novelIndex + 20);
+  
+  for (let i = start; i < end; i++) {
+    const div = document.createElement('div');
+    div.className = 'novel-line' + (i === novelIndex ? ' current' : '');
+    div.textContent = novelLines[i] || '　';
+    container.appendChild(div);
+  }
+  
+  container.scrollTop = (novelIndex - start - 4) * 35;
+}
+
+function novelNext() {
+  if (!isNovelMode) return;
+  novelIndex = Math.min(novelLines.length - 1, novelIndex + 1);
+  renderNovel();
+}
+
+function novelPrev() {
+  if (!isNovelMode) return;
+  novelIndex = Math.max(0, novelIndex - 1);
+  renderNovel();
+}
+
+// ============================
+// 看剧模式
+// ============================
+function toggleVideo() {
+  if (isNovelMode) toggleNovel();
+  
+  isVideoMode = !isVideoMode;
+  const float = document.getElementById('videoFloat');
+  
+  if (isVideoMode) {
+    float.classList.add('active');
+    videoSubIndex = 0;
+    updateVideoSub();
+    startVideoTimer();
+    showHint('🎬 看剧模式已开启。ESC 关闭');
+  } else {
+    float.classList.remove('active');
+    clearInterval(videoTimer);
+    showHint('🎬 已退出看剧模);
+  }
+}
+
+function updateVideoSub() {
+  const el = document.getElementById('videoSubtitle');
+  if (el && videoSubs[videoSubIndex]) {
+    el.textContent = videoSubs[videoSubIndex];
+  }
+  const prog = document.getElementById('videoProgress');
+  if (prog) prog.style.width = ((videoSubIndex / videoSubs.length) * 100) + '%';
+}
+
+function startVideoTimer() {
+  clearInterval(videoTimer);
+  videoTimer = setInterval(() => {
+    if (!isVideoMode) { clearInterval(videoTimer); return; }
+    videoSubIndex = (videoSubIndex + 1) % videoSubs.length;
+    updateVideoSub();
+  }, 3000);
+}
+
+// ============================
+// 加载小说文件
+// ============================
+function loadNovelFile() {
+  Disguise.pickAndReadFile({
+    accept: '.txt,.md,.epub',
+    onLoaded: (filename, lines) => {
+      novelLines = lines;loadNovelFile
+    }
+  });
+}
+    reader.readAsText(file, 'UTF-8');
+  };
+  input.click();
+}
+
+// ============================
+// 右键菜单
+// ============================
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  const menu = document.getElementById('contextMenu');
+  menu.style.top = e.clientY + 'px';
+  menu.style.left = e.clientX + 'px';
+  menu.classList.add('active');
+});
+document.addEventListener('click', () => closeContextMenu());
+
+function closeContextMenu() {
+  document.getElementById('contextMenu').classList.remove('active');
+}
+
+// ============================
+// 快捷键面板
+// ============================
+function toggleShortcuts() {
+  document.getElementById('shortcutsPanel').classList.toggle('active');
+}
+
+// ============================
+// 提示
+// ============================
+function showHint(text) {
+  const hint = document.getElementById('hint');
+  hint.textContent = text;
+  hint.classList.add('show');
+  setTimeout(() => hint.classList.remove('show'), 2500);
+}
+
+// ============================
+// 全局键盘控制
+// ============================
+document.addEventListener('keydown', (e) => {
+  // 如果焦点在搜索框
+  if (document.activeElement.id === 'searchInput') {
+    if (e.key === 'Escape') document.activeElement.blur();
+    return;
+  }
+
+  if (e.key === 'n' || e.key === 'N') {
+    if (!e.ctrlKey && !e.shiftKey) { e.preventDefault(); toggleNovel(); }
+  }
+  if (e.key === 'v' || e.key === 'V') {
+    if (!e.ctrlKey && !e.shiftKey) { e.preventDefault(); toggleVideo(); }
+  }
+  if (e.key === 'ArrowDown') {
+    if (isNovelMode) { e.preventDefault(); novelNext(); }
+  }
+  if (e.key === 'ArrowUp') {
+    if (isNovelMode) { e.preventDefault(); novelPrev(); }
+  }
+  if (e.key === 'Escape') {
+    if (isNovelMode) { toggleNovel(); return; }
+    if (isVideoMode) { toggleVideo(); return; }
+    if (document.getElementById('shortcutsPanel').classList.contains('active')) {
+      toggleShortcuts(); return;
+    }
+  }
+  if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.shiftKey) {
+    showHint('🔇 已静音（模拟）);
+  }
+  if (e.ctrlKey && (e.key === 'b' || e.key === 'B')) {
+    e.preventDefault();
+    document.body.style.filter = document.body.style.filter ? '' : 'blur(20px)';
+    showHint(document.body.style.filter ? '🌫?雾化已开 : '🌤?雾化已关闭);
+  }
+});
+</script>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../components/header.js';
+    import { renderFooter } from '../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>

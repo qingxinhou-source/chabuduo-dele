@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<script type="module" src="../../modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文本"去锋芒"润色器 - 差不多得了</title>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+  <!-- 头部导航 -->
+  <div id="app-header"></div>
+
+  <!-- 主内?-->
+  <main class="container" style="padding-top: var(--space-2xl);">
+    <!-- 返回按钮 -->
+    <a href="../../index.html#tools" class="btn btn-ghost" style="margin-bottom: var(--space-lg);">
+      ?返回工具
+    </a>
+
+    <!-- 标标题-->
+    <div class="section" style="text-align: center;">
+      <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--space-sm);">
+        ?文本"去锋润色
+      </h1>
+      <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
+        将主观、激进或过于敷衍的职场文本，转换为客观、中立、不邀功、不背锅的规范公?
+      </p>
+    </div>
+
+    <!-- 功能选择 -->
+    <div class="flex justify-center gap-md" style="margin-bottom: var(--space-2xl);">
+      <button class="btn btn-primary" id="btnMode1" onclick="switchMode('report')">
+        📝 周报/总结中庸
+      </button>
+      <button class="btn btn-secondary" id="btnMode2" onclick="switchMode('review')">
+        💬 Review意见温和?
+      </button>
+    </div>
+
+    <!-- 主功能区 -->
+    <div class="grid grid-2" style="gap: var(--space-xl);">
+      <!-- 输入?-->
+      <div class="card">
+        <h3 style="margin-bottom: var(--space-md);">📥 输入文本</h3>
+        <textarea 
+          class="input textarea" 
+          id="inputText"
+          placeholder="在此输入需要润色的文本...（支?000字以内）"
+          maxlength="2000"
+          style="min-height: 300px;"
+        ></textarea>
+        <div class="flex justify-between" style="margin-top: var(--space-sm);">
+          <span class="text-hint" id="charCount">0 / 2000</span>
+          <button class="btn btn-ghost btn-sm" onclick="clearInput()">清空</button>
+        </div>
+      </div>
+
+      <!-- 输出?-->
+      <div class="card">
+        <h3 style="margin-bottom: var(--space-md);">📤 润色结果</h3>
+        <div 
+          id="outputArea"
+          style="
+            min-height: 300px;
+            padding: var(--space-md);
+            background: var(--color-off-white);
+            border-radius: var(--radius-md);
+            line-height: var(--line-height-relaxed);
+            color: var(--color-text-secondary);
+          "
+        >
+          <span class="text-hint">润色结果将显示在这里...</span>
+        </div>
+        <div class="flex gap-sm" style="margin-top: var(--space-md);">
+          <button class="btn btn-primary" onclick="polishText()">?开始润/button>
+          <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 示例提示 -->
+    <div class="card" style="margin-top: var(--space-2xl); background: var(--color-off-white);">
+      <h4 style="margin-bottom: var(--space-md);">💡 示例</h4>
+      <div class="grid grid-2 gap-md">
+        <div>
+          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色前：</p>
+          <div class="card" style="padding: var(--space-md); font-size: var(--font-size-sm); cursor: pointer;" onclick="loadExample(1)">
+            这周我做了登录功能和用户管理，还修了好几个bug，工作量大但都完成了?
+          </div>
+        </div>
+        <div>
+          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色后：</p>
+          <div class="card" style="padding: var(--space-md); font-size: var(--font-size-sm); color: var(--color-text-hint);">
+            本周按计划完成了用户登录模块开发与用户管理体系搭建，并对系统既有问题进行了修复优化，各项任务均在预定周期内交付?
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <div id="app-footer"></div>
+
+  <script>
+    // ============================
+    // 模式切换
+    // ============================
+    let currentMode = 'report';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const btn1 = document.getElementById('btnMode1');
+      const btn2 = document.getElementById('btnMode2');
+      
+      if (mode === 'report') {
+        btn1.className = 'btn btn-primary';
+        btn2.className = 'btn btn-secondary';
+        document.getElementById('inputText').placeholder = '输入周报/总结内容...';
+      } else {
+        btn1.className = 'btn btn-secondary';
+        btn2.className = 'btn btn-primary';
+        document.getElementById('inputText').placeholder = '输入Code Review意见...';
+      }
+    }
+
+    // ============================
+    // 字数统计
+    // ============================
+    const inputText = document.getElementById('inputText');
+    const charCount = document.getElementById('charCount');
+
+    inputText.addEventListener('input', () => {
+      const count = inputText.value.length;
+      charCount.textContent = `${count} / 2000`;
+    });
+
+    // ============================
+    // 清空输入
+    // ============================
+    function clearInput() {
+      inputText.value = '';
+      charCount.textContent = '0 / 2000';
+      document.getElementById('outputArea').innerHTML = '<span class="text-hint">润色结果将显示在这里...</span>';
+    }
+
+    // ============================
+    // 润色功能（规则模拟）
+    // ============================
+    function polishText() {
+      const text = inputText.value.trim();
+      if (!text) {
+        alert('请输入需要润色的文本');
+        return;
+      }
+
+      if (text.length > 2000) {
+        alert('输入文本超过2000字限?);
+        return;
+      }
+
+      // 显示加载状态
+      const outputArea = document.getElementById('outputArea');
+      outputArea.innerHTML = '<span class="text-hint">?正在润色..</span>';
+
+      // 模拟处理延迟
+      setTimeout(() => {
+        let result = '';
+        
+        if (currentMode === 'report') {
+          result = polishReport(text);
+        } else {
+          result = polishReview(text);
+        }
+
+        outputArea.innerHTML = result.replace(/\n/g, '<br>');
+        
+        // 显示成功提示
+        if (window.App && App.showNotification) {
+          App.showNotification('?润色完成', 'success');
+        }
+      }, 1000);
+    }
+
+    // 周报润色逻辑
+    function polishReport(text) {
+      // 简化的润色逻辑（实际应调用LLM API?
+      let result = text;
+      
+      // 替换口语化表?
+      const replacements = [
+        [/'?/g, '本人'],
+        [/?g, '完成'],
+        [/?g, '处理'],
+        [/?g, '执行'],
+        [/好了/g, '已完?],
+        [/搞定/g, '已完?],
+        [/看看/g, '评估'],
+        [/改了/g, '优化?],
+        [/修了/g, '修复?],
+        [/写了/g, '开发了'],
+      ];
+
+      replacements.forEach(([pattern, replacement]) => {
+        result = result.replace(pattern, replacement);
+      });
+
+      // 添加规范结尾
+      if (!result.includes('按计) && !result.includes('周期?)) {
+        result += '。各项任务均按预定计划推进，确保在规定周期内高质量交付?;
+      }
+
+      return result;
+    }
+
+    // Review意见润色逻辑
+    function polishReview(text) {
+      let result = text;
+      
+      // 替换激进表?
+      const politeReplacements = [
+        [/垃圾/g, '有优化空间的'],
+        [/不行/g, '有待改进'],
+        [/太差/g, '不够理想'],
+        [/错误/g, '可进一步优?],
+        [/必须/g, '建议'],
+        [/一定要/g, '推荐'],
+        [/'?/g, '该部?],
+        [/不能/g, '可能不适合'],
+      ];
+
+      politeReplacements.forEach(([pattern, replacement]) => {
+        result = result.replace(pattern, replacement);
+      });
+
+      // 添加建设性结?
+      if (!result.includes('建议') && !result.includes('可以考虑')) {
+        result += '。建议考虑进一步优化，以提升代码质量和可维护性?;
+      }
+
+      return result;
+    }
+
+    // ============================
+    // 复制结果
+    // ============================
+    function copyResult() {
+      const outputArea = document.getElementById('outputArea');
+      const text = outputArea.innerText;
+      
+      if (!text || text.includes('润色结果将显示在这里')) {
+        alert('暂无结果可复?);
+        return;
+      }
+
+      navigator.clipboard.writeText(text).then(() => {
+        if (window.App && App.showNotification) {
+          App.showNotification('📋 已复制到剪贴?, 'success');
+        } else {
+          alert('?已复制到剪贴?);
+        }
+      }).catch(() => {
+        alert('复制失败，请手动选择复制');
+      });
+    }
+
+    // ============================
+    // 加载示例
+    // ============================
+    function loadExample(num) {
+      const examples = {
+        1: '这周我做了登录功能和用户管理，还修了好几个bug，工作量大但都完成了?
+      };
+      
+      inputText.value = examples[num] || '';
+      charCount.textContent = `${inputText.value.length} / 2000`;
+    }
+  </script>
+
+  <!-- JavaScript文件 -->
+  <script type="module" src="../../modules/shortcuts.js"></script>
+  <script type="module" src="../../modules/blur-lock.js"></script>
+  <script type="module" src="../../modules/main.js"></script>
+
+  <!-- 组件注入 -->
+  <script type="module">
+    import { renderHeader, initNavigation } from '../../components/header.js';
+    import { renderFooter } from '../../components/footer.js';
+
+    const headerEl = document.getElementById('app-header');
+    if (headerEl) headerEl.outerHTML = renderHeader();
+
+    const footerEl = document.getElementById('app-footer');
+    if (footerEl) footerEl.outerHTML = renderFooter();
+
+    initNavigation();
+  </script>
+</body>
+</html>
