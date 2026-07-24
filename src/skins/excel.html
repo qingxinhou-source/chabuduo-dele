@@ -112,47 +112,47 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
 <!-- 标题栏-->
 <div class="excel-titlebar">
   <div class="titlebar-left">
-    <span style="font-weight:bold; font-size:17px; letter-spacing:-1px;">X</span>
-    <span>Microsoft Excel</span>
-    <span style="opacity:0.75; font-size:12px;">📊 工作簿.xlsx</span>
+    <span style="font-weight:bold; font-size:17px; letter-spacing:-1px;">X></span>
+    <span>Microsoft Excel></span>
+    <span style="opacity:0.75; font-size:12px;">📊 工作簿.xlsx></span>
     <span style="margin-left:10px; font-size:11px; color:rgba(255,255,255,0.7); cursor:pointer;" onclick="toggleShortcuts()">⌨ 自救快捷键/span>
-  </div>
+  ></div>
   <div class="titlebar-right">
-    <div class="titlebar-btn" onclick="minimizeExcel()" title="最小化">─</div>
-    <div class="titlebar-btn" onclick="maximizeExcel()" title="最大化">□</div>
-    <div class="titlebar-btn close" onclick="exitExcel()" title="关闭">×</div>
-  </div>
-</div>
+    <div class="titlebar-btn" onclick="minimizeExcel()" title="最小化">─></div>
+    <div class="titlebar-btn" onclick="maximizeExcel()" title="最大化">□></div>
+    <div class="titlebar-btn close" onclick="exitExcel()" title="关闭">×></div>
+  ></div>
+></div>
 
 <!-- 功能区Ribbon -->
 <div class="ribbon">
   <div class="ribbon-tabs">
     <div class="ribbon-tab active" data-tab="home" onclick="switchRibbonTab(this)">开/div>
-    <div class="ribbon-tab" data-tab="insert" onclick="switchRibbonTab(this)">插入</div>
-    <div class="ribbon-tab" data-tab="page-layout" onclick="switchRibbonTab(this)">页面布局</div>
-    <div class="ribbon-tab" data-tab="formulas" onclick="switchRibbonTab(this)">公式</div>
-    <div class="ribbon-tab" data-tab="data" onclick="switchRibbonTab(this)">数据</div>
-    <div class="ribbon-tab" data-tab="review" onclick="switchRibbonTab(this)">审阅</div>
-    <div class="ribbon-tab" data-tab="view" onclick="switchRibbonTab(this)">视图</div>
-  </div>
+    <div class="ribbon-tab" data-tab="insert" onclick="switchRibbonTab(this)">插入></div>
+    <div class="ribbon-tab" data-tab="page-layout" onclick="switchRibbonTab(this)">页面布局></div>
+    <div class="ribbon-tab" data-tab="formulas" onclick="switchRibbonTab(this)">公式></div>
+    <div class="ribbon-tab" data-tab="data" onclick="switchRibbonTab(this)">数据></div>
+    <div class="ribbon-tab" data-tab="review" onclick="switchRibbonTab(this)">审阅></div>
+    <div class="ribbon-tab" data-tab="view" onclick="switchRibbonTab(this)">视图></div>
+  ></div>
   <div class="ribbon-content" id="ribbonContent">
     <!-- 开始选项卡内容-->
     <div class="ribbon-group">
       <div style="font-size:10px;color:#888;margin-bottom:4px;">剪贴/div>
       <div style="display:flex;gap:2px;">
-        <div class="ribbon-btn" title="粘贴"><div class="ribbon-btn-icon">📋</div><div class="ribbon-btn-label">粘贴</div></div>
-        <div class="ribbon-btn" title="剪切"><div class="ribbon-btn-icon">✂️</div><div class="ribbon-btn-label">剪切</div></div>
-        <div class="ribbon-btn" title="复制"><div class="ribbon-btn-icon">📄</div><div class="ribbon-btn-label">复制</div></div>
+        <div class="ribbon-btn" title="粘贴"><div class="ribbon-btn-icon">📋></div><div class="ribbon-btn-label">粘贴></div>></div>
+        <div class="ribbon-btn" title="剪切"><div class="ribbon-btn-icon">✂️></div><div class="ribbon-btn-label">剪切></div>></div>
+        <div class="ribbon-btn" title="复制"><div class="ribbon-btn-icon">📄></div><div class="ribbon-btn-label">复制></div>></div>
         <div class="ribbon-btn" title="格式"><div class="ribbon-btn-icon">🖌?/div><div class="ribbon-btn-label">格式/div></div>
-      </div>
-    </div>
+      ></div>
+    ></div>
     <div class="ribbon-group">
-      <div style="font-size:10px;color:#888;margin-bottom:4px;">字体</div>
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">字体></div>
       <div style="display:flex;gap:2px;">
-        <div class="ribbon-btn" id="btnBold" onclick="toggleBold()"><div class="ribbon-btn-icon" style="font-weight:bold;">B</div></div>
-        <div class="ribbon-btn" id="btnItalic" onclick="toggleItalic()"><div class="ribbon-btn-icon" style="font-style:italic;">I</div></div>
-        <div class="ribbon-btn" id="btnUnderline" onclick="toggleUnderline()"><div class="ribbon-btn-icon" style="text-decoration:underline;">U</div></div>
-      </div>
+        <div class="ribbon-btn" id="btnBold" onclick="toggleBold()"><div class="ribbon-btn-icon" style="font-weight:bold;">B></div>></div>
+        <div class="ribbon-btn" id="btnItalic" onclick="toggleItalic()"><div class="ribbon-btn-icon" style="font-style:italic;">I></div>></div>
+        <div class="ribbon-btn" id="btnUnderline" onclick="toggleUnderline()"><div class="ribbon-btn-icon" style="text-decoration:underline;">U></div>></div>
+      ></div>
       <div style="display:flex;gap:4px;margin-top:4px;align-items:center;">
         <select style="font-size:11px;padding:2px;width:80px;border:1px solid #CCC;border-radius:2px;" title="字体" onchange="changeFont(this.value)">
           <option>Calibri</option>
@@ -168,48 +168,48 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
           <option>14</option>
           <option>16</option>
         </select>
-      </div>
-    </div>
+      ></div>
+    ></div>
     <div class="ribbon-group">
-      <div style="font-size:10px;color:#888;margin-bottom:4px;">对齐方式</div>
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">对齐方式></div>
       <div style="display:flex;gap:2px;">
-        <div class="ribbon-btn" title="左对齐" onclick="alignLeft()"><div class="ribbon-btn-icon">⬅️</div></div>
-        <div class="ribbon-btn" title="居中" onclick="alignCenter()"><div class="ribbon-btn-icon">↔️</div></div>
-        <div class="ribbon-btn" title="右对齐" onclick="alignRight()"><div class="ribbon-btn-icon">➡️</div></div>
-      </div>
+        <div class="ribbon-btn" title="左对齐" onclick="alignLeft()"><div class="ribbon-btn-icon">⬅️></div>></div>
+        <div class="ribbon-btn" title="居中" onclick="alignCenter()"><div class="ribbon-btn-icon">↔️></div>></div>
+        <div class="ribbon-btn" title="右对齐" onclick="alignRight()"><div class="ribbon-btn-icon">➡️></div>></div>
+      ></div>
       <div style="display:flex;gap:2px;margin-top:4px;">
-        <div class="ribbon-btn" title="上对齐"><div class="ribbon-btn-icon">⬆️</div></div>
-        <div class="ribbon-btn" title="居中"><div class="ribbon-btn-icon">↕️</div></div>
-        <div class="ribbon-btn" title="下对>"><div class="ribbon-btn-icon">⬇️</div></div>
-      </div>
-    </div>
+        <div class="ribbon-btn" title="上对齐"><div class="ribbon-btn-icon">⬆️></div>></div>
+        <div class="ribbon-btn" title="居中"><div class="ribbon-btn-icon">↕️></div>></div>
+        <div class="ribbon-btn" title="下对>"><div class="ribbon-btn-icon">⬇️></div>></div>
+      ></div>
+    ></div>
     <div class="ribbon-group">
-      <div style="font-size:10px;color:#888;margin-bottom:4px;">数字</div>
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">数字></div>
       <div style="display:flex;gap:2px;">
-        <div class="ribbon-btn" title="百分比样 " onclick="applyPercent()"><div class="ribbon-btn-icon">%</div></div>
-        <div class="ribbon-btn" title="千位分隔样式" onclick="applyComma()"><div class="ribbon-btn-icon">,</div></div>
-        <div class="ribbon-btn" title="增加小数 " onclick="increaseDecimals()"><div class="ribbon-btn-icon">.0</div></div>
-        <div class="ribbon-btn" title="减少小数 " onclick="decreaseDecimals()"><div class="ribbon-btn-icon">.00</div></div>
-      </div>
-    </div>
+        <div class="ribbon-btn" title="百分比样 " onclick="applyPercent()"><div class="ribbon-btn-icon">%></div>></div>
+        <div class="ribbon-btn" title="千位分隔样式" onclick="applyComma()"><div class="ribbon-btn-icon">,></div>></div>
+        <div class="ribbon-btn" title="增加小数 " onclick="increaseDecimals()"><div class="ribbon-btn-icon">.0></div>></div>
+        <div class="ribbon-btn" title="减少小数 " onclick="decreaseDecimals()"><div class="ribbon-btn-icon">.00></div>></div>
+      ></div>
+    ></div>
     <div class="ribbon-group">
-      <div style="font-size:10px;color:#888;margin-bottom:4px;">样式</div>
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">样式></div>
       <div style="display:flex;gap:2px;">
-        <div class="ribbon-btn" title="条件格式" onclick="showHint('💡 条件格式功能（模拟）')"><div class="ribbon-btn-icon">🎨</div><div class="ribbon-btn-label">条件格式</div></div>
-        <div class="ribbon-btn" title="套用表格格式" onclick="showHint('💡 表格格式功能（模拟）')"><div class="ribbon-btn-icon">📊</div><div class="ribbon-btn-label">套用表格</div></div>
-      </div>
-    </div>
-  </div>
-</div>
+        <div class="ribbon-btn" title="条件格式" onclick="showHint('💡 条件格式功能（模拟）')"><div class="ribbon-btn-icon">🎨></div><div class="ribbon-btn-label">条件格式></div>></div>
+        <div class="ribbon-btn" title="套用表格格式" onclick="showHint('💡 表格格式功能（模拟）')"><div class="ribbon-btn-icon">📊></div><div class="ribbon-btn-label">套用表格></div>></div>
+      ></div>
+    ></div>
+  ></div>
+></div>
 
 <!-- 名称+ 公式-->
 <div class="formula-bar">
-  <div class="formula-label">fx</div>
-  <div class="cell-name-box" id="selectedCellBox">A1</div>
+  <div class="formula-label">fx></div>
+  <div class="cell-name-box" id="selectedCellBox">A1></div>
   <div class="formula-input-wrap">
     <input type="text" class="formula-input" id="formulaInput" placeholder="在此输入公式或文..">
-  </div>
-</div>
+  ></div>
+></div>
 
 <!-- 表格区域 -->
 <div class="sheet-container" id="sheetContainer">
@@ -222,37 +222,37 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
     <tbody id="sheetBody">
     </tbody>
   </table>
-</div>
+></div>
 
 <!-- 工作表标签栏 -->
 <div class="sheet-tabs" id="sheetTabs">
-  <div class="sheet-tab active" data-sheet="Sheet1" onclick="switchSheet(this)">Sheet1</div>
-  <div class="sheet-tab" data-sheet="Sheet2" onclick="switchSheet(this)">Sheet2</div>
-  <div class="sheet-tab" data-sheet="Sheet3" onclick="switchSheet(this)">Sheet3</div>
+  <div class="sheet-tab active" data-sheet="Sheet1" onclick="switchSheet(this)">Sheet1></div>
+  <div class="sheet-tab" data-sheet="Sheet2" onclick="switchSheet(this)">Sheet2></div>
+  <div class="sheet-tab" data-sheet="Sheet3" onclick="switchSheet(this)">Sheet3></div>
   <div class="sheet-tab-add" onclick="addSheet()" title="添加工作>+</" div>
-</div>
+></div>
 
 <!-- 状态栏 -->
 "><div class="excel-statusbar">
   <div class="status-left">
-    <span class="status-item" id="statusMode">就绪</span>
-  </div>
+    <span class="status-item" id="statusMode">就绪></span>
+  ></div>
   <div class="status-right">
-    <span class="status-item" id="statusAverage" style="display:none;">平均 0</span>
-    <span class="status-item" id="statusCount" style="display:none;">计数: 0</span>
-    <span class="status-item" id="statusSum" style="display:none;">求和: 0</span>
+    <span class="status-item" id="statusAverage" style="display:none;">平均 0></span>
+    <span class="status-item" id="statusCount" style="display:none;">计数: 0></span>
+    <span class="status-item" id="statusSum" style="display:none;">求和: 0></span>
     <div class="zoom-control">
       <span onclick="zoomOut()">?/span>
-      <span id="zoomLevel">100%</span>
-      <span onclick="zoomIn()">+</span>
-    </div>
-  </div>
-</div>
+      <span id="zoomLevel">100%></span>
+      <span onclick="zoomIn()">+></span>
+    ></div>
+  ></div>
+></div>
 
 <!-- 右键菜单（模拟） -->
 <div class="context-menu" id="contextMenu">
-  <div class="context-menu-item" onclick="closeContextMenu(); copyCell()">复制(C)</div>
-  <div class="context-menu-item" onclick="closeContextMenu(); pasteCell()">粘贴(P)</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); copyCell()">复制(C)></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); pasteCell()">粘贴(P)></div>
   <div class="context-menu-separator"></div>
   <div class="context-menu-item" onclick="closeContextMenu(); insertRow()">插入/div>
   <div class="context-menu-item" onclick="closeContextMenu(); insertCol()">插入/div>
@@ -260,8 +260,8 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
   <div class="context-menu-item" onclick="closeContextMenu(); deleteRow()">删除/div>
   <div class="context-menu-item" onclick="closeContextMenu(); deleteCol()">删除/div>
   <div class="context-menu-separator"></div>
-  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFromFile()">📖 加载小说到公式框</div>
-</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFromFile()">📖 加载小说到公式框></div>
+></div>
 
 <!-- 快捷键面板-->
 <div class="shortcuts-panel" id="shortcutsPanel">
@@ -269,21 +269,21 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
   <div class="shortcut-row"><kbd>N</kbd> <span>点击关闭小说模式（公式框阅读/span></div>
   <div class="shortcut-row"><kbd>?/kbd> <span>下一行（翻页/span></div>
   <div class="shortcut-row"><kbd>?/kbd> <span>上一行（回翻/span></div>
-  <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）</span></div>
-  <div class="shortcut-row"><kbd>Ctrl + Z</kbd> <span>撤销</span></div>
+  <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）></span></div>
+  <div class="shortcut-row"><kbd>Ctrl + Z</kbd> <span>撤销></span></div>
   <div class="shortcut-row"><kbd>Tab</kbd> <span>移动到下一单元/span></div>
   <div class="shortcut-row"><kbd>Enter</kbd> <span>确认输入，移动到下一/span></div>
   <div class="shortcut-row"><kbd>F2</kbd> <span>编辑单元/span></div>
-  <div class="shortcut-row"><kbd>ESC</kbd> <span>取消编辑 / 关闭面板</span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>取消编辑 / 关闭面板></span></div>
   <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
   <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
-  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
-</div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
+></div>
 
 <!-- 小说模式指示器-->
 <div class="novel-indicator" id="novelIndicator">
   📖 小说模式已开启，在公式框中阅读，??翻页
-</div>
+></div>
 
 <!-- 提示 -->
 <div class="hint" id="hint"></div>

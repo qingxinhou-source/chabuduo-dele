@@ -118,7 +118,7 @@
     <!-- 返回按钮 -->
     <a href="../../index.html#tools" class="btn btn-ghost" style="margin-bottom: var(--space-lg);">
       ?返回工具
-    </a>
+    ></a>
 
     <!-- 标标题-->
     <div class="section" style="text-align: center;">
@@ -127,8 +127,8 @@
       </h1>
       <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
         根据Deadline自动拆解任务，科学植入5%缓冲时间，生成既专业又留有余地的防催排期
-      </p>
-    </div>
+      ></p>
+    ></div>
 
     <!-- 输入口-->
     <div class="card" style="margin-bottom: var(--space-2xl);">
@@ -144,7 +144,7 @@
             placeholder="例如：用户登录模块开启"
             value="用户登录模块开启"
           >
-        </div>
+        ></div>
         <div>
           <label style="display: block; margin-bottom: var(--space-sm); font-weight: var(--font-weight-medium);">
             Deadline
@@ -154,8 +154,8 @@
             class="input" 
             id="deadline"
           >
-        </div>
-      </div>
+        ></div>
+      ></div>
 
       <div style="margin-top: var(--space-lg);">
         <label style="display: block; margin-bottom: var(--space-sm); font-weight: var(--font-weight-medium);">
@@ -167,60 +167,60 @@
           placeholder="详细描述任务内容..."
           style="min-height: 80px;"
         ></textarea>
-      </div>
+      ></div>
 
       <div class="flex gap-md" style="margin-top: var(--space-lg);">
         <button class="btn btn-primary btn-lg" onclick="generateSchedule()">
           📊 生成防催排期
-        </button>
+        ></button>
         <div class="flex items-center gap-sm text-hint" style="font-size: var(--font-size-sm);">
-          <span>💡</span>
-          <span>将自动植入5%缓冲时间</span>
-        </div>
-      </div>
-    </div>
+          <span>💡></span>
+          <span>将自动植入5%缓冲时间></span>
+        ></div>
+      ></div>
+    ></div>
 
-    <!-- 结果区（初始隐藏?-->
+    <!-- 结果区（初始隐藏-->
     <div id="resultSection" style="display: none;">
       <!-- 总览卡片 -->
       <div class="card" style="margin-bottom: var(--space-xl); background: linear-gradient(135deg, var(--color-relaxed-green), var(--color-sage)); color: white;">
         <div class="grid grid-3" style="text-align: center;">
           <div>
-            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="totalDays">0</div>
-            <div style="font-size: var(--font-size-sm); opacity: 0.9;">总工期（天）</div>
-          </div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="totalDays">0></div>
+            <div style="font-size: var(--font-size-sm); opacity: 0.9;">总工期（天）></div>
+          ></div>
           <div>
-            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="workDays">0</div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="workDays">0></div>
             <div style="font-size: var(--font-size-sm); opacity: 0.9;">实际工作（天/div>
-          </div>
+          ></div>
           <div>
-            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="bufferDays">0</div>
+            <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);" id="bufferDays">0></div>
             <div style="font-size: var(--font-size-sm); opacity: 0.9;">缓冲时间（天/div>
-          </div>
-        </div>
-      </div>
+          ></div>
+        ></div>
+      ></div>
 
       <!-- 任务拆解列表 -->
       <div class="section">
-        <h3 style="margin-bottom: var(--space-lg);">📋 任务拆解清单</h3>
+        <h3 style="margin-bottom: var(--space-lg);">📋 任务拆解清单></h3>
         <div class="task-list" id="taskList"></div>
-      </div>
+      ></div>
 
-      <!-- 甘特?-->
+      <!-- 甘特-->
       <div class="section">
         <h3 style="margin-bottom: var(--space-lg);">📊 可视化排/h3>
         <div class="gantt-container">
           <div class="gantt-chart" id="ganttChart"></div>
-        </div>
-      </div>
+        ></div>
+      ></div>
 
       <!-- 操作按钮 -->
       <div class="flex gap-md" style="margin-top: var(--space-2xl); margin-bottom: var(--space-3xl);">
         <button class="btn btn-primary" onclick="copySchedule()">📋 复制排期/button>
-        <button class="btn btn-secondary" onclick="exportMarkdown()">📝 导出Markdown</button>
-        <button class="btn btn-secondary" onclick="exportImage()">🖼?导出图片</button>
-      </div>
-    </div>
+        <button class="btn btn-secondary" onclick="exportMarkdown()">📝 导出Markdown></button>
+        <button class="btn btn-secondary" onclick="exportImage()">🖼?导出图片></button>
+      ></div>
+    ></div>
   </main>
 
   <!-- 页脚 -->
@@ -342,13 +342,13 @@
         const item = document.createElement('div');
         item.className = 'task-item';
         item.innerHTML = `
-          <div class="task-number">${task.id}</div>
+          <div class="task-number">${task.id}></div>
           <div class="task-content">
-            <div class="task-name">${task.name}</div>
+            <div class="task-name">${task.name}></div>
             <div class="task-time">
               ${formatDate(task.startDate)} ~ ${formatDate(task.endDate)} (${task.days}?
-            </div>
-          </div>
+            ></div>
+          ></div>
           ${task.hasBuffer ? '<div class="buffer-badge">含缓/div>' : ''}
         `;
         taskList.appendChild(item);

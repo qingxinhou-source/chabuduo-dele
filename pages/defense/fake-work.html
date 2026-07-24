@@ -237,37 +237,37 @@
       <h2>💻 仿真高强度工作模/h2>
       <p class="text-secondary" style="margin-bottom: 40px;">
         选择你的伪装模式，防止锁防起
-      </p>
+      ></p>
       
       <div class="mode-select">
         <div class="mode-card" onclick="selectMode('code')" id="modeCode">
-          <div style="font-size: 48px; margin-bottom: 15px;">💻</div>
+          <div style="font-size: 48px; margin-bottom: 15px;">💻></div>
           <h3>代码编译控制/h3>
           <p class="text-secondary" style="font-size: 14px; margin-top: 10px;">
-            模拟正在编译代码的终端界?br>
+            模拟正在编译代码的终端界br>
             自动滚动、自动报错、自动刷
-          </p>
-        </div>
+          ></p>
+        ></div>
         
         <div class="mode-card" onclick="selectMode('dashboard')" id="modeDashboard">
-          <div style="font-size: 48px; margin-bottom: 15px;">📊</div>
-          <h3>数据大盘监控</h3>
+          <div style="font-size: 48px; margin-bottom: 15px;">📊></div>
+          <h3>数据大盘监控></h3>
           <p class="text-secondary" style="font-size: 14px; margin-top: 10px;">
             模拟阿里数据大盘界面<br>
             自动刷新图表、切换标签页
-          </p>
-        </div>
-      </div>
+          ></p>
+        ></div>
+      ></div>
       
       <div style="margin-top: 40px;">
         <button class="btn btn-primary btn-lg" onclick="startFakeWork()" id="startBtn" disabled>
           开始伪装工
-        </button>
+        ></button>
         <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 15px;">
           提示：进入后会全屏显示，?ESC 键退
-        </p>
-      </div>
-    </div>
+        ></p>
+      ></div>
+    ></div>
     
   </main>
 
@@ -275,48 +275,48 @@
        仿真工作界面（全屏）
        ============================ -->
   
-  <!-- 代码编译控制?-->
+  <!-- 代码编译控制-->
   <div class="fake-work-container" id="codeConsole">
     <div class="code-console" id="consoleOutput"></div>
-  </div>
+  ></div>
   
   <!-- 数据大盘 -->
   <div class="data-dashboard" id="dataDashboard">
-    <div class="dashboard-header">📊 实时数据监控大盘</div>
+    <div class="dashboard-header">📊 实时数据监控大盘></div>
     <div class="dashboard-charts">
       <div class="chart-container">
         <div class="chart-title">访问量趋/div>
         <div class="bar-chart" id="barChart"></div>
-      </div>
+      ></div>
       <div class="chart-container">
         <div class="chart-title">转化/div>
         <div class="line-chart" id="lineChart"></div>
-      </div>
+      ></div>
       <div class="chart-container">
-        <div class="chart-title">用户分布</div>
+        <div class="chart-title">用户分布></div>
         <div id="pieChart" style="height: 200px; display: flex; align-items: center; justify-content: center;">
           <div style="width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(#1890ff 0% 35%, #52c41a 35% 65%, #faad14 65% 85%, #f5222d 85% 100%);"></div>
-        </div>
-      </div>
+        ></div>
+      ></div>
       <div class="chart-container">
-        <div class="chart-title">实时监控</div>
+        <div class="chart-title">实时监控></div>
         <div id="realTimeStats" style="font-size: 24px; text-align: center; padding-top: 50px;">
-          <div>当前在线span id="onlineCount">0</span></div>
-          <div style="font-size: 14px; margin-top: 20px; color: #999;">最后更新：<span id="lastUpdate">--</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+          <div>当前在线span id="onlineCount">0></span></div>
+          <div style="font-size: 14px; margin-top: 20px; color: #999;">最后更新：<span id="lastUpdate">--></span></div>
+        ></div>
+      ></div>
+    ></div>
+  ></div>
   
   <!-- 控制面板 -->
   <div class="control-panel" id="controlPanel">
-    <div style="margin-bottom: 10px; font-weight: bold;">控制面板</div>
-    <button onclick="toggleMode()">切换模式</button>
-    <button onclick="exitFakeWork()">退?(ESC)</button>
+    <div style="margin-bottom: 10px; font-weight: bold;">控制面板></div>
+    <button onclick="toggleMode()">切换模式></button>
+    <button onclick="exitFakeWork()">退(ESC)></button>
     <div style="font-size: 12px; margin-top: 10px; opacity: 0.8;">
-      已运行：<span id="runTime">00:00</span>
-    </div>
-  </div>
+      已运行：<span id="runTime">00:00></span>
+    ></div>
+  ></div>
 
   <!-- JavaScript文件 -->
   <script type="module" src="/src/modules/main.js"></script>
@@ -409,7 +409,7 @@
         { text: '? Warning: 某些依赖包有安全漏洞', type: 'warning' },
         { text: '   > 建议运行 npm audit fix', type: 'warning' },
         { text: '', type: 'normal' },
-        { text: '?Error: 内存不足，尝试增?Node.js 内存限制', type: 'error' },
+        { text: '?Error: 内存不足，尝试增Node.js 内存限制', type: 'error' },
         { text: '   > 设置 NODE_OPTIONS=--max-old-space-size=4096', type: 'error' },
         { text: '', type: 'normal' },
         { text: '🔄 重新编译..', type: 'info' },

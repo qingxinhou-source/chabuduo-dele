@@ -12,12 +12,12 @@
   <!-- 头部导航 -->
   <div id="app-header"></div>
 
-  <!-- 主内?-->
+  <!-- 主内-->
   <main class="container" style="padding-top: var(--space-2xl);">
     <!-- 返回按钮 -->
     <a href="../../index.html#tools" class="btn btn-ghost" style="margin-bottom: var(--space-lg);">
       ?返回工具
-    </a>
+    ></a>
 
     <!-- 标标题-->
     <div class="section" style="text-align: center;">
@@ -26,40 +26,40 @@
       </h1>
       <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
         将主观、激进或过于敷衍的职场文本，转换为客观、中立、不邀功、不背锅的规范公
-      </p>
-    </div>
+      ></p>
+    ></div>
 
     <!-- 功能选择 -->
     <div class="flex justify-center gap-md" style="margin-bottom: var(--space-2xl);">
       <button class="btn btn-primary" id="btnMode1" onclick="switchMode('report')">
         📝 周报/总结中庸
-      </button>
+      ></button>
       <button class="btn btn-secondary" id="btnMode2" onclick="switchMode('review')">
         💬 Review意见温和
-      </button>
-    </div>
+      ></button>
+    ></div>
 
     <!-- 主功能区 -->
     <div class="grid grid-2" style="gap: var(--space-xl);">
       <!-- 输入口-->
       <div class="card">
-        <h3 style="margin-bottom: var(--space-md);">📥 输入文本</h3>
+        <h3 style="margin-bottom: var(--space-md);">📥 输入文本></h3>
         <textarea 
           class="input textarea" 
           id="inputText"
-          placeholder="在此输入需要润色的文本...（支?000字以内）"
+          placeholder="在此输入需要润色的文本...（支000字以内）"
           maxlength="2000"
           style="min-height: 300px;"
         ></textarea>
         <div class="flex justify-between" style="margin-top: var(--space-sm);">
-          <span class="text-hint" id="charCount">0 / 2000</span>
-          <button class="btn btn-ghost btn-sm" onclick="clearInput()">清空</button>
-        </div>
-      </div>
+          <span class="text-hint" id="charCount">0 / 2000></span>
+          <button class="btn btn-ghost btn-sm" onclick="clearInput()">清空></button>
+        ></div>
+      ></div>
 
-      <!-- 输出?-->
+      <!-- 输出-->
       <div class="card">
-        <h3 style="margin-bottom: var(--space-md);">📤 润色结果</h3>
+        <h3 style="margin-bottom: var(--space-md);">📤 润色结果></h3>
         <div 
           id="outputArea"
           style="
@@ -71,33 +71,33 @@
             color: var(--color-text-secondary);
           "
         >
-          <span class="text-hint">润色结果将显示在这里...</span>
-        </div>
+          <span class="text-hint">润色结果将显示在这里...></span>
+        ></div>
         <div class="flex gap-sm" style="margin-top: var(--space-md);">
           <button class="btn btn-primary" onclick="polishText()">?开始润/button>
-          <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果</button>
-        </div>
-      </div>
-    </div>
+          <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果></button>
+        ></div>
+      ></div>
+    ></div>
 
     <!-- 示例提示 -->
     <div class="card" style="margin-top: var(--space-2xl); background: var(--color-off-white);">
-      <h4 style="margin-bottom: var(--space-md);">💡 示例</h4>
+      <h4 style="margin-bottom: var(--space-md);">💡 示例></h4>
       <div class="grid grid-2 gap-md">
         <div>
-          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色前：</p>
+          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色前：></p>
           <div class="card" style="padding: var(--space-md); font-size: var(--font-size-sm); cursor: pointer;" onclick="loadExample(1)">
             这周我做了登录功能和用户管理，还修了好几个bug，工作量大但都完成了
-          </div>
-        </div>
+          ></div>
+        ></div>
         <div>
-          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色后：</p>
+          <p class="text-secondary" style="font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">?润色后：></p>
           <div class="card" style="padding: var(--space-md); font-size: var(--font-size-sm); color: var(--color-text-hint);">
             本周按计划完成了用户登录模块开发与用户管理体系搭建，并对系统既有问题进行了修复优化，各项任务均在预定周期内交付
-          </div>
-        </div>
-      </div>
-    </div>
+          ></div>
+        ></div>
+      ></div>
+    ></div>
   </main>
 
   <!-- 页脚 -->
@@ -142,7 +142,7 @@
     function clearInput() {
       inputText.value = '';
       charCount.textContent = '0 / 2000';
-      document.getElementById('outputArea').innerHTML = '<span class="text-hint">润色结果将显示在这里...</span>';
+      document.getElementById('outputArea').innerHTML = '<span class="text-hint">润色结果将显示在这里...></span>';
     }
 
     // ============================
@@ -162,7 +162,7 @@
 
       // 显示加载状态
       const outputArea = document.getElementById('outputArea');
-      outputArea.innerHTML = '<span class="text-hint">?正在润色..</span>';
+      outputArea.innerHTML = '<span class="text-hint">?正在润色..></span>';
 
       // 模拟处理延迟
       setTimeout(() => {

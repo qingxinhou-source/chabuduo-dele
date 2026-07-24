@@ -303,7 +303,7 @@
 </head>
 <body>
   <!-- 返回按钮 -->
-  <a href="../../index.html" class="back-btn">?返回首页</a>
+  <a href="../../index.html" class="back-btn">?返回首页></a>
 
   <!-- 粒子背景 Canvas -->
   <canvas id="particleCanvas"></canvas>
@@ -311,59 +311,59 @@
   <!-- 沙化动画 Canvas -->
   <canvas id="sandCanvas"></canvas>
 
-  <!-- 主容?-->
+  <!-- 主容-->
   <div class="main-container" id="mainContainer">
     <!-- 设置面板 -->
     <div class="settings-panel" id="settingsPanel">
       <h3>?薪资倒计时设/h3>
       <div class="input-group">
         <label>月薪（元/label>
-        <input type="number" id="monthlySalary" placeholder="请输入月薪，例如?0000" value="10000">
-      </div>
+        <input type="number" id="monthlySalary" placeholder="请输入月薪，例如0000" value="10000">
+      ></div>
       <div class="input-group">
         <label>每日工作小时/label>
         <input type="number" id="workHours" placeholder="请输入每日工作小时数，例如：8" value="8" min="1" max="24">
-      </div>
+      ></div>
       <div class="input-group">
         <label>下班时间</label>
         <input type="time" id="offworkTime" value="18:00" step="60">
-      </div>
+      ></div>
       <button class="btn-start" id="btnStart">开始倒计/button>
-    </div>
+    ></div>
 
-    <!-- 倒计时显?-->
+    <!-- 倒计时显-->
     <div class="countdown-display" id="countdownDisplay">
       <div class="time-display">
-        <div class="time-label">距离今天带薪结束还剩</div>
-        <div class="time-value" id="timeValue">00:00:00</div>
-      </div>
+        <div class="time-label">距离今天带薪结束还剩></div>
+        <div class="time-value" id="timeValue">00:00:00></div>
+      ></div>
 
       <div class="money-display">
         <div class="money-label">今日已白嫖公/div>
         <div class="money-value">
-          <span class="currency">¥</span>
-          <span id="moneyValue">0.00</span>
-        </div>
-      </div>
+          <span class="currency">¥></span>
+          <span id="moneyValue">0.00></span>
+        ></div>
+      ></div>
 
       <div class="progress-container">
         <div class="progress-label">
-          <span>上班</span>
-          <span id="progressPercent">0%</span>
-          <span>下班</span>
-        </div>
+          <span>上班></span>
+          <span id="progressPercent">0%></span>
+          <span>下班></span>
+        ></div>
         <div class="progress-bar">
           <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-        </div>
-      </div>
-    </div>
-  </div>
+        ></div>
+      ></div>
+    ></div>
+  ></div>
 
   <!-- 下班提醒 -->
   <div class="offwork-alert" id="offworkAlert">
     <div class="alert-text">差不多得了，滚去下班/div>
-    <div class="alert-subtext">今天又是被资本剥削的一天，辛苦?💪</div>
-  </div>
+    <div class="alert-subtext">今天又是被资本剥削的一天，辛苦💪></div>
+  ></div>
 
   <script>
     // ============================
@@ -524,7 +524,7 @@
       document.getElementById('progressFill').style.width = progress + '%';
       document.getElementById('progressPercent').textContent = progress.toFixed(1) + '%';
 
-      // 如果快下班了（剩余时间小?小时），改变颜色
+      // 如果快下班了（剩余时间小小时），改变颜色
       if (timeDiff < 3600000) {
         document.getElementById('timeValue').style.color = '#ff0';
         document.getElementById('timeValue').style.textShadow = '0 0 30px rgba(255, 255, 0, 0.5)';
@@ -644,7 +644,7 @@
       }
     });
 
-    // 窗口大小改变时，重新初始?Canvas
+    // 窗口大小改变时，重新初始Canvas
     window.addEventListener('resize', function() {
       initParticleCanvas();
     });

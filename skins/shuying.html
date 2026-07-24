@@ -99,20 +99,20 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 
 <!-- 顶部导航 -->
 <div class="shuying-nav">
-  <div class="logo" onclick="toggleShortcuts()">数英</div>
+  <div class="logo" onclick="toggleShortcuts()">数英></div>
   <div class="nav-links">
     <div class="nav-link active">精选文/div>
-    <div class="nav-link">听力训练</div>
-    <div class="nav-link">口语跟读</div>
+    <div class="nav-link">听力训练></div>
+    <div class="nav-link">口语跟读></div>
     <div class="nav-link">每日一/div>
-    <div class="nav-link">我的收藏</div>
-  </div>
+    <div class="nav-link">我的收藏></div>
+  ></div>
   <div class="nav-right">
-    <span class="nav-icon" title="搜索">🔍</span>
+    <span class="nav-icon" title="搜索">🔍></span>
     <span class="nav-icon" title="打卡">?/span>
-    <span class="nav-icon" title="设置">⚙️</span>
-  </div>
-</div>
+    <span class="nav-icon" title="设置">⚙️></span>
+  ></div>
+></div>
 
 <!-- 主内容-->
 <div class="main-wrap">
@@ -121,45 +121,45 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   <div class="article-list">
     <div class="article-search">
       <input type="text" placeholder="搜索文章...">
-    </div>
+    ></div>
     <div class="article-items" id="articleList">
       <!-- JS 动态生成-->
-    </div>
-  </div>
+    ></div>
+  ></div>
 
   <!-- 右侧文章内容 -->
   <div class="article-content" id="articleContent">
     <!-- JS 动态生成-->
-  </div>
-</div>
+  ></div>
+></div>
 
 <!-- 小说模式覆盖层-->
 <div class="novel-overlay" id="novelOverlay">
   <div id="novelContent"></div>
-</div>
+></div>
 
 <!-- 看剧悬浮窗-->
 <div class="video-float" id="videoFloat">
   <div class="title-bar">
-    <span>🎬 数英·双语剧场</span>
+    <span>🎬 数英·双语剧场></span>
     <div class="btns">
       <div class="btn" onclick="toggleVideo()">?/div>
-    </div>
-  </div>
+    ></div>
+  ></div>
   <div class="screen">
     <div class="play-icon">?/div>
-    <div class="subtitle" id="videoSubtitle">正在加载视频...</div>
-    <div class="progress"><div class="progress-fill" id="videoProgress"></div></div>
-  </div>
-</div>
+    <div class="subtitle" id="videoSubtitle">正在加载视频...></div>
+    <div class="progress"><div class="progress-fill" id="videoProgress"></div>></div>
+  ></div>
+></div>
 
 <!-- 右键菜单 -->
 <div class="context-menu" id="contextMenu">
-  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFile()">📖 加载小说文件</div>
-  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式</div>
-  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFile()">📖 加载小说文件></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式></div>
   <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮/div>
-</div>
+></div>
 
 <!-- 提示 -->
 <div class="hint" id="hint"></div>
@@ -169,12 +169,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   <h3>⌨️ 数英快捷/h3>
   <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖文章区阅读/span></div>
   <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮/span></div>
-  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页</span></div>
-  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板</span></div>
+  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页></span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板></span></div>
   <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
   <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
-  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
-</div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
+></div>
 
 <script>
 // ============================
@@ -203,32 +203,32 @@ const articleContents = [
   `<div class="article-header">
     <div class="article-category">心理· 精/div>
     <h1>The Surprising Science of Happiness</h1>
-    <div class="article-info"><span>📅 2026??3?/span><span>👁?3.2万阅/span><span>⏱️ 8分钟阅读</span></div>
-  </div>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?3.2万阅/span><span>⏱️ 8分钟阅读></span></div>
+  ></div>
   <div class="article-body">
-    <p>Happiness is something we all strive for, yet it remains one of the most misunderstood concepts in modern life. <span class="highlight">What if everything you thought you knew about happiness was wrong?</span></p>
+    <p>Happiness is something we all strive for, yet it remains one of the most misunderstood concepts in modern life. <span class="highlight">What if everything you thought you knew about happiness was wrong?></span></p>
     <div class="audio-player">
       <button class="play-btn">?/button>
-      <div class="waveform">` + Array(40).fill('<div class="bar" style="height:'+Math.random()*16+4+'px"></div>').join('') + `</div>
-      <span class="time">3:24 / 8:00</span>
-    </div>
-    <p>Research from Harvard University suggests that our intuition about what will make us happy is often flawed. People consistently overestimate how much pleasure they'll get from external achievements.</p>
-    <p><span class="highlight">The hedonic treadmill</span> is a psychological phenomenon where humans quickly return to a relatively stable level of happiness despite major positive or negative events.</p>
-    <p>So what actually works? Studies show that experiences bring more lasting satisfaction than material purchases. Social connections, meaningful work, and gratitude practices have measurable impacts on well-being.</p>
-    <p>The good news is that happiness is not a fixed trait. Through intentional habits—like daily gratitude journaling, regular exercise, and prioritizing relationships—we can increase our baseline level of happiness over time.</p>
-  </div>`,
+      <div class="waveform">` + Array(40).fill('<div class="bar" style="height:'+Math.random()*16+4+'px"></div>').join('') + `></div>
+      <span class="time">3:24 / 8:00></span>
+    ></div>
+    <p>Research from Harvard University suggests that our intuition about what will make us happy is often flawed. People consistently overestimate how much pleasure they'll get from external achievements.></p>
+    <p><span class="highlight">The hedonic treadmill></span> is a psychological phenomenon where humans quickly return to a relatively stable level of happiness despite major positive or negative events.></p>
+    <p>So what actually works? Studies show that experiences bring more lasting satisfaction than material purchases. Social connections, meaningful work, and gratitude practices have measurable impacts on well-being.></p>
+    <p>The good news is that happiness is not a fixed trait. Through intentional habits—like daily gratitude journaling, regular exercise, and prioritizing relationships—we can increase our baseline level of happiness over time.></p>
+  ></div>`,
   `<div class="article-header">
     <div class="article-category">自我提升 · 精/div>
     <h1>Why We Procrastinate and How to Stop</h1>
-    <div class="article-info"><span>📅 2026??3?/span><span>👁?2.8万阅/span><span>⏱️ 6分钟阅读</span></div>
-  </div>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?2.8万阅/span><span>⏱️ 6分钟阅读></span></div>
+  ></div>
   <div class="article-body">
-    <p>Procrastination is not a time management problem—it's an <span class="highlight">emotional regulation problem</span>. We don't avoid the task; we avoid the negative emotions associated with it.</p>
-    <p>Research by Dr. Tim Pychyl at Carleton University shows that procrastination is driven by mood repair. When a task makes us feel anxious, bored, or insecure, we seek immediate mood repair by turning to something more enjoyable.</p>
-    <p><span class="highlight">The 5-minute rule</span> is one of the most effective anti-procrastination techniques. Commit to doing just five minutes of the dreaded task. Often, the hardest part is starting—once you begin, momentum carries you forward.</p>
-    <p>Another powerful strategy is "temptation bundling": pair a task you avoid with something you enjoy. Listen to your favorite podcast only while doing laundry. Drink your favorite coffee only while working on that challenging project.</p>
-    <p>Understanding that procrastination is about emotions—not laziness—can help you approach it with self-compassion rather than self-criticism. Be kind to yourself, and start small.</p>
-  </div>`
+    <p>Procrastination is not a time management problem—it's an <span class="highlight">emotional regulation problem></span>. We don't avoid the task; we avoid the negative emotions associated with it.></p>
+    <p>Research by Dr. Tim Pychyl at Carleton University shows that procrastination is driven by mood repair. When a task makes us feel anxious, bored, or insecure, we seek immediate mood repair by turning to something more enjoyable.></p>
+    <p><span class="highlight">The 5-minute rule></span> is one of the most effective anti-procrastination techniques. Commit to doing just five minutes of the dreaded task. Often, the hardest part is starting—once you begin, momentum carries you forward.></p>
+    <p>Another powerful strategy is "temptation bundling": pair a task you avoid with something you enjoy. Listen to your favorite podcast only while doing laundry. Drink your favorite coffee only while working on that challenging project.></p>
+    <p>Understanding that procrastination is about emotions—not laziness—can help you approach it with self-compassion rather than self-criticism. Be kind to yourself, and start small.></p>
+  ></div>`
 ];
 
 // 默认小说内容
@@ -337,11 +337,11 @@ function buildArticles() {
     div.className = 'article-item' + (i === 0 ? ' active' : '');
     div.onclick = () => renderArticle(i);
     div.innerHTML = `
-      <div class="thumb">${['📄','🎧','📊','🗣?,'💼','🎨','😴','💪'][i]}</div>
+      <div class="thumb">${['📄','🎧','📊','🗣?,'💼','🎨','😴','💪'][i]}></div>
       <div class="info">
-        <div class="title">${a.title}</div>
-        <div class="meta">${a.time}${a.hasAudio ? ' · 🔊' : ''}</div>
-      </div>
+        <div class="title">${a.title}></div>
+        <div class="meta">${a.time}${a.hasAudio ? ' · 🔊' : ''}></div>
+      ></div>
     `;
     container.appendChild(div);
   });

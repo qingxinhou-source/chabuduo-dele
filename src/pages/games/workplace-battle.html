@@ -657,7 +657,7 @@
 </head>
 <body>
   <!-- 返回按钮 -->
-  <a href="../../index.html" class="back-btn">?返回首页</a>
+  <a href="../../index.html" class="back-btn">?返回首页></a>
 
   <!-- 背景粒子 -->
   <div id="particles"></div>
@@ -669,81 +669,81 @@
       <div class="achievement-info">
         <h3>🏆 成就解锁/h3>
         <p id="achievementText"></p>
-      </div>
-    </div>
-  </div>
+      ></div>
+    ></div>
+  ></div>
 
   <div class="game-container">
     <!-- 顶部信息-->
     <div class="top-bar">
       <div class="player-info">
-        <div class="player-level" id="playerLevel">Lv.1 新人战士</div>
+        <div class="player-level" id="playerLevel">Lv.1 新人战士></div>
         <div>
           <div style="font-size: 12px; color: #aaa; margin-bottom: 4px;">经验/div>
           <div class="player-exp">
             <div class="player-exp-fill" id="playerExpFill" style="width: 0%;"></div>
-          </div>
-        </div>
-      </div>
+          ></div>
+        ></div>
+      ></div>
 
       <div class="stats">
         <div class="stat-item">
-          <div class="stat-value" id="totalWins">0</div>
+          <div class="stat-value" id="totalWins">0></div>
           <div class="stat-label">总胜/div>
-        </div>
+        ></div>
         <div class="stat-item">
-          <div class="stat-value" id="winStreak">0</div>
-          <div class="stat-label">连胜</div>
-        </div>
+          <div class="stat-value" id="winStreak">0></div>
+          <div class="stat-label">连胜></div>
+        ></div>
         <div class="stat-item">
-          <div class="stat-value" id="totalScore">0</div>
+          <div class="stat-value" id="totalScore">0></div>
           <div class="stat-label">总积/div>
-        </div>
-      </div>
-    </div>
+        ></div>
+      ></div>
+    ></div>
 
     <!-- 标题 -->
     <h1 class="page-title">⚔️ 职场妖魔鬼怪对线沙/h1>
-    <p class="page-subtitle">独立· 更多角色 · 成就系统 · 无限 replay</p>
+    <p class="page-subtitle">独立· 更多角色 · 成就系统 · 无限 replay></p>
 
-    <!-- 主游戏区?-->
+    <!-- 主游戏区-->
     <div class="game-main">
       <!-- 左侧：角色选择 -->
       <div class="panel">
-        <div class="panel-title">🎯 选择对手</div>
+        <div class="panel-title">🎯 选择对手></div>
         <div id="charactersList"></div>
-      </div>
+      ></div>
 
-      <!-- 中间：对线区?-->
+      <!-- 中间：对线区-->
       <div class="panel battle-panel">
         <div class="battle-area" id="battleArea">
           <div style="text-align: center; color: #666; margin-top: 150px; font-size: 18px;">
             ⚔️ 请选择一位对手，开始对线模
-          </div>
-        </div>
+          ></div>
+        ></div>
 
         <div class="cards-area" id="cardsArea" style="display: none;"></div>
-      </div>
+      ></div>
 
-      <!-- 右侧：结果面?-->
+      <!-- 右侧：结果面-->
       <div class="panel result-panel">
-        <div class="panel-title">📊 对线结果</div>
+        <div class="panel-title">📊 对线结果></div>
         <div class="result-content" id="resultContent">
           <div style="text-align: center; color: #666; margin-top: 150px; font-size: 16px;">
             📊 对线结果将在这里显示
-          </div>
-        </div>
+          ></div>
+        ></div>
 
         <div class="history-list" id="historyList" style="margin-top: 20px;"></div>
-      </div>
-    </div>
+      ></div>
+    ></div>
 
     <!-- 成就面板 -->
     <div class="achievements-panel">
-      <div class="panel-title">🏆 成就系统</div>
+      <div class="panel-title">🏆 成就系统></div>
       <div class="achievements-grid" id="achievementsGrid"></div>
-    </div>
-  </div>
+    ></div>
+  ></div>
 
   <script>
     // ============================
@@ -1122,15 +1122,15 @@
         const stars = '?.repeat(character.difficulty) + '?.repeat(5 - character.difficulty);
 
         card.innerHTML = `
-          <div class="character-emoji">${character.emoji}</div>
-          <div class="character-name">${character.name}</div>
-          <div class="character-desc">${character.desc}</div>
+          <div class="character-emoji">${character.emoji}></div>
+          <div class="character-name">${character.name}></div>
+          <div class="character-desc">${character.desc}></div>
           <div class="character-difficulty">
-            难度?span class="difficulty-stars">${stars}</span>
-          </div>
+            难度span class="difficulty-stars">${stars}></span>
+          ></div>
           <div class="character-weakness">
-            💡 弱点?{character.weakness}
-          </div>
+            💡 弱点{character.weakness}
+          ></div>
         `;
 
         container.appendChild(card);
@@ -1191,11 +1191,11 @@
         cardElement.onclick = isUnlocked ? () => selectCard(card) : null;
 
         cardElement.innerHTML = `
-          ${!isUnlocked ? `<div class="card-lock-badge">🔒 Lv.${card.unlockLevel}</div>` : ''}
-          <div class="card-emoji">${card.emoji}</div>
-          <div class="card-name">${card.name}</div>
-          <div class="card-desc">${card.desc}</div>
-          <div class="card-win-rate">胜率?{(card.winRate * 100).toFixed(0)}%</div>
+          ${!isUnlocked ? `<div class="card-lock-badge">🔒 Lv.${card.unlockLevel}></div>` : ''}
+          <div class="card-emoji">${card.emoji}></div>
+          <div class="card-name">${card.name}></div>
+          <div class="card-desc">${card.desc}></div>
+          <div class="card-win-rate">胜率{(card.winRate * 100).toFixed(0)}%></div>
         `;
 
         container.appendChild(cardElement);
@@ -1213,10 +1213,10 @@
 
       bubble.innerHTML = `
         <div class="bubble-header">
-          <span class="bubble-avatar">${emoji}</span>
-          <span class="bubble-name">${name}</span>
-        </div>
-        <div class="bubble-content">${content}</div>
+          <span class="bubble-avatar">${emoji}></span>
+          <span class="bubble-name">${name}></span>
+        ></div>
+        <div class="bubble-content">${content}></div>
       `;
 
       battleArea.appendChild(bubble);
@@ -1291,20 +1291,20 @@
       const container = document.getElementById('resultContent');
 
       container.innerHTML = `
-        <div class="result-emoji">${isWin ? '🎉' : '😤'}</div>
+        <div class="result-emoji">${isWin ? '🎉' : '😤'}></div>
         <div class="result-title ${isWin ? '' : 'lose'}">
           ${isWin ? '对线成功 : '对线失败...'}
-        </div>
+        ></div>
         <div class="result-score">爽感数值：${score} ?/div>
         <div class="result-details">
-          <h4>💡 反馈</h4>
-          <p>${card.feedback}</p>
-          <h4>🎯 对方弱点</h4>
-          <p>${currentCharacter.weakness}</p>
-          <h4>📝 下次对线建议</h4>
-          <p>${isWin ? '继续保持这种策略，让对方知道你不是好欺负的！' : '换个策略试试，或者联合其他同事一起对抗}</p>
-        </div>
-        <button class="btn-next" onclick="resetBattle()">继续对线</button>
+          <h4>💡 反馈></h4>
+          <p>${card.feedback}></p>
+          <h4>🎯 对方弱点></h4>
+          <p>${currentCharacter.weakness}></p>
+          <h4>📝 下次对线建议></h4>
+          <p>${isWin ? '继续保持这种策略，让对方知道你不是好欺负的！' : '换个策略试试，或者联合其他同事一起对抗}></p>
+        ></div>
+        <button class="btn-next" onclick="resetBattle()">继续对线></button>
       `;
     }
 
@@ -1328,7 +1328,7 @@
       document.getElementById('resultContent').innerHTML = `
         <div style="text-align: center; color: #666; margin-top: 100px;">
           📊 对线结果将在这里显示
-        </div>
+        ></div>
       `;
     }
 
@@ -1483,9 +1483,9 @@
         card.className = `achievement-card ${isUnlocked ? 'unlocked' : 'locked'}`;
 
         card.innerHTML = `
-          <div class="achievement-emoji">${isUnlocked ? achievement.emoji : '🔒'}</div>
-          <div class="achievement-name">${achievement.name}</div>
-          <div class="achievement-desc">${achievement.desc}</div>
+          <div class="achievement-emoji">${isUnlocked ? achievement.emoji : '🔒'}></div>
+          <div class="achievement-name">${achievement.name}></div>
+          <div class="achievement-desc">${achievement.desc}></div>
         `;
 
         container.appendChild(card);
@@ -1507,12 +1507,12 @@
 
       gameHistory.unshift(historyItem);
 
-      // 最多保?0?
+      // 最多保0?
       if (gameHistory.length > 20) {
         gameHistory = gameHistory.slice(0, 20);
       }
 
-      // 保存?localStorage
+      // 保存localStorage
       localStorage.setItem('cbddl_battle_history', JSON.stringify(gameHistory));
 
       // 更新显示
@@ -1535,20 +1535,20 @@
     // ============================
     function renderHistory() {
       const container = document.getElementById('historyList');
-      container.innerHTML = '<h4 style="margin-bottom: 10px; color: #0ff;">📜 对线历史</h4>';
+      container.innerHTML = '<h4 style="margin-bottom: 10px; color: #0ff;">📜 对线历史></h4>';
 
       gameHistory.forEach(item => {
         const historyItem = document.createElement('div');
         historyItem.className = 'history-item';
         historyItem.innerHTML = `
           <div>
-            <span class="history-character">${item.characterEmoji} ${item.character}</span> vs
-            <span>${item.card}</span>
-          </div>
+            <span class="history-character">${item.characterEmoji} ${item.character}></span> vs
+            <span>${item.card}></span>
+          ></div>
           <div class="history-result ${item.isWin ? '' : 'lose'}">
-            ${item.isWin ? '?胜利' : '?失败'} | 爽感?{item.score}?
-          </div>
-          <div style="font-size: 10px; color: #666; margin-top: 5px;">${item.time}</div>
+            ${item.isWin ? '?胜利' : '?失败'} | 爽感{item.score}?
+          ></div>
+          <div style="font-size: 10px; color: #666; margin-top: 5px;">${item.time}></div>
         `;
         container.appendChild(historyItem);
       });

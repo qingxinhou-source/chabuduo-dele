@@ -200,42 +200,42 @@
         >
         <div class="hint">
           ?21.75 ?月 小时/天计算时
-        </div>
-      </div>
+        ></div>
+      ></div>
       
-      <!-- 计时器显?-->
+      <!-- 计时器显-->
       <div class="timer-display" id="timerDisplay">
-        <div style="font-size: 18px; opacity: 0.9;">⏱️ 带薪时间</div>
-        <div class="timer-time" id="timerTime">00:00</div>
+        <div style="font-size: 18px; opacity: 0.9;">⏱️ 带薪时间></div>
+        <div class="timer-time" id="timerTime">00:00></div>
         <div class="timer-money" id="timerMoney">已赚.00 ?/div>
-        <div class="timer-status" id="timerStatus">正在为你赚钱..</div>
-      </div>
+        <div class="timer-status" id="timerStatus">正在为你赚钱..></div>
+      ></div>
       
-      <!-- 按钮?-->
+      <!-- 按钮-->
       <div class="btn-group">
         <button class="btn btn-primary btn-lg" id="startBtn" onclick="startTimer()">
           💰 开始带薪如
-        </button>
+        ></button>
         <button class="btn btn-stop btn-lg" id="stopBtn" onclick="stopTimer()" style="display: none;">
           结束并结
-        </button>
-      </div>
+        ></button>
+      ></div>
       
       <!-- 低调模式提示 -->
       <div class="low-profile-mode" id="lowProfileMode">
-        <div>⏱️ 带薪中：<span id="lpTime">00:00</span></div>
-        <div>💰 已赚?span id="lpMoney">0.00</span> ?/div>
-      </div>
+        <div>⏱️ 带薪中：<span id="lpTime">00:00></span></div>
+        <div>💰 已赚span id="lpMoney">0.00></span> ?/div>
+      ></div>
       
       <!-- 功德记录 -->
       <div class="merit-record" id="meritRecord">
-        <h3>🪙 今日功德记录</h3>
+        <h3>🪙 今日功德记录></h3>
         <div class="merit-list" id="meritList"></div>
         <div style="margin-top: 15px; text-align: center;">
-          <strong>今日总计span id="totalAmount">0.00</span> ?/strong>
-        </div>
-      </div>
-    </div>
+          <strong>今日总计span id="totalAmount">0.00></span> ?/strong>
+        ></div>
+      ></div>
+    ></div>
     
   </main>
 
@@ -324,7 +324,7 @@
       
       // 更新主显
       document.getElementById('timerTime').textContent = timeStr;
-      document.getElementById('timerMoney').textContent = `已赚?{money} 元`;
+      document.getElementById('timerMoney').textContent = `已赚{money} 元`;
       
       // 更新低调模式显示
       document.getElementById('lpTime').textContent = timeStr;
@@ -364,7 +364,7 @@
       saveMeritRecord(minutes, seconds, money);
       
       // 显示结算信息
-      alert(`🪙 结算完成！\n\n带薪时间{minutes}?{seconds}秒\n已赚金额?{money} 元\n\n功德 +${Math.ceil(money)}`);
+      alert(`🪙 结算完成！\n\n带薪时间{minutes}?{seconds}秒\n已赚金额{money} 元\n\n功德 +${Math.ceil(money)}`);
       
       // 重置界面
       resetTimer();
@@ -385,7 +385,7 @@
       
       records.push(record);
       
-      // 保存?localStorage
+      // 保存localStorage
       localStorage.setItem('meritRecords_' + today, JSON.stringify(records));
       
       // 显示记录
@@ -405,8 +405,8 @@
         const item = document.createElement('div');
         item.className = 'merit-item';
         item.innerHTML = `
-          <div class="time">${record.time}</div>
-          <div>带薪 ${record.duration}</div>
+          <div class="time">${record.time}></div>
+          <div>带薪 ${record.duration}></div>
           <div class="amount">+${record.amount.toFixed(2)} ?/div>
         `;
         listEl.appendChild(item);

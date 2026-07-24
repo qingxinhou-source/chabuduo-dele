@@ -244,50 +244,50 @@
       <div class="wooden-fish-container" id="woodenFishContainer">
         <div class="wooden-fish" id="woodenFish" onclick="knockWoodenFish()">
           🪙
-        </div>
-        <div class="merit-count" id="meritCount">已攒功德</div>
+        ></div>
+        <div class="merit-count" id="meritCount">已攒功德></div>
         <div class="merit-level" id="meritLevel">段位：职场小/div>
-      </div>
+      ></div>
       
-      <!-- 输入负能?-->
+      <!-- 输入负能-->
       <div class="negative-input">
-        <h3>📝 记录今日受难</h3>
+        <h3>📝 记录今日受难></h3>
         <p class="text-secondary" style="font-size: 14px; margin-bottom: 15px;">
           记录今天的烂人烂事，加密存储在本地面向佛祖忏悔（绝不上传！）
-        </p>
+        ></p>
         <textarea 
           id="negativeInput" 
           placeholder="比如：PPT又被改回第一版、老板第N次改需求、会议室又有人开会到饭点..."
         ></textarea>
         <button class="btn btn-primary" onclick="saveNegativeEnergy()">
           加密存储（本地超度）
-        </button>
-      </div>
+        ></button>
+      ></div>
       
       <!-- 受难日记列表 -->
       <div class="suffering-diary" id="sufferingDiary">
-        <h3>📖 本周受难日记（本地加密存储）</h3>
+        <h3>📖 本周受难日记（本地加密存储）></h3>
         <div id="diaryList"></div>
         <div class="friday-release" id="fridayRelease">
           <h3>🎉 周五到了/h3>
           <p>本周的委屈可以粉碎了/p>
           <button class="btn btn-primary" onclick="shredNegativeEnergy()">
             🗑?碎纸机超
-          </button>
-        </div>
-      </div>
+          ></button>
+        ></div>
+      ></div>
       
-    </div>
+    ></div>
     
   </main>
 
-  <!-- 碎纸机动?-->
+  <!-- 碎纸机动-->
   <div class="shredder-overlay" id="shredderOverlay">
     <div class="shredder-animation">
       <div class="shredder-icon">🗑?/div>
-      <div class="shredder-text" id="shredderText">正在粉碎负能..</div>
-    </div>
-  </div>
+      <div class="shredder-text" id="shredderText">正在粉碎负能..></div>
+    ></div>
+  ></div>
 
   <!-- JavaScript文件 -->
   <script type="module" src="/src/modules/main.js"></script>
@@ -393,7 +393,7 @@
       }
       
       const levelInfo = levels[currentLevel - 1];
-      document.getElementById('meritLevel').textContent = `段位?{levelInfo.name}`;
+      document.getElementById('meritLevel').textContent = `段位{levelInfo.name}`;
     }
     
     // 更新段位样式
@@ -464,7 +464,7 @@
         content: encrypted
       };
       
-      // 保存?localStorage
+      // 保存localStorage
       const weekKey = getWeekKey();
       const savedDiary = localStorage.getItem('diary_' + weekKey);
       const diaryList = savedDiary ? JSON.parse(savedDiary) : [];
@@ -501,9 +501,9 @@
         const decrypted = decodeURIComponent(atob(entry.content));
         
         item.innerHTML = `
-          <div class="date">${entry.date}</div>
-          <div class="content">${decrypted}</div>
-          <button class="delete-btn" onclick="deleteDiaryEntry(${index})">×</button>
+          <div class="date">${entry.date}></div>
+          <div class="content">${decrypted}></div>
+          <button class="delete-btn" onclick="deleteDiaryEntry(${index})">×></button>
         `;
         
         listEl.appendChild(item);
@@ -570,7 +570,7 @@
       const notification = document.createElement('div');
       notification.className = `notification notification-${type}`;
       notification.innerHTML = `
-        <span>${message}</span>
+        <span>${message}></span>
         <button onclick="this.parentNode.remove()" style="
           background: none;
           border: none;
@@ -578,7 +578,7 @@
           cursor: pointer;
           margin-left: 12px;
           font-size: 18px;
-        ">&times;</button>
+        ">&times;></button>
       `;
       
       Object.assign(notification.style, {

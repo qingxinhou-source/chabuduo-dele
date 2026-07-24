@@ -342,20 +342,20 @@
   <!-- 头部导航 -->
   <div id="app-header"></div>
 
-  <!-- 主内?-->
+  <!-- 主内-->
   <main class="balance-container" style="padding-top: 100px;">
     <!-- 页面标题 -->
     <div class="balance-header">
       <h2>⚖️ 黄金中庸/h2>
       <p>衡量你的职场表达是否达到"中庸之道"的完美平/p>
-    </div>
+    ></div>
 
     <!-- 输入区域 -->
     <div class="input-section">
-      <h3>📝 输入你的职场表达</h3>
+      <h3>📝 输入你的职场表达></h3>
       <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-md);">
         粘贴你的周报、邮件、工作群消息等内容，系统将分析其中庸指数并给出改进建议
-      </p>
+      ></p>
       <textarea 
         id="inputText" 
         placeholder="例如
@@ -367,20 +367,20 @@
       <!-- 示例按钮 -->
       <div class="examples">
         <span style="font-size: var(--font-size-xs); color: var(--color-text-placeholder); line-height: 32px;">示例/span>
-        <button class="example-btn" onclick="loadExample('arrogant')">过于锋芒</button>
-        <button class="example-btn" onclick="loadExample('lazy')">过于敷衍</button>
-        <button class="example-btn" onclick="loadExample('perfect')">中庸典范</button>
-        <button class="example-btn" onclick="loadExample('boring')">过于卑微</button>
-      </div>
+        <button class="example-btn" onclick="loadExample('arrogant')">过于锋芒></button>
+        <button class="example-btn" onclick="loadExample('lazy')">过于敷衍></button>
+        <button class="example-btn" onclick="loadExample('perfect')">中庸典范></button>
+        <button class="example-btn" onclick="loadExample('boring')">过于卑微></button>
+      ></div>
 
       <button class="btn btn-primary btn-lg analyze-btn" onclick="analyzeText()">
         ⚖️ 开始衡
-      </button>
-    </div>
+      ></button>
+    ></div>
 
     <!-- 结果展示 -->
     <div class="result-section" id="resultSection">
-      <!-- 中庸指数仪表?-->
+      <!-- 中庸指数仪表-->
       <div class="balance-meter">
         <div class="meter-circle">
           <svg class="meter-svg" viewBox="0 0 120 120">
@@ -388,41 +388,41 @@
             <circle class="meter-fill" id="meterFill" cx="60" cy="60" r="50"></circle>
           </svg>
           <div class="meter-text">
-            <div class="meter-score" id="meterScore">0</div>
-            <div class="meter-label">中庸指数</div>
-          </div>
-        </div>
-      </div>
+            <div class="meter-score" id="meterScore">0></div>
+            <div class="meter-label">中庸指数></div>
+          ></div>
+        ></div>
+      ></div>
 
       <!-- 等级评价 -->
       <div class="balance-level" id="balanceLevel">
-        <div class="level-badge" id="levelBadge">正在分析...</div>
+        <div class="level-badge" id="levelBadge">正在分析...></div>
         <div class="level-desc" id="levelDesc"></div>
-      </div>
+      ></div>
 
       <!-- 维度分析 -->
-      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-md);">📊 维度分析</h3>
+      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-md);">📊 维度分析></h3>
       <div class="dimension-grid" id="dimensionGrid">
-        <!-- 动态生?-->
-      </div>
+        <!-- 动态生-->
+      ></div>
 
       <!-- 改进建议 -->
       <div class="suggestions" id="suggestions">
-        <h4>💡 改进建议</h4>
-        <!-- 动态生?-->
-      </div>
-    </div>
+        <h4>💡 改进建议></h4>
+        <!-- 动态生-->
+      ></div>
+    ></div>
 
     <!-- 历史记录 -->
     <div class="history-section" id="historySection" style="display: none;">
-      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-sm);">📜 历史记录</h3>
+      <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-sm);">📜 历史记录></h3>
       <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-md);">
         最近的分析记录
-      </p>
+      ></p>
       <div class="history-list" id="historyList">
-        <!-- 动态生?-->
-      </div>
-    </div>
+        <!-- 动态生-->
+      ></div>
+    ></div>
   </main>
 
   <!-- 页脚 -->
@@ -495,7 +495,7 @@
               humilityScore > 20 ? '稍显锋芒，注意措 : '过于自大或过于卑
       };
 
-      // 2. 专业?(Professionalism)
+      // 2. 专业(Professionalism)
       let profScore = 50;
       const proWords = ['完成', '开, '测试', '上线', '优化', '模块', '功能', '接口', '数据', '文档'];
       const vagueWords = ['东西', '那个', '这个', '差不, '还行', '算了', '随便'];
@@ -520,7 +520,7 @@
               profScore > 40 ? '基本专业，可增加细节' : '表达模糊，缺乏专业度'
       };
 
-      // 3. 积极?(Positivity)
+      // 3. 积极(Positivity)
       let posScore = 50;
       const posWords = ['完成', '推进', '优化', '提升', '改进', '解决', '成功', '达成'];
       const negWords = ['做不, '?, '?, '不行', '完蛋', '算了', '麻烦'];
@@ -545,7 +545,7 @@
               posScore > 40 ? '态度尚可，可更积 : '消极抱怨，影响团队'
       };
 
-      // 4. 客观?(Objectivity)
+      // 4. 客观(Objectivity)
       let objScore = 50;
       const subjectiveWords = ['我觉, '我认, '肯定', '绝对', '一, '必须'];
       const objectiveWords = ['数据显示', '结果表明', '根据', '统计', '分析'];
@@ -570,7 +570,7 @@
               objScore > 40 ? '基本客观，可增加数据' : '过于主观，缺乏依
       };
 
-      // 5. 协作?(Collaboration)
+      // 5. 协作(Collaboration)
       let colScore = 50;
       const colWords = ['我们', '团队', '协作', '配合', '支持', '帮助', '共同'];
       const soloWords = ['?, '我的', '只有, '没人, '全都];
@@ -623,23 +623,23 @@
         if (dim.score < 40) {
           switch(dim.label) {
             case '谦逊度':
-              result.suggestions.push('减少"?字开头的主语，多?我们"?团队"等集体称);
-              result.suggestions.push('避免使用绝对化词语如"最??最??);
+              result.suggestions.push('减少"?字开头的主语，多我们"?团队"等集体称);
+              result.suggestions.push('避免使用绝对化词语如"最?最?);
               result.suggestions.push('如果过于卑微，要适当展示自己的贡献，不要妄自菲薄');
               break;
-            case '专业?:
-              result.suggestions.push('使用更专业的词汇，避?东西"?那个"等模糊表);
+            case '专业:
+              result.suggestions.push('使用更专业的词汇，避东西"?那个"等模糊表);
               result.suggestions.push('增加具体的数据和事实支撑，如"完成XX功能，提升XX%性能"');
               break;
-            case '积极?:
+            case '积极:
               result.suggestions.push('用积极的动词替代消极表达，如"推进"替代"差不');
               result.suggestions.push('聚焦解决方案而非问题本身');
               break;
-            case '客观?:
-              result.suggestions.push('用数据和事实说话，减?我觉??我认?等主观表);
+            case '客观:
+              result.suggestions.push('用数据和事实说话，减我觉?我认等主观表);
               result.suggestions.push('增加"数据显示"?结果表明"等客观依);
               break;
-            case '协作?:
+            case '协作:
               result.suggestions.push('强调团队协作成果，而非个人英雄主义');
               result.suggestions.push('多用"我们"替代"?，展示团队意);
               break;
@@ -762,11 +762,11 @@
         const item = document.createElement('div');
         item.className = 'dimension-item';
         item.innerHTML = `
-          <div class="dimension-label">${dim.label}</div>
+          <div class="dimension-label">${dim.label}></div>
           <div class="dimension-bar">
             <div class="dimension-fill" style="width: ${dim.score}%; background: ${color};"></div>
-          </div>
-          <div class="dimension-score" style="color: ${color};">${dim.score}</div>
+          ></div>
+          <div class="dimension-score" style="color: ${color};">${dim.score}></div>
         `;
         grid.appendChild(item);
       });
@@ -797,7 +797,7 @@
         time: new Date().toLocaleString('zh-CN')
       });
 
-      // 最多保?0?
+      // 最多保0?
       if (history.length > 10) {
         history = history.slice(0, 10);
       }
@@ -829,9 +829,9 @@
         const div = document.createElement('div');
         div.className = 'history-item';
         div.innerHTML = `
-          <div class="history-score" style="background: ${color}20; color: ${color};">${item.score}</div>
-          <div class="history-text" title="${item.fullText}">${item.text}</div>
-          <div class="history-time">${item.time}</div>
+          <div class="history-score" style="background: ${color}20; color: ${color};">${item.score}></div>
+          <div class="history-text" title="${item.fullText}">${item.text}></div>
+          <div class="history-time">${item.time}></div>
         `;
         div.style.cursor = 'pointer';
         div.onclick = () => {

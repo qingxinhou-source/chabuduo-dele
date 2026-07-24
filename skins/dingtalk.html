@@ -126,21 +126,21 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 <!-- 顶部导航 -->
 <div class="dingtalk-nav">
   <div class="logo" onclick="toggleShortcuts()">
-    <span>📱</span>
-    <span>钉钉</span>
-  </div>
+    <span>📱></span>
+    <span>钉钉></span>
+  ></div>
   <div class="nav-tabs">
-    <div class="nav-tab active">消息</div>
+    <div class="nav-tab active">消息></div>
     <div class="nav-tab">通讯/div>
     <div class="nav-tab">工作/div>
-    <div class="nav-tab">文档</div>
-  </div>
+    <div class="nav-tab">文档></div>
+  ></div>
   <div class="nav-right">
-    <div class="nav-btn" title="搜索">🔍</div>
-    <div class="nav-btn" title="通知">🔔</div>
-    <div class="nav-btn" title="设置">⚙️</div>
-  </div>
-</div>
+    <div class="nav-btn" title="搜索">🔍></div>
+    <div class="nav-btn" title="通知">🔔></div>
+    <div class="nav-btn" title="设置">⚙️></div>
+  ></div>
+></div>
 
 <!-- 主内容-->
 <div class="main-container">
@@ -149,11 +149,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   <div class="session-list">
     <div class="session-search">
       <input type="text" placeholder="搜索聊天记录...">
-    </div>
+    ></div>
     <div class="session-items" id="sessionList">
       <!-- JS 动态生成-->
-    </div>
-  </div>
+    ></div>
+  ></div>
 
   <!-- 右侧聊天区-->
   <div class="chat-area">
@@ -161,61 +161,61 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
       <div class="chat-title" id="chatTitle">项目推进/div>
       <div class="chat-subtitle" id="chatSubtitle">??/div>
       <div class="chat-actions">
-        <button class="action-btn" title="语音通话">📞</button>
-        <button class="action-btn" title="视频通话">📹</button>
+        <button class="action-btn" title="语音通话">📞></button>
+        <button class="action-btn" title="视频通话">📹></button>
         <button class="action-btn" title="更多">?/button>
-      </div>
-    </div>
+      ></div>
+    ></div>
 
     <div class="chat-messages" id="chatMessages">
       <!-- JS 动态生成-->
-    </div>
+    ></div>
 
     <div class="chat-input-area">
       <div class="chat-input-box">
         <textarea rows="1" placeholder="发送消.." id="msgInput"></textarea>
         <div class="chat-input-actions">
-          <button title="表情">😊</button>
+          <button title="表情">😊></button>
           <button title="图片">🖼?/button>
-          <button title="文件">📎</button>
+          <button title="文件">📎></button>
           <button class="chat-send-btn" onclick="sendMsg()">发/button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+        ></div>
+      ></div>
+    ></div>
+  ></div>
+></div>
 
 <!-- 小说模式文字区-->
 <div class="novel-overlay" id="novelOverlay">
   <div class="novel-text-layer" id="novelTextLayer">
     <!-- JS 动态生成-->
-  </div>
-</div>
+  ></div>
+></div>
 
 <!-- 看剧模式悬浮窗-->
 <div class="video-overlay" id="videoOverlay">
   <div class="video-title-bar">
-    <span>🎬 钉钉视频会议</span>
+    <span>🎬 钉钉视频会议></span>
     <div class="btns">
       <div class="btn" onclick="toggleVideo()">?/div>
       <div class="btn" onclick="toggleVideo()">?/div>
-    </div>
-  </div>
+    ></div>
+  ></div>
   <div class="video-screen">
     <div class="play-icon">?/div>
-    <div class="video-subtitle" id="videoSubtitle">正在加载视频...</div>
-    <div class="video-progress"><div class="video-progress-fill"></div></div>
-  </div>
-</div>
+    <div class="video-subtitle" id="videoSubtitle">正在加载视频...></div>
+    <div class="video-progress"><div class="video-progress-fill"></div>></div>
+  ></div>
+></div>
 
 <!-- 右键菜单 -->
 <div class="context-menu" id="contextMenu">
-  <div class="context-menu-item" onclick="closeContextMenu(); loadNovel()">📖 加载小说文件</div>
-  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式</div>
-  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); loadNovel()">📖 加载小说文件></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式></div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式></div>
   <div class="context-menu-separator" style="height:1px;background:#F0F0F0;margin:4px 0;"></div>
   <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮/div>
-</div>
+></div>
 
 <!-- 提示 -->
 <div class="hint" id="hint"></div>
@@ -225,13 +225,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   <h3>⌨️ 钉钉快捷/h3>
   <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖消息区阅读/span></div>
   <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮/span></div>
-  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页</span></div>
-  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板</span></div>
-  <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）</span></div>
+  <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页></span></div>
+  <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板></span></div>
+  <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）></span></div>
   <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
   <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
-  <button class="close-btn" onclick="toggleShortcuts()">关闭</button>
-</div>
+  <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
+></div>
 
 <script>
 // ============================
@@ -348,12 +348,12 @@ function buildSessions() {
     div.className = 'session-item' + (i === 0 ? ' active' : '');
     div.onclick = () => switchSession(i);
     div.innerHTML = `
-      <div class="session-avatar ${s.color}">${s.avatar}</div>
+      <div class="session-avatar ${s.color}">${s.avatar}></div>
       <div class="session-info">
-        <div class="session-name">${s.name}${s.subtitle ? `<span class="badge">${s.subtitle}</span>` : ''}</div>
-        <div class="session-msg">${s.lastMsg}</div>
-      </div>
-      <div class="session-time">${s.time}</div>
+        <div class="session-name">${s.name}${s.subtitle ? `<span class="badge">${s.subtitle}></span>` : ''}></div>
+        <div class="session-msg">${s.lastMsg}></div>
+      ></div>
+      <div class="session-time">${s.time}></div>
     `;
     container.appendChild(div);
   });
@@ -369,19 +369,19 @@ function buildMessages() {
   // 日期分隔
   const divider = document.createElement('div');
   divider.className = 'chat-date-divider';
-  divider.innerHTML = '<span>今天</span>';
+  divider.innerHTML = '<span>今天></span>';
   container.appendChild(divider);
 
   messagesData.forEach(m => {
     const row = document.createElement('div');
     row.className = 'msg-row' + (m.self ? ' self' : '');
     row.innerHTML = `
-      <div class="msg-avatar">${m.self ? '😀' : m.avatar || '👤'}</div>
+      <div class="msg-avatar">${m.self ? '😀' : m.avatar || '👤'}></div>
       <div class="msg-bubble-wrap">
-        ${!m.self ? `<div class="msg-sender">${m.sender}</div>` : ''}
-        <div class="msg-bubble">${m.text}</div>
-        <div class="msg-time">${m.time}</div>
-      </div>
+        ${!m.self ? `<div class="msg-sender">${m.sender}></div>` : ''}
+        <div class="msg-bubble">${m.text}></div>
+        <div class="msg-time">${m.time}></div>
+      ></div>
     `;
     container.appendChild(row);
   });

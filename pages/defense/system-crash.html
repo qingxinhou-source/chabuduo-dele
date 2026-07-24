@@ -58,36 +58,36 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
 
 <!-- 蓝屏 -->
 <div class="bsod" id="bsod">
-  <div class="bsod-emoji">:(</div>
+  <div class="bsod-emoji">:(></div>
   <div class="bsod-title">你的电脑遇到问题，需要重新启动/div>
   <div class="bsod-msg">
-    我们只收集某些错误信息，然后为你重新启动?br><br>
+    我们只收集某些错误信息，然后为你重新启动br><br>
     如果你想了解更多信息，则可以稍后在线搜索此错误：SYSTEM_SERVICE_EXCEPTION
-  </div>
-  <div class="bsod-progress"><span id="bsodPct">0</span>% 完成</div>
-  <div class="bsod-bar"><div class="bsod-fill" id="bsodFill"></div></div>
-</div>
+  ></div>
+  <div class="bsod-progress"><span id="bsodPct">0></span>% 完成></div>
+  <div class="bsod-bar"><div class="bsod-fill" id="bsodFill"></div>></div>
+></div>
 
 <!-- 更新 -->
 <div class="update" id="update">
   <svg class="update-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="white" stroke-width="3" stroke-dasharray="100 100"/><path d="M24 12 L24 24 L32 28" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
-  <div class="update-text">正在更新你的 Windows</div>
-  <div style="font-size:16px; color:rgba(255,255,255,0.8); margin-bottom:10px;" id="updatePct">0%</div>
-  <div class="update-bar"><div class="update-fill" id="updateFill"></div></div>
+  <div class="update-text">正在更新你的 Windows></div>
+  <div style="font-size:16px; color:rgba(255,255,255,0.8); margin-bottom:10px;" id="updatePct">0%></div>
+  <div class="update-bar"><div class="update-fill" id="updateFill"></div>></div>
   <div style="font-size:14px; color:rgba(255,255,255,0.6); margin-top:20px;">请勿关闭计算/div>
-</div>
+></div>
 
 <!-- 502 -->
 <div class="error502" id="error502">
-  <div class="error502-code">502</div>
-  <div class="error502-title">Bad Gateway</div>
+  <div class="error502-code">502></div>
+  <div class="error502-title">Bad Gateway></div>
   <div class="error502-msg">
-    公司内部 OA 系统正在进行数据库维?br>
+    公司内部 OA 系统正在进行数据库维br>
     预计恢复时间：约 30 分钟<br><br>
-    如有紧急问题，请联?IT 支持：内?8800
-  </div>
-  <button onclick="location.reload()" style="padding:12px 32px; background:#0078D7; color:white; border:none; border-radius:4px; font-size:16px; cursor:pointer;">刷新重试</button>
-</div>
+    如有紧急问题，请联IT 支持：内8800
+  ></div>
+  <button onclick="location.reload()" style="padding:12px 32px; background:#0078D7; color:white; border:none; border-radius:4px; font-size:16px; cursor:pointer;">刷新重试></button>
+></div>
 
 <!-- 控制面板 -->
 <div class="panel" id="panel">
@@ -95,34 +95,34 @@ body { font-family: 'Segoe UI', sans-serif; overflow: hidden; height:100vh; widt
   <p style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:16px;">选择一个伪装场景，全屏显示以掩盖你的活/p>
   
   <div class="option" onclick="showScreen('bsod')">
-    <span class="icon">💙</span>
-    <div><div class="label">Windows 蓝屏</div><div class="desc">经典蓝屏，进度条爬升?7%后卡/div></div>
-  </div>
+    <span class="icon">💙></span>
+    <div><div class="label">Windows 蓝屏></div><div class="desc">经典蓝屏，进度条爬升7%后卡/div></div>
+  ></div>
   
   <div class="option" onclick="showScreen('update')">
-    <span class="icon">🔄</span>
-    <div><div class="label">系统更新</div><div class="desc">Windows/macOS 正在安装更新</div></div>
-  </div>
+    <span class="icon">🔄></span>
+    <div><div class="label">系统更新></div><div class="desc">Windows/macOS 正在安装更新></div>></div>
+  ></div>
   
   <div class="option" onclick="showScreen('502')">
-    <span class="icon">🌐</span>
+    <span class="icon">🌐></span>
     <div><div class="label">内网服务器崩溃/div><div class="desc">502 Bad Gateway - OA系统维护/div></div>
-  </div>
+  ></div>
   
   <div class="option" onclick="exitAll()">
-    <span class="icon">🚪</span>
-    <div><div class="label">退出伪装/div><div class="desc">返回正常页面</div></div>
-  </div>
+    <span class="icon">🚪></span>
+    <div><div class="label">退出伪装/div><div class="desc">返回正常页面></div>></div>
+  ></div>
 
   <div class="shortcuts">
     <h3>?自救快捷/h3>
     <div><kbd>ESC</kbd> 显示/隐藏此面/div>
     <div><kbd>M</kbd> 一键静/div>
     <div><kbd>Ctrl+B</kbd> 一键雾/div>
-  </div>
+  ></div>
 
-  <div class="hint">?ESC 键关闭此面板</div>
-</div>
+  <div class="hint">?ESC 键关闭此面板></div>
+></div>
 
 <script>
 let currentScreen = null;

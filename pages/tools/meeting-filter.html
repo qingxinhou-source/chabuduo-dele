@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
 <script type="module" src="/src/modules/unlock-guard.js" data-redirect="../../white-paper.html"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>会议纪要废话过滤?- 差不多得</title>
+  <title>会议纪要废话过滤- 差不多得</title>
   <link rel="stylesheet" href="/src/css/tokens.css">
   <link rel="stylesheet" href="/src/css/main.css">
 </head>
@@ -16,7 +16,7 @@
     <!-- 返回按钮 -->
     <a href="../../index.html#tools" class="btn btn-ghost" style="margin-bottom: var(--space-lg);">
       ?返回工具
-    </a>
+    ></a>
 
     <!-- 标标题-->
     <div class="section" style="text-align: center;">
@@ -25,17 +25,17 @@
       </h1>
       <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">
         将冗长的语音转文字内容信息瘦身，精准提炼出：?Owner)、什么时Timeline)、交付什么Deliverable)
-      </p>
-    </div>
+      ></p>
+    ></div>
 
     <!-- 主功能区 -->
     <div class="grid grid-2" style="gap: var(--space-xl);">
       <!-- 输入口-->
       <div class="card">
-        <h3 style="margin-bottom: var(--space-md);">📥 输入会议内容</h3>
+        <h3 style="margin-bottom: var(--space-md);">📥 输入会议内容></h3>
         <p class="text-hint" style="font-size: var(--font-size-sm); margin-bottom: var(--space-md);">
           粘贴语音转文字内容，或手动输入会议记..
-        </p>
+        ></p>
         <textarea 
           class="input textarea" 
           id="inputText"
@@ -43,42 +43,42 @@
           style="min-height: 400px;"
         ></textarea>
         <div class="flex justify-between" style="margin-top: var(--space-sm);">
-          <span class="text-hint" id="charCount">0</span>
+          <span class="text-hint" id="charCount">0></span>
           <div class="flex gap-sm">
-            <button class="btn btn-ghost btn-sm" onclick="loadExample()">📝 加载示例</button>
-            <button class="btn btn-ghost btn-sm" onclick="clearInput()">清空</button>
-          </div>
-        </div>
-      </div>
+            <button class="btn btn-ghost btn-sm" onclick="loadExample()">📝 加载示例></button>
+            <button class="btn btn-ghost btn-sm" onclick="clearInput()">清空></button>
+          ></div>
+        ></div>
+      ></div>
 
-      <!-- 输出?-->
+      <!-- 输出-->
       <div class="card">
-        <h3 style="margin-bottom: var(--space-md);">📤 提炼结果</h3>
+        <h3 style="margin-bottom: var(--space-md);">📤 提炼结果></h3>
         
-        <!-- 黄金三要?-->
+        <!-- 黄金三要-->
         <div id="resultArea">
           <div style="text-align: center; padding: var(--space-2xl) 0; color: var(--color-text-hint);">
-            <div style="font-size: 48px; margin-bottom: var(--space-md);">💡</div>
-            <p>提炼结果将显示在这里...</p>
+            <div style="font-size: 48px; margin-bottom: var(--space-md);">💡></div>
+            <p>提炼结果将显示在这里...></p>
             <p style="font-size: var(--font-size-sm); margin-top: var(--space-sm);">
               系统将自动提取：Owner、Timeline、Deliverable
-            </p>
-          </div>
-        </div>
+            ></p>
+          ></div>
+        ></div>
 
         <!-- 操作按钮 -->
         <div class="flex gap-sm" style="margin-top: var(--space-lg);">
           <button class="btn btn-primary" onclick="filterMeeting()">🎯 开始过/button>
-          <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果</button>
-        </div>
-      </div>
-    </div>
+          <button class="btn btn-secondary" onclick="copyResult()">📋 复制结果></button>
+        ></div>
+      ></div>
+    ></div>
 
     <!-- 过滤统计（初始隐藏） -->
     <div id="statsSection" class="card" style="margin-top: var(--space-2xl); display: none;">
-      <h3 style="margin-bottom: var(--space-lg);">📊 过滤统计</h3>
+      <h3 style="margin-bottom: var(--space-lg);">📊 过滤统计></h3>
       <div class="grid grid-4" id="statsGrid"></div>
-    </div>
+    ></div>
   </main>
 
   <!-- 页脚 -->
@@ -103,9 +103,9 @@
       charCount.textContent = '0 ?;
       document.getElementById('resultArea').innerHTML = `
         <div style="text-align: center; padding: var(--space-2xl) 0; color: var(--color-text-hint);">
-          <div style="font-size: 48px; margin-bottom: var(--space-md);">💡</div>
-          <p>提炼结果将显示在这里...</p>
-        </div>
+          <div style="font-size: 48px; margin-bottom: var(--space-md);">💡></div>
+          <p>提炼结果将显示在这里...></p>
+        ></div>
       `;
       document.getElementById('statsSection').style.display = 'none';
     }
@@ -141,7 +141,7 @@
 
       // 显示加载状态
       const resultArea = document.getElementById('resultArea');
-      resultArea.innerHTML = '<div style="text-align: center; padding: var(--space-2xl);"><span class="text-hint">?正在分析会议内容...</span></div>';
+      resultArea.innerHTML = '<div style="text-align: center; padding: var(--space-2xl);"><span class="text-hint">?正在分析会议内容...></span></div>';
 
       // 模拟处理延迟
       setTimeout(() => {
@@ -234,7 +234,7 @@
       const resultArea = document.getElementById('resultArea');
       
       if (result.actionItems.length === 0) {
-        resultArea.innerHTML = '<p class="text-hint">未提取到有效行动项，请检查输入内..</p>';
+        resultArea.innerHTML = '<p class="text-hint">未提取到有效行动项，请检查输入内..></p>';
         return;
       }
 
@@ -258,7 +258,7 @@
           <tr style="border-bottom: 1px solid var(--color-light-grey);">
             <td style="padding: var(--space-md) var(--space-sm); font-weight: var(--font-weight-medium);">${item.owner}</td>
             <td style="padding: var(--space-md) var(--space-sm);">
-              <span class="badge badge-primary">${item.timeline}</span>
+              <span class="badge badge-primary">${item.timeline}></span>
             </td>
             <td style="padding: var(--space-md) var(--space-sm); font-size: var(--font-size-sm);">${item.deliverable}</td>
           </tr>
@@ -266,7 +266,7 @@
       });
 
       html += '</tbody></table>';
-      html += '</div>';
+      html += '></div>';
 
       resultArea.innerHTML = html;
     }
@@ -292,8 +292,8 @@
         const div = document.createElement('div');
         div.style.textAlign = 'center';
         div.innerHTML = `
-          <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: ${item.color};">${item.value}</div>
-          <div style="font-size: var(--font-size-sm); color: var(--color-text-hint);">${item.label}</div>
+          <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: ${item.color};">${item.value}></div>
+          <div style="font-size: var(--font-size-sm); color: var(--color-text-hint);">${item.label}></div>
         `;
         grid.appendChild(div);
       });
