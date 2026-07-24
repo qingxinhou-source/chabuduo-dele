@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -142,8 +142,8 @@ body { font-family:'Segoe UI',sans-serif; background:#1E1E1E; color:#D4D4D4; hei
   <div class="titlebar-left">
     <span style="color:#007ACC;font-size:18px;font-weight:bold;">?/span>
     <span>Visual Studio Code></span>
-    <span style="color:#858585;font-size:11px;margin-left:4px;">?可编/span>
-    <span style="color:#569CD6;font-size:11px;margin-left:12px;cursor:pointer;" onclick="toggleShortcuts()">?快捷/span>
+    <span style="color:#858585;font-size:11px;margin-left:4px;">?可编</span>
+    <span style="color:#569CD6;font-size:11px;margin-left:12px;cursor:pointer;" onclick="toggleShortcuts()">?快捷</span>
   ></div>
   <div class="titlebar-right">
     <div class="titlebar-btn" onclick="minimizeVS()" title="最小化">─></div>
@@ -168,7 +168,7 @@ body { font-family:'Segoe UI',sans-serif; background:#1E1E1E; color:#D4D4D4; hei
   <!-- 侧边栏-->
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <span id="sidebarTitle">资源管理/span>
+      <span id="sidebarTitle">资源管理</span>
       <span class="collapse-btn" onclick="toggleSidebar()">?/span>
     ></div>
     <div class="file-tree" id="fileTree"></div>
@@ -228,21 +228,21 @@ body { font-family:'Segoe UI',sans-serif; background:#1E1E1E; color:#D4D4D4; hei
     <span class="video-close" onclick="closeVideo()">?/span>
   ></div>
   <div class="video-container" id="videoContainer">
-    <div style="color:#666;font-size:14px;">按 Ctrl+Shift+V 加载视频到终/div>
+    <div style="color:#666;font-size:14px;">按 Ctrl+Shift+V 加载视频到终</div>
   ></div>
 ></div>
 
 <!-- 快捷键面板-->
 <div class="shortcuts-panel" id="shortcutsPanel">
-  <h3>?VS Code 快捷/h3>
-  <div class="shortcut-row"><kbd>Ctrl+Shift+E</kbd> <span>打开/关闭侧边栏/span></div>
+  <h3>?VS Code 快捷</h3>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+E</kbd> <span>打开/关闭侧边栏</span></div>
   <div class="shortcut-row"><kbd>Ctrl+`</kbd> <span>打开/关闭终端></span></div>
   <div class="shortcut-row"><kbd>Ctrl+Tab</kbd> <span>切换文件标签></span></div>
   <div class="shortcut-row"><kbd>Ctrl+S</kbd> <span>保存文件（模拟）></span></div>
-  <div class="shortcut-row"><kbd>Ctrl+Shift+N</kbd> <span>加载小说到注释/span></div>
-  <div class="shortcut-row"><kbd>Ctrl+Shift+V</kbd> <span>嵌入视频到终端/span></div>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+N</kbd> <span>加载小说到注释</span></div>
+  <div class="shortcut-row"><kbd>Ctrl+Shift+V</kbd> <span>嵌入视频到终端</span></div>
   <div class="shortcut-row"><kbd>Ctrl+B</kbd> <span>一键雾化（摸鱼模式）/span></div>
-  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音</span></div>
   <div class="shortcut-row"><kbd>ESC</kbd> <span>退出视频/关闭面板></span></div>
   <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
 ></div>
@@ -699,7 +699,7 @@ function switchPanelTab(tab) {
   if (tab === 'terminal') {
     renderTerminal(terminalLines);
   } else if (tab === 'problems') {
-    content.innerHTML = '<div style="color:#F48771;">未检测到问标题/div>';
+    content.innerHTML = '<div style="color:#F48771;">未检测到问标题</div>';
   } else if (tab === 'output') {
     content.innerHTML = '<div style="color:#CCCCCC;">正在监视编译输出...></div><div style="color:#89D185;">[ready] Vite dev server running></div>';
   }
@@ -786,7 +786,7 @@ function loadVideo() {
     container.innerHTML = '<div style="color:#F48771;padding:40px;text-align:center;">'
       + '<div style="font-size:48px;margin-bottom:16px;">⚠️></div>'
       + '<div>视频加载失败></div>'
-      + '<div style="font-size:12px;color:#858585;margin-top:8px;">请检查URL是否为直接视频链接/div>'
+      + '<div style="font-size:12px;color:#858585;margin-top:8px;">请检查URL是否为直接视频链接</div>'
       + '></div>';
   });
   if (video) {

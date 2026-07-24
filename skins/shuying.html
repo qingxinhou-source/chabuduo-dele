@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -101,10 +101,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 <div class="shuying-nav">
   <div class="logo" onclick="toggleShortcuts()">数英></div>
   <div class="nav-links">
-    <div class="nav-link active">精选文/div>
+    <div class="nav-link active">精选文</div>
     <div class="nav-link">听力训练></div>
     <div class="nav-link">口语跟读></div>
-    <div class="nav-link">每日一/div>
+    <div class="nav-link">每日一</div>
     <div class="nav-link">我的收藏></div>
   ></div>
   <div class="nav-right">
@@ -158,7 +158,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFile()">📖 加载小说文件></div>
   <div class="context-menu-item" onclick="closeContextMenu(); toggleNovel()">📖 切换小说模式></div>
   <div class="context-menu-item" onclick="closeContextMenu(); toggleVideo()">🎬 切换看剧模式></div>
-  <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮/div>
+  <div class="context-menu-item" onclick="closeContextMenu(); toggleShortcuts()">⌨️ 快捷键帮</div>
 ></div>
 
 <!-- 提示 -->
@@ -166,13 +166,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 
 <!-- 快捷键面板-->
 <div class="shortcuts-panel" id="shortcutsPanel">
-  <h3>⌨️ 数英快捷/h3>
-  <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖文章区阅读/span></div>
-  <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮/span></div>
+  <h3>⌨️ 数英快捷</h3>
+  <div class="shortcut-row"><kbd>N</kbd> <span>切换小说模式（覆盖文章区阅读</span></div>
+  <div class="shortcut-row"><kbd>V</kbd> <span>切换看剧模式（右下角悬浮</span></div>
   <div class="shortcut-row"><kbd>?/ ?/kbd> <span>小说翻页></span></div>
   <div class="shortcut-row"><kbd>ESC</kbd> <span>关闭小说/看剧 / 关闭面板></span></div>
-  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
-  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音</span></div>
+  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾</span></div>
   <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
 ></div>
 
@@ -201,9 +201,9 @@ const articlesData = [
 // 默认文章内容（HTML格式
 const articleContents = [
   `<div class="article-header">
-    <div class="article-category">心理· 精/div>
+    <div class="article-category">心理· 精</div>
     <h1>The Surprising Science of Happiness</h1>
-    <div class="article-info"><span>📅 2026??3?/span><span>👁?3.2万阅/span><span>⏱️ 8分钟阅读></span></div>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?3.2万阅</span><span>⏱️ 8分钟阅读></span></div>
   ></div>
   <div class="article-body">
     <p>Happiness is something we all strive for, yet it remains one of the most misunderstood concepts in modern life. <span class="highlight">What if everything you thought you knew about happiness was wrong?></span></p>
@@ -218,9 +218,9 @@ const articleContents = [
     <p>The good news is that happiness is not a fixed trait. Through intentional habits—like daily gratitude journaling, regular exercise, and prioritizing relationships—we can increase our baseline level of happiness over time.></p>
   ></div>`,
   `<div class="article-header">
-    <div class="article-category">自我提升 · 精/div>
+    <div class="article-category">自我提升 · 精</div>
     <h1>Why We Procrastinate and How to Stop</h1>
-    <div class="article-info"><span>📅 2026??3?/span><span>👁?2.8万阅/span><span>⏱️ 6分钟阅读></span></div>
+    <div class="article-info"><span>📅 2026??3?/span><span>👁?2.8万阅</span><span>⏱️ 6分钟阅读></span></div>
   ></div>
   <div class="article-body">
     <p>Procrastination is not a time management problem—it's an <span class="highlight">emotional regulation problem></span>. We don't avoid the task; we avoid the negative emotions associated with it.></p>

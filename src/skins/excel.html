@@ -115,7 +115,7 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
     <span style="font-weight:bold; font-size:17px; letter-spacing:-1px;">X></span>
     <span>Microsoft Excel></span>
     <span style="opacity:0.75; font-size:12px;">📊 工作簿.xlsx></span>
-    <span style="margin-left:10px; font-size:11px; color:rgba(255,255,255,0.7); cursor:pointer;" onclick="toggleShortcuts()">⌨ 自救快捷键/span>
+    <span style="margin-left:10px; font-size:11px; color:rgba(255,255,255,0.7); cursor:pointer;" onclick="toggleShortcuts()">⌨ 自救快捷键</span>
   ></div>
   <div class="titlebar-right">
     <div class="titlebar-btn" onclick="minimizeExcel()" title="最小化">─></div>
@@ -127,7 +127,7 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
 <!-- 功能区Ribbon -->
 <div class="ribbon">
   <div class="ribbon-tabs">
-    <div class="ribbon-tab active" data-tab="home" onclick="switchRibbonTab(this)">开/div>
+    <div class="ribbon-tab active" data-tab="home" onclick="switchRibbonTab(this)">开</div>
     <div class="ribbon-tab" data-tab="insert" onclick="switchRibbonTab(this)">插入></div>
     <div class="ribbon-tab" data-tab="page-layout" onclick="switchRibbonTab(this)">页面布局></div>
     <div class="ribbon-tab" data-tab="formulas" onclick="switchRibbonTab(this)">公式></div>
@@ -138,12 +138,12 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
   <div class="ribbon-content" id="ribbonContent">
     <!-- 开始选项卡内容-->
     <div class="ribbon-group">
-      <div style="font-size:10px;color:#888;margin-bottom:4px;">剪贴/div>
+      <div style="font-size:10px;color:#888;margin-bottom:4px;">剪贴</div>
       <div style="display:flex;gap:2px;">
         <div class="ribbon-btn" title="粘贴"><div class="ribbon-btn-icon">📋></div><div class="ribbon-btn-label">粘贴></div>></div>
         <div class="ribbon-btn" title="剪切"><div class="ribbon-btn-icon">✂️></div><div class="ribbon-btn-label">剪切></div>></div>
         <div class="ribbon-btn" title="复制"><div class="ribbon-btn-icon">📄></div><div class="ribbon-btn-label">复制></div>></div>
-        <div class="ribbon-btn" title="格式"><div class="ribbon-btn-icon">🖌?/div><div class="ribbon-btn-label">格式/div></div>
+        <div class="ribbon-btn" title="格式"><div class="ribbon-btn-icon">🖌?/div><div class="ribbon-btn-label">格式</div></div>
       ></div>
     ></div>
     <div class="ribbon-group">
@@ -254,29 +254,29 @@ body { font-family:'Segoe UI',Calibri,sans-serif; background:#F5F5F5; height:100
   <div class="context-menu-item" onclick="closeContextMenu(); copyCell()">复制(C)></div>
   <div class="context-menu-item" onclick="closeContextMenu(); pasteCell()">粘贴(P)></div>
   <div class="context-menu-separator"></div>
-  <div class="context-menu-item" onclick="closeContextMenu(); insertRow()">插入/div>
-  <div class="context-menu-item" onclick="closeContextMenu(); insertCol()">插入/div>
+  <div class="context-menu-item" onclick="closeContextMenu(); insertRow()">插入</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); insertCol()">插入</div>
   <div class="context-menu-separator"></div>
-  <div class="context-menu-item" onclick="closeContextMenu(); deleteRow()">删除/div>
-  <div class="context-menu-item" onclick="closeContextMenu(); deleteCol()">删除/div>
+  <div class="context-menu-item" onclick="closeContextMenu(); deleteRow()">删除</div>
+  <div class="context-menu-item" onclick="closeContextMenu(); deleteCol()">删除</div>
   <div class="context-menu-separator"></div>
   <div class="context-menu-item" onclick="closeContextMenu(); loadNovelFromFile()">📖 加载小说到公式框></div>
 ></div>
 
 <!-- 快捷键面板-->
 <div class="shortcuts-panel" id="shortcutsPanel">
-  <h3>?Excel 快捷/h3>
-  <div class="shortcut-row"><kbd>N</kbd> <span>点击关闭小说模式（公式框阅读/span></div>
-  <div class="shortcut-row"><kbd>?/kbd> <span>下一行（翻页/span></div>
-  <div class="shortcut-row"><kbd>?/kbd> <span>上一行（回翻/span></div>
+  <h3>?Excel 快捷</h3>
+  <div class="shortcut-row"><kbd>N</kbd> <span>点击关闭小说模式（公式框阅读</span></div>
+  <div class="shortcut-row"><kbd>?/kbd> <span>下一行（翻页</span></div>
+  <div class="shortcut-row"><kbd>?/kbd> <span>上一行（回翻</span></div>
   <div class="shortcut-row"><kbd>Ctrl + S</kbd> <span>保存（模拟）></span></div>
   <div class="shortcut-row"><kbd>Ctrl + Z</kbd> <span>撤销></span></div>
-  <div class="shortcut-row"><kbd>Tab</kbd> <span>移动到下一单元/span></div>
-  <div class="shortcut-row"><kbd>Enter</kbd> <span>确认输入，移动到下一/span></div>
-  <div class="shortcut-row"><kbd>F2</kbd> <span>编辑单元/span></div>
+  <div class="shortcut-row"><kbd>Tab</kbd> <span>移动到下一单元</span></div>
+  <div class="shortcut-row"><kbd>Enter</kbd> <span>确认输入，移动到下一</span></div>
+  <div class="shortcut-row"><kbd>F2</kbd> <span>编辑单元</span></div>
   <div class="shortcut-row"><kbd>ESC</kbd> <span>取消编辑 / 关闭面板></span></div>
-  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音/span></div>
-  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾/span></div>
+  <div class="shortcut-row"><kbd>M</kbd> <span>一键静音</span></div>
+  <div class="shortcut-row"><kbd>Ctrl + B</kbd> <span>一键雾</span></div>
   <button class="close-btn" onclick="toggleShortcuts()">关闭></button>
 ></div>
 
